@@ -105,3 +105,8 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 - Current sponsor names and logos
 - Charity / organisation partners for community and mental-health work
 - Podcast hosting platform (Spotify, Apple, YouTube)
+
+## Google Analytics & Search Console (set up 28 Nov 2026)
+- **GA4:** account "Team Calvin Racing", property "teamracing.uk", Measurement ID `G-FBCPLP9PX7` (set as the `PUBLIC_GA_ID` repo variable). Optional data sharing turned off.
+- **Search Console:** Domain property `teamracing.uk`, verified by a `google-site-verification` TXT record in GoDaddy DNS (don't delete it). Sitemap submitted: https://teamracing.uk/sitemap-index.xml
+- Both are owned by the Google account signed in to Chrome at setup time.
