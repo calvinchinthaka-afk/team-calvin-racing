@@ -58,19 +58,22 @@ const svg = (w, h, [a, b], title, sub) => (title = esc(title), sub = esc(sub), `
     <rect x="${w * 0.55}" y="0" width="${w * 0.08}" height="${h}" fill="${a}" opacity=".85"/>
     <rect x="${w * 0.66}" y="0" width="${w * 0.04}" height="${h}" fill="${b}" opacity=".85"/>
   </g>
-  <text x="${w * 0.06}" y="${h * 0.52}" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-style="italic"
-        font-size="${Math.round(w / 14)}" fill="#fff">${title}</text>
-  <text x="${w * 0.06}" y="${h * 0.52 + w / 18}" font-family="Helvetica, Arial, sans-serif" font-weight="700"
-        font-size="${Math.round(w / 40)}" fill="${a}" letter-spacing="${w / 300}">${sub}</text>
-  <text x="${w * 0.06}" y="${h * 0.92}" font-family="Helvetica, Arial, sans-serif" font-size="${Math.round(w / 70)}"
-        fill="#ffffff66">PLACEHOLDER — REPLACE WITH REAL PHOTO</text>
+  <!-- Small corner label only, so it never fights with headings laid over the image. -->
+  <text x="${w * 0.97}" y="${h * 0.06}" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="${Math.max(12, Math.round(w / 110))}"
+        fill="#ffffff55" letter-spacing="1">PLACEHOLDER · ${title} · ${sub}</text>
+</svg>`);
+
+const ogSvg = (w, h, pal, title, sub) => svg(w, h, pal, title, sub).replace('</svg>', `
+  <text x="${w * 0.06}" y="${h * 0.55}" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-style="italic" font-size="${Math.round(w / 13)}" fill="#fff">${esc(title)}</text>
+  <text x="${w * 0.06}" y="${h * 0.55 + w / 20}" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="${Math.round(w / 40)}" fill="${pal[0]}" letter-spacing="3">${esc(sub)}</text>
 </svg>`);
 
 for (const [path, w, h, pal, title, sub] of images) {
+  const isOg = path.includes('og-default');
   const url = out(path);
   mkdirSync(new URL('.', url), { recursive: true });
   if (existsSync(url) && !process.argv.includes('--force')) continue; // never overwrite real photos
-  await sharp(Buffer.from(svg(w, h, palettes[pal], title, sub))).jpeg({ quality: 82 }).toFile(fileURLToPath(url));
+  await sharp(Buffer.from(isOg ? ogSvg(w, h, palettes[pal], title, sub) : svg(w, h, palettes[pal], title, sub))).jpeg({ quality: 82 }).toFile(fileURLToPath(url));
   console.log('wrote', path);
 }
 
