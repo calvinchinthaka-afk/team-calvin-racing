@@ -1,0 +1,50 @@
+---
+const links = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/events', label: 'Events' },
+  { href: '/community', label: 'Community' },
+  { href: '/media', label: 'Media' },
+  { href: '/journal', label: 'Journal' },
+  { href: '/contact', label: 'Contact' },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-40 bg-ink/85 backdrop-blur border-b border-line">
+  <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-xl leading-none">
+      <span class="inline-block w-7 h-7 relative" aria-hidden="true">
+        <span class="absolute inset-y-0 left-0 w-2 bg-pink -skew-x-[20deg]"></span>
+        <span class="absolute inset-y-0 left-2.5 w-2 bg-blue -skew-x-[20deg]"></span>
+        <span class="absolute inset-y-0 left-5 w-1.5 bg-purple -skew-x-[20deg]"></span>
+      </span>
+      <span>Team <span class="text-pink">Calvin</span> Racing</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-5 text-sm font-display font-semibold uppercase tracking-wider" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class:list={['hover:text-pink transition-colors', isActive(l.href) ? 'text-pink' : 'text-white/80']}
+           aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a href="/partner" class="btn btn-pink !py-2 !px-4 text-xs" data-track="partner_click">Partner with me</a>
+    </nav>
+
+    <details class="md:hidden relative group">
+      <summary class="list-none cursor-pointer p-2 -mr-2" aria-label="Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </summary>
+      <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-4 py-4 flex flex-col gap-1 font-display uppercase tracking-wider" aria-label="Mobile">
+        {links.map((l) => (
+          <a href={l.href} class:list={['py-3 border-b border-line/60', isActive(l.href) ? 'text-pink' : '']}>{l.label}</a>
+        ))}
+        <a href="/partner" class="btn btn-pink mt-4 justify-center" data-track="partner_click">Partner with me</a>
+      </nav>
+    </details>
+  </div>
+  <div class="livery !h-[3px] origin-left"></div>
+</header>

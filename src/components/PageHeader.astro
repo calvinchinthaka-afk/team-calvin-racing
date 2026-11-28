@@ -1,0 +1,18 @@
+---
+interface Props { kicker?: string; title: string; intro?: string }
+const { kicker, title, intro } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-line">
+  <div class="absolute -right-24 top-0 bottom-0 flex gap-3 opacity-70 pointer-events-none" aria-hidden="true">
+    <span class="w-16 bg-pink -skew-x-[20deg] blur-[1px]"></span>
+    <span class="w-8 bg-blue -skew-x-[20deg]"></span>
+    <span class="w-4 bg-purple -skew-x-[20deg]"></span>
+  </div>
+  <div class="relative mx-auto max-w-6xl px-4 py-14 md:py-20">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1 class="mt-2 text-4xl md:text-6xl italic uppercase max-w-3xl">{title}</h1>
+    {intro && <p class="mt-4 text-lg text-muted max-w-2xl">{intro}</p>}
+    <slot />
+  </div>
+</section>

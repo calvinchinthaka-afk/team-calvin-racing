@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SocialEmbed from '../components/SocialEmbed.astro';
+import { getMedia, fmtDate } from '../lib/content';
+
+const all = await getMedia();
+const reels = all.filter((m) => m.data.type === 'reel');
+const lists = [
+  { type: 'journalism', title: 'Journalism', empty: 'Articles coming soon.' },
+  { type: 'podcast', title: 'Podcast appearances', empty: 'Episodes coming soon.' },
+  { type: 'press', title: 'Press', empty: 'Press coverage coming soon.' },
+] as const;
+---
+
+<Base title="Media" description="Calvin's motoring journalism, podcast appearances, best reels and press coverage.">
+  <PageHeader kicker="Media" title="Journalism, podcasts & reels" intro="Motoring writing, podcast chats and the best of 100+ reels across Instagram, Facebook and YouTube." />
+
+  <section class="mx-auto max-w-6xl px-4 pt-12">
+    <h2 class="text-2xl md:text-3xl italic uppercase">Best reels</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {reels.map((r) => <SocialEmbed url={r.data.url} platform={r.data.platform} title={r.data.title} />)}
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 pt-14 grid gap-10 md:grid-cols-3">
+    {lists.map((l) => {
+      const items = all.filter((m) => m.data.type === l.type);
+      return (
+        <section>
+          <h2 class="text-xl italic uppercase">{l.title}</h2>
+          {items.length === 0 ? <p class="mt-3 text-sm text-muted">{l.empty}</p> : (
+            <ul class="mt-4 grid gap-3">
+              {items.map((m) => {
+                const Tag = m.data.url ? 'a' : 'div';
+                return (
+                  <li>
+                    <Tag href={m.data.url} target={m.data.url && '_blank'} rel={m.data.url && 'noopener'} class="card block p-4">
+                      <p class="text-xs font-display uppercase tracking-widest text-blue">{m.data.outlet ?? ''}{m.data.outlet && ' · '}{fmtDate(m.data.date)}</p>
+                      <p class="mt-1 font-display font-bold">{m.data.title}</p>
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</Base>

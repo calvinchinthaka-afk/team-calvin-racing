@@ -1,0 +1,43 @@
+# GitHub Pages: builds and deploys on every push to main, and once a day.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *' # daily rebuild: pulls new Instagram reels and moves past events
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+      # Served at https://calvinchinthaka-afk.github.io/team-calvin-racing/ until a custom domain is added.
+      # With a custom domain: set the repo variables SITE_URL=https://yourdomain and SITE_BASE=/ (or delete these two lines).
+      SITE_URL: ${{ vars.SITE_URL || 'https://calvinchinthaka-afk.github.io' }}
+      SITE_BASE: ${{ vars.SITE_BASE || '/team-calvin-racing' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v4
+        with:
+          node-version: 24
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

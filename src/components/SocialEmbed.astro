@@ -1,0 +1,59 @@
+---
+// Lazy-loaded embed for an Instagram / YouTube / TikTok / Facebook post or reel.
+// Just paste the normal share URL into a media Markdown file's `url:` field.
+import site from '../data/site.json';
+
+interface Props {
+  url?: string;
+  platform?: 'instagram' | 'youtube' | 'tiktok' | 'facebook';
+  title: string;
+}
+const { url, platform, title } = Astro.props;
+
+function embedSrc(u: string, p?: string): string | null {
+  try {
+    const parsed = new URL(u);
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (p === 'youtube' || host.includes('youtu')) {
+      const id = host === 'youtu.be'
+        ? parsed.pathname.slice(1)
+        : parsed.searchParams.get('v') ?? parsed.pathname.split('/').filter(Boolean).pop();
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+    }
+    if (p === 'instagram' || host.includes('instagram')) {
+      const m = parsed.pathname.match(/\/(p|reel|tv)\/([^/]+)/);
+      return m ? `https://www.instagram.com/${m[1]}/${m[2]}/embed` : null;
+    }
+    if (p === 'tiktok' || host.includes('tiktok')) {
+      const m = parsed.pathname.match(/video\/(\d+)/);
+      return m ? `https://www.tiktok.com/embed/v2/${m[1]}` : null;
+    }
+    if (p === 'facebook' || host.includes('facebook') || host === 'fb.watch') {
+      return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false`;
+    }
+  } catch {}
+  return null;
+}
+
+const src = url ? embedSrc(url, platform) : null;
+const vertical = platform !== 'youtube';
+const profile = site.socials.find((s) => s.name.toLowerCase() === platform)?.url ?? site.socials[0].url;
+---
+
+<div class:list={['card relative w-full', vertical ? 'aspect-[9/16]' : 'aspect-video']}>
+  {src ? (
+    <iframe src={src} title={title} loading="lazy" class="absolute inset-0 w-full h-full"
+      allow="encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  ) : (
+    <a href={url ?? profile} target="_blank" rel="noopener"
+       class="absolute inset-0 grid place-items-center p-6 text-center bg-[radial-gradient(circle_at_30%_20%,#ff2d9533,transparent_60%),radial-gradient(circle_at_70%_80%,#1fa2ff33,transparent_60%)]">
+      <span>
+        <span class="mx-auto mb-4 grid place-items-center w-14 h-14 rounded-full bg-pink text-black shadow-[0_0_30px_#ff2d95]">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 ml-0.5" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+        <span class="block font-display font-bold uppercase">{title}</span>
+        {platform && <span class="block mt-1 text-xs text-muted uppercase tracking-widest">{platform}</span>}
+      </span>
+    </a>
+  )}
+</div>

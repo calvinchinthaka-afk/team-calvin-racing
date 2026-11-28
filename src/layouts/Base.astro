@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Absolute or root-relative path to an OG image. Defaults to /og-default.jpg */
+  image?: string;
+  /** schema.org JSON-LD object(s) for this page */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  type?: 'website' | 'article';
+  /** Sent to Google Analytics as a custom event when the page loads, e.g. { name: 'build_view', project: 'impreza-wrx' } */
+  pageEvent?: { name: string; [key: string]: string };
+}
+
+const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website', pageEvent } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.headline} Builds, Shows & Car Community`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Root-relative images (e.g. /og-default.jpg) need the base folder; Astro's own image URLs already include it.
+const ogImage = new URL(image.startsWith('/') && !image.startsWith(base + '/') ? base + image : image, Astro.site);
+const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const onPartnerPage = Astro.url.pathname.slice(base.length).startsWith('/partner');
+
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Calvin',
+  alternateName: site.name,
+  jobTitle: 'Motoring journalist, car podcaster and content creator',
+  url: Astro.site?.toString(),
+  sameAs: site.socials.map((s) => s.url),
+};
+const schemas = [baseSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07070c" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} Journal`} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    {gaId && (
+      <script is:inline define:vars={{ gaId, pageEvent }}>
+        // Google Analytics 4 — skipped if the visitor opted out on /privacy.
+        window.tcrTrack = function () {};
+        var optedOut = false;
+        try { optedOut = localStorage.getItem('tcr-analytics-optout') === '1'; } catch (e) {}
+        if (!optedOut) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date());
+          gtag('config', gaId);
+          window.tcrTrack = function (name, params) { gtag('event', name, params || {}); };
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+          document.head.appendChild(s);
+          if (pageEvent) { var p = Object.assign({}, pageEvent); delete p.name; tcrTrack(pageEvent.name, p); }
+        }
+      </script>
+    )}
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-pink">Skip to content</a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    {!onPartnerPage && (
+      <a href="/partner" data-track="partner_click" data-sticky-cta
+         class="btn btn-pink fixed z-40 bottom-4 right-4 md:bottom-6 md:right-6 shadow-[0_0_30px_#ff2d9588] translate-y-24 opacity-0 transition-all duration-300">
+        Partner with me
+      </a>
+    )}
+
+    <script>
+      // Sticky "Partner with me" button: appears once you scroll past the first screen.
+      const cta = document.querySelector<HTMLElement>('[data-sticky-cta]');
+      if (cta) {
+        const toggle = () => {
+          const show = scrollY > innerHeight * 0.6;
+          cta.classList.toggle('translate-y-24', !show);
+          cta.classList.toggle('opacity-0', !show);
+        };
+        addEventListener('scroll', toggle, { passive: true });
+        toggle();
+      }
+
+      // Analytics events: [data-track] clicks + outbound clicks to socials / Bang and Fuel.
+      const track = (name: string, params: Record<string, string> = {}) => (window as any).tcrTrack?.(name, params);
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a, button');
+        if (!a) return;
+        if (a.dataset.track) track(a.dataset.track, { page: location.pathname });
+        if (a instanceof HTMLAnchorElement && a.host && a.host !== location.host) {
+          const h = a.hostname.replace(/^www\./, '');
+          const dest = ['instagram', 'youtube', 'tiktok', 'facebook'].find((s) => h.includes(s)) ?? (a.dataset.dest || h);
+          track('outbound_click', { destination: dest, url: a.href });
+        }
+      });
+    </script>
+  </body>
+</html>

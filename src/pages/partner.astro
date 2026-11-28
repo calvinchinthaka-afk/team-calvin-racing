@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import StatsBar from '../components/StatsBar.astro';
+import LogoGrid from '../components/LogoGrid.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SocialEmbed from '../components/SocialEmbed.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import portrait from '../assets/images/about/calvin.jpg';
+import site from '../data/site.json';
+
+const sponsors = (await getCollection('sponsors')).filter((s) => s.data.kind === 'sponsor');
+const current = sponsors.filter((s) => s.data.current);
+const past = sponsors.filter((s) => !s.data.current);
+
+const offers = [
+  { title: 'Build features', text: 'Your parts or products fitted to a real build, documented step by step in the build log and on socials.' },
+  { title: 'Reels', text: 'Dedicated and integrated reels across Instagram, Facebook, YouTube and TikTok, shot in the neon studio.' },
+  { title: 'Show presence', text: 'Your brand on the car and stand at 10–20 shows a year across London and the UK.' },
+  { title: 'Product testing', text: 'Honest, hands-on testing — paints, rust cleaners, detailing, tools — on real restoration work.' },
+];
+---
+
+<Base title="Partner with me" description={`Partner with Team Calvin Racing: ${site.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}. Build features, reels, show presence and product testing.`}>
+  <PageHeader kicker="For brands" title="Partner with me" intro="Put your brand in front of an engaged, growing UK car-culture audience — through real builds, real shows and honest content.">
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#enquire" class="btn btn-pink">Start a conversation</a>
+      <a href="/media-kit.pdf" class="btn btn-ghost" download data-track="media_kit_download">Download media kit (PDF)</a>
+    </div>
+  </PageHeader>
+
+  <StatsBar />
+  <p class="mx-auto max-w-6xl px-4 mt-2 text-xs text-muted">Stats updated {site.statsUpdated}.</p>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14 grid gap-10 md:grid-cols-[360px_1fr] items-center">
+    <Image src={portrait} alt="Calvin" widths={[400, 720]} sizes="(min-width: 768px) 360px, 100vw" class="rounded-2xl w-full aspect-[4/5] object-cover" />
+    <div>
+      <SectionLabel no={1} label="Who I am" />
+      <h2 class="mt-2 text-3xl md:text-4xl italic uppercase">Calvin — journalist, podcaster, builder</h2>
+      <div class="prose-tcr mt-4">
+        <p>I'm a motoring journalist, car podcaster and content creator — and above all, a positive person. I build cars properly, nut and bolt, and share every step with a community that's growing fast.</p>
+        <p>My audience is car people: enthusiasts, first-time builders, young people looking at careers in the trade, and the UK show scene. They trust what I use because they see me use it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-16">
+    <SectionLabel no={2} label="What you get" />
+    <h2 class="mt-2 text-3xl md:text-4xl italic uppercase">Ways to work together</h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {offers.map((o, i) => (
+        <article class="card p-6">
+          <span class:list={['block w-10 h-1.5 -skew-x-[20deg]', ['bg-pink', 'bg-blue', 'bg-purple', 'bg-pink'][i]]}></span>
+          <h3 class="mt-4 text-xl italic uppercase">{o.title}</h3>
+          <p class="mt-2 text-sm text-muted">{o.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-16 grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-2xl italic uppercase">Current partners</h2>
+      <div class="mt-5"><LogoGrid items={current} empty="Partner slots are open — your logo could be here." /></div>
+    </div>
+    <div>
+      <h2 class="text-2xl italic uppercase">Past partners</h2>
+      <div class="mt-5"><LogoGrid items={past} empty="Past partner logos will appear here." /></div>
+    </div>
+  </section>
+
+  {site.showreel && (
+    <section class="mx-auto max-w-4xl px-4 pt-16">
+      <SectionLabel no={3} label="Showreel" />
+      <div class="mt-5"><SocialEmbed url={site.showreel} platform={site.showreel.includes('instagram') ? 'instagram' : 'youtube'} title="Team Calvin Racing showreel" /></div>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-6xl px-4 pt-16">
+    <div class="card p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-3xl italic uppercase">Media kit</h2>
+        <p class="mt-2 text-muted">Audience breakdown, rates and past campaigns in one PDF.</p>
+      </div>
+      <a href="/media-kit.pdf" class="btn btn-blue" download data-track="media_kit_download">Download (PDF)</a>
+    </div>
+  </section>
+
+  <section id="enquire" class="mx-auto max-w-3xl px-4 pt-16 scroll-mt-24">
+    <div class="card p-6 md:p-10">
+      <SectionLabel no={site.showreel ? 4 : 3} label="Enquire" />
+      <h2 class="mt-2 text-3xl italic uppercase">Let's build something</h2>
+      <p class="mt-2 mb-6 text-muted">Tell me about your brand and what you have in mind. I'll reply with ideas and rates.</p>
+      <ContactForm variant="partner" />
+    </div>
+  </section>
+</Base>

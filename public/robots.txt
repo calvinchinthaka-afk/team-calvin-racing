@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://calvinchinthaka-afk.github.io/team-calvin-racing/sitemap-index.xml

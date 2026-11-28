@@ -1,0 +1,81 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getEntries, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getJournal, clusters } from '../../lib/journal';
+import { fmtDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getJournal();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props as { post: CollectionEntry<'journal'>; posts: CollectionEntry<'journal'>[] };
+const d = post.data;
+const { Content } = await render(post);
+const builds = await getEntries(d.projects);
+
+// Related: same cluster first (pillar on top), then newest others.
+const related = [
+  ...posts.filter((p) => p.id !== post.id && p.data.cluster === d.cluster).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar)),
+  ...posts.filter((p) => p.id !== post.id && p.data.cluster !== d.cluster),
+].slice(0, 3);
+
+const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  image: new URL(og.src, Astro.site).toString(),
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  author: { '@type': 'Person', name: d.author, url: Astro.site?.toString() },
+  publisher: { '@type': 'Organization', name: 'Team Calvin Racing' },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<Base title={d.title} description={d.description} image={og.src} type="article" schema={schema}>
+  <article>
+    <header class="mx-auto max-w-3xl px-4 pt-12">
+      <a href="/journal" class="text-sm font-display font-semibold uppercase tracking-wider text-white/70 hover:text-pink">← Journal</a>
+      <p class="kicker mt-6">{clusters[d.cluster]}{d.draft && ' · DRAFT (not on the live site)'}</p>
+      <h1 class="mt-2 text-4xl md:text-6xl italic uppercase leading-[.95]">{d.title}</h1>
+      <p class="mt-4 text-lg text-white/85">{d.description}</p>
+      <p class="mt-5 text-sm text-muted">
+        By <span class="text-white">{d.author}</span> ·
+        <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}
+      </p>
+    </header>
+    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1152px) 1120px, 100vw" loading="eager"
+      class="mt-8 mx-auto max-w-6xl w-full aspect-[16/8] object-cover md:rounded-2xl" />
+    <div class="mx-auto max-w-3xl px-4 pt-10">
+      <div class="prose-tcr text-lg"><Content /></div>
+    </div>
+  </article>
+
+  {builds.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-16">
+      <SectionLabel no={1} label="See the build" />
+      <div class="mt-5 grid gap-5 md:grid-cols-2">{builds.map((b) => <ProjectCard project={b} />)}</div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-16">
+      <SectionLabel no={builds.length ? 2 : 1} label="Keep reading" />
+      <ul class="mt-5 grid gap-4 md:grid-cols-3">
+        {related.map((r) => (
+          <li><a href={`/journal/${r.id}`} class="card block p-5 h-full">
+            <p class="text-xs font-display font-semibold uppercase tracking-widest text-blue">{clusters[r.data.cluster]}</p>
+            <p class="mt-1 font-display font-black italic uppercase text-lg">{r.data.title}</p>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

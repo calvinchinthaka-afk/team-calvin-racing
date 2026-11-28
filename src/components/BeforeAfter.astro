@@ -1,0 +1,33 @@
+---
+// Drag (or use arrow keys on) the handle to compare a before and after photo.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { before: ImageMetadata; after: ImageMetadata; caption: string }
+const { before, after, caption } = Astro.props;
+const sizes = '(min-width: 1024px) 760px, 100vw';
+---
+
+<figure class="card" data-before-after>
+  <div class="relative aspect-[16/10] select-none overflow-hidden" style="--pos: 50%">
+    <Image src={after} alt={`After: ${caption}`} widths={[480, 800, 1200]} sizes={sizes} class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0" style="clip-path: inset(0 calc(100% - var(--pos)) 0 0)">
+      <Image src={before} alt={`Before: ${caption}`} widths={[480, 800, 1200]} sizes={sizes} class="absolute inset-0 w-full h-full object-cover" />
+    </div>
+    <span class="absolute top-3 left-3 race-no !text-white"><b>01</b>Before</span>
+    <span class="absolute top-3 right-3 race-no !text-white"><b>02</b>After</span>
+    <div class="absolute top-0 bottom-0 w-1 bg-pink shadow-[0_0_16px_#ff2d95] pointer-events-none" style="left: calc(var(--pos) - 2px)">
+      <span class="absolute top-1/2 -translate-y-1/2 -left-4 w-9 h-9 rounded-full bg-pink text-black grid place-items-center font-black">⇆</span>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label={`Compare before and after: ${caption}`}
+      class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+  </div>
+  <figcaption class="px-5 py-3 text-sm text-muted">{caption}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-before-after]').forEach((fig) => {
+    const box = fig.firstElementChild as HTMLElement;
+    const input = fig.querySelector('input')!;
+    input.addEventListener('input', () => box.style.setProperty('--pos', `${input.value}%`));
+  });
+</script>

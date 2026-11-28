@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+
+<Base title="Contact" description="Get in touch with Team Calvin Racing — partnerships, press, events and community.">
+  <PageHeader kicker="Contact" title="Get in touch" intro="Partnerships, press, events, or just to say hello. The quickest reply is usually on Instagram." />
+  <div class="mx-auto max-w-6xl px-4 pt-12 grid gap-10 md:grid-cols-[1fr_300px]">
+    <div class="card p-6 md:p-10"><ContactForm /></div>
+    <aside>
+      <h2 class="text-xl italic uppercase">Follow along</h2>
+      <p class="mt-2 mb-5 text-sm text-muted">Build updates, show days and reels.</p>
+      <SocialLinks size="lg" />
+      <div class="mt-10 card p-5">
+        <p class="font-display uppercase text-sm">Brand enquiry?</p>
+        <p class="mt-1 text-sm text-muted">See audience stats and what partners get.</p>
+        <a href="/partner" class="mt-3 inline-block text-pink font-display uppercase text-sm">Partner with me →</a>
+      </div>
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,60 @@
+---
+// Reach stats. Numbers count up when the strip scrolls into view (skipped for reduced-motion users).
+import site from '../data/site.json';
+const accents = ['text-pink glow-pink', 'text-blue glow-blue', 'text-purple', 'text-pink glow-pink'];
+
+// "4,700+" -> { n: 4700, dp: 0, suffix: "+" }; ranges like "10–20" are shown as-is.
+const parse = (v: string) => {
+  const m = v.match(/^([\d,]+(?:\.\d+)?)(\D*)$/);
+  if (!m) return null;
+  const raw = m[1].replace(/,/g, '');
+  return { n: Number(raw), dp: raw.includes('.') ? raw.split('.')[1].length : 0, suffix: m[2], comma: m[1].includes(',') };
+};
+---
+
+<section aria-label="Audience reach" class="border-y border-line bg-panel/70">
+  <dl class="mx-auto max-w-6xl px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+    {site.stats.map((s, i) => {
+      const p = parse(s.value);
+      return (
+        <div>
+          <dt class="sr-only">{s.label}</dt>
+          <dd>
+            <span class:list={['block font-display italic font-black text-4xl md:text-6xl tabular-nums', accents[i % accents.length]]}
+              data-count={p?.n} data-dp={p?.dp} data-suffix={p?.suffix} data-comma={p?.comma ? '1' : undefined}>{s.value}</span>
+            <span class="block mt-1 font-display font-semibold uppercase tracking-wider text-sm">{s.label}</span>
+            {s.note && <span class="block text-xs text-muted">{s.note}</span>}
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+</section>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const fmt = (el: HTMLElement, v: number) => {
+      const dp = Number(el.dataset.dp ?? 0);
+      const s = el.dataset.comma ? v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : v.toFixed(dp);
+      return s + (el.dataset.suffix ?? '');
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        io.unobserve(el);
+        const target = Number(el.dataset.count);
+        const start = performance.now();
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - start) / 1400);
+          el.textContent = fmt(el, target * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.6 });
+    els.forEach((el) => io.observe(el));
+  }
+</script>

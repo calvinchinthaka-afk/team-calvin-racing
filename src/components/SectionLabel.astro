@@ -1,0 +1,7 @@
+---
+// Racing-number section label, e.g. [01] PROJECTS
+interface Props { no: string | number; label: string; class?: string }
+const { no, label, class: cls } = Astro.props;
+---
+
+<p class:list={['race-no', cls]}><b>{String(no).padStart(2, '0')}</b>{label}</p>

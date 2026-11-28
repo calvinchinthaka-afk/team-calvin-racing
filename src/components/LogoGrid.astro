@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'sponsors'>[]; empty: string }
+const { items, empty } = Astro.props;
+---
+
+{items.length ? (
+  <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+    {items.map(({ data }) => (
+      <li class="card grid place-items-center h-28 p-5">
+        <a href={data.url} target="_blank" rel="noopener sponsored" class="grid place-items-center w-full h-full">
+          {data.logo
+            ? <Image src={data.logo} alt={data.name} height={64} class="max-h-14 w-auto object-contain" />
+            : <span class="font-display font-bold uppercase text-center">{data.name}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="card p-6 text-muted text-sm">{empty}</p>
+)}

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getEvents, fmtDate } from '../../lib/content';
+import type { CollectionEntry } from 'astro:content';
+
+const { upcoming, past } = await getEvents();
+const schema = upcoming.map((e) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.data.title,
+  startDate: e.data.date.toISOString().slice(0, 10),
+  location: { '@type': 'Place', name: e.data.location },
+  description: e.data.summary,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+}));
+const groups: [string, CollectionEntry<'events'>[]][] = [['Upcoming', upcoming], ['Shows attended', past]];
+---
+
+<Base title="Events" description="Car shows Team Calvin Racing has attended and is heading to next — London and across the UK, with photo galleries from each." schema={schema}>
+  <PageHeader kicker="10–20 shows a year" title="Events" intro="Where the Impreza's been and where to find it next. Come and say hello." />
+
+  {groups.map(([label, list]) => (
+    <section class="mx-auto max-w-6xl px-4 pt-12">
+      <h2 class="text-2xl md:text-3xl italic uppercase">{label}</h2>
+      {list.length === 0 ? <p class="mt-4 text-muted">Nothing announced yet — follow on Instagram for dates.</p> : (
+        <ul class="mt-6 grid gap-5 md:grid-cols-2">
+          {list.map((e) => (
+            <li>
+              <a href={`/events/${e.id}`} class="card group grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] h-full">
+                {e.data.gallery[0]
+                  ? <Image src={e.data.gallery[0].src} alt="" width={320} height={320} class="w-full h-full object-cover" />
+                  : <span class="bg-gradient-to-br from-pink/40 to-blue/40"></span>}
+                <div class="p-5">
+                  <time class="text-xs font-display uppercase tracking-widest text-blue" datetime={e.data.date.toISOString()}>{fmtDate(e.data.date)}</time>
+                  <h3 class="mt-1 text-xl italic uppercase group-hover:text-pink">{e.data.title}</h3>
+                  <p class="text-sm text-muted">{e.data.location}</p>
+                  <p class="mt-2 text-sm text-white/80 line-clamp-2">{e.data.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+</Base>
