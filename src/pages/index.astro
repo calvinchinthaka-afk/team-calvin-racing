@@ -1,92 +1,167 @@
 ---
+// Home page — editorial layout: full-screen moments, very few words per section,
+// staggered headlines, and a dark → light → dark rhythm.
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StatsBar from '../components/StatsBar.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import SocialEmbed from '../components/SocialEmbed.astro';
-import SectionLabel from '../components/SectionLabel.astro';
 import { getProjects, getMedia } from '../lib/content';
 import { getLatestInstagramReels } from '../lib/instagram';
 import hero from '../assets/images/hero-impreza.jpg';
+import portrait from '../assets/images/about/calvin.jpg';
 import site from '../data/site.json';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = await getProjects();
 const reels =
   (await getLatestInstagramReels(3)) ??
   (await getMedia()).filter((m) => m.data.type === 'reel').slice(0, 3).map((m) => ({ ...m.data }));
 const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
+const status = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming next year' };
+
+// Short, punchy names for the build switcher tabs.
+const shortName = (t: string) => t.replace(/^\d{4}\s+/, '').replace('Subaru ', '');
+const offers = [
+  ['Build features', 'Your parts fitted and documented on a real build.'],
+  ['Reels', 'Dedicated and integrated content across every platform.'],
+  ['Show presence', 'On the car and the stand at 10–20 UK shows a year.'],
+  ['Product testing', 'Honest, hands-on testing on real restoration work.'],
+];
 ---
 
 <Base>
-  <!-- Hero: muted looping video if site.json has heroVideo, otherwise the photo -->
-  <section class="relative min-h-[88svh] grid items-end overflow-hidden">
-    <Image src={hero} alt="Blue 2005 Subaru Impreza WRX in Calvin's custom GT300-inspired livery" widths={[640, 1024, 1600, 1920]}
+  <!-- 01 · Hero: one car, one line, one link -->
+  <section class="relative h-[100svh] min-h-[560px] overflow-hidden -mt-16 pt-16">
+    <Image src={hero} alt="Blue 2005 Subaru Impreza WRX in Calvin's custom GT300-inspired livery" widths={[640, 1024, 1600, 1920, 2560]}
       sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
     {site.heroVideo && (
-      <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="none"
-        poster={poster.src} data-hero-video aria-hidden="true">
+      <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="none" poster={poster.src} data-hero-video aria-hidden="true">
         <source src={site.heroVideo} type="video/mp4" />
       </video>
     )}
-    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/5"></div>
-    <!-- Left-side fade keeps the headline readable on any photo -->
-    <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/40 to-transparent"></div>
-    <div class="relative mx-auto max-w-6xl w-full px-4 pb-14 md:pb-20">
-      <p class="kicker">Team Calvin Racing</p>
-      <h1 class="mt-3 text-6xl sm:text-7xl md:text-9xl italic uppercase leading-[.9]">
-        Built,<br /><span class="text-pink glow-pink">not bought.</span>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent"></div>
+
+    <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-12 md:pb-16">
+      <p class="text-[11px] md:text-xs font-display font-semibold uppercase tracking-[.3em] text-white/70">Team Calvin Racing · London, UK</p>
+      <h1 class="mt-4 uppercase leading-[.86] text-[clamp(3.4rem,11vw,10rem)]">
+        <span class="block">Built,</span>
+        <span class="block pl-[.9em] text-pink glow-pink italic">not bought.</span>
       </h1>
-      <p class="mt-5 text-lg md:text-xl max-w-xl text-white/85">{site.tagline}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/projects" class="btn btn-pink">See the builds</a>
-        <a href="/partner" class="btn btn-ghost" data-track="partner_click">Partner with me</a>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href="#builds" class="group inline-flex items-center gap-3 border border-white/40 hover:border-white rounded-full pl-5 pr-2 py-2 text-xs font-display font-semibold uppercase tracking-widest">
+          Discover the builds
+          <span class="grid place-items-center w-8 h-8 rounded-full bg-white text-black group-hover:translate-x-1 transition">→</span>
+        </a>
+        <a href="/partner" class="text-xs font-display font-semibold uppercase tracking-widest text-white/70 hover:text-pink" data-track="partner_click">Partner with me</a>
       </div>
     </div>
-    <div class="absolute bottom-0 left-0 right-0 livery"></div>
+    <span class="hidden md:block absolute right-10 bottom-16 text-[11px] font-display uppercase tracking-[.3em] text-white/50 [writing-mode:vertical-rl]">Scroll</span>
   </section>
 
-  <StatsBar />
-
-  <section class="mx-auto max-w-6xl px-4 pt-20">
-    <div class="flex items-end justify-between gap-4">
-      <div>
-        <SectionLabel no={1} label="In the garage" />
-        <h2 class="mt-3 text-4xl md:text-6xl italic uppercase">The builds</h2>
+  <!-- 02 · Build switcher: tabs over a full-bleed image -->
+  <section id="builds" class="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink scroll-mt-16" data-builds>
+    {projects.map((p, i) => (
+      <div class:list={['absolute inset-0 transition-opacity duration-700', i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none']}
+           data-build-panel={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <Image src={p.data.cover} alt={p.data.coverAlt} widths={[640, 1024, 1600, 1920]} sizes="100vw" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-ink/75 via-transparent to-transparent"></div>
+        <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-28 md:pb-20">
+          <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-pink">{status[p.data.status]}</p>
+          <h2 class="mt-3 uppercase leading-[.88] text-[clamp(2.8rem,8vw,7.5rem)] max-w-5xl">{p.data.title}</h2>
+          <div class="mt-6 grid gap-6 max-w-xl">
+            <p class="text-white/80 md:text-lg">{p.data.summary}</p>
+            <a href={`/projects/${p.id}`} class="group inline-flex items-center gap-3 border border-white/40 hover:border-white rounded-full pl-5 pr-2 py-2 text-xs font-display font-semibold uppercase tracking-widest justify-self-start">
+              Discover the build
+              <span class="grid place-items-center w-8 h-8 rounded-full bg-white text-black group-hover:translate-x-1 transition">→</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <a href="/projects" class="text-sm font-display font-semibold uppercase tracking-wider text-blue hover:text-pink">All projects →</a>
-    </div>
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      {projects.map((p, i) => <ProjectCard project={p} large={i === 0} />)}
+    ))}
+    <!-- Tabs -->
+    <div class="absolute top-0 inset-x-0 z-10">
+      <div class="mx-auto max-w-7xl px-5 md:px-10 pt-8">
+        <div class="flex gap-6 md:gap-10 overflow-x-auto border-b border-white/20 text-sm font-display font-semibold uppercase tracking-wider" role="tablist" aria-label="Builds">
+          {projects.map((p, i) => (
+            <button type="button" role="tab" data-build-tab={i} aria-selected={i === 0 ? 'true' : 'false'}
+              class="shrink-0 pb-3 -mb-px border-b-2 border-transparent text-white/55 hover:text-white aria-selected:text-white aria-selected:border-pink transition-colors">
+              {shortName(p.data.title)}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pt-20">
-    <SectionLabel no={2} label="Beyond the garage" />
-    <div class="mt-5 grid gap-5 md:grid-cols-2">
-      <a href="/community" class="card p-8 md:p-10 relative overflow-hidden">
-        <span class="absolute -right-6 top-0 bottom-0 w-10 bg-blue -skew-x-[20deg] opacity-80" aria-hidden="true"></span>
-        <p class="kicker !text-blue">Community</p>
-        <h2 class="mt-2 text-3xl md:text-4xl italic uppercase">More than cars</h2>
-        <p class="mt-3 text-muted max-w-md">Getting young people into cars and motor-trade careers, helping people start their car journey, and talking openly about men's mental health.</p>
-        <span class="mt-6 inline-block font-display font-semibold uppercase text-sm tracking-wider text-blue">Get involved →</span>
+  <!-- 03 · Reach: small label, staggered headline, numbers -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 py-24 md:py-36">
+    <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+      <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-white/60 md:pt-4">The reach</p>
+      <h2 class="uppercase leading-[.9] text-[clamp(2.6rem,7vw,6.5rem)]">
+        <span class="block">Real cars.</span>
+        <span class="block pl-[1.2em] text-blue glow-blue">Real audience.</span>
+      </h2>
+    </div>
+    <div class="mt-16 md:mt-24"><StatsBar variant="editorial" /></div>
+    <p class="mt-2 text-xs text-muted">Updated {site.statsUpdated}.</p>
+  </section>
+
+  <!-- 04 · Story: the one light section, black-and-white photography -->
+  <section class="bg-[#eeedf2] text-ink">
+    <div class="mx-auto max-w-7xl px-5 md:px-10 py-24 md:py-36 grid gap-12 md:grid-cols-2 md:items-center">
+      <Image src={portrait} alt="Calvin in the garage" widths={[500, 800, 1100]} sizes="(min-width: 768px) 45vw, 100vw"
+        class="w-full aspect-[4/5] object-cover grayscale contrast-125" />
+      <div class="md:pl-8">
+        <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-ink/60">About me</p>
+        <h2 class="mt-5 uppercase leading-[.92] text-[clamp(2.6rem,6vw,5.5rem)]">
+          <span class="block">Why I</span>
+          <span class="block pl-[1em]">build what</span>
+          <span class="block">I build</span>
+        </h2>
+        <p class="mt-8 max-w-md text-lg text-ink/75">Motoring journalist, car podcaster and builder. I build cars properly, nut and bolt — and use them to get young people into the motor trade and to talk openly about men's mental health.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/community" class="group inline-flex items-center gap-3 border border-ink/30 hover:border-ink rounded-full pl-5 pr-2 py-2 text-xs font-display font-semibold uppercase tracking-widest">
+            The community
+            <span class="grid place-items-center w-8 h-8 rounded-full bg-ink text-white group-hover:translate-x-1 transition">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Partner: numbered list, one CTA -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 py-24 md:py-36">
+    <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+      <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-white/60 md:pt-4">For brands</p>
+      <h2 class="uppercase leading-[.9] text-[clamp(2.6rem,7vw,6.5rem)]">
+        <span class="block">Your brand,</span>
+        <span class="block pl-[1.2em] text-pink glow-pink">on the build.</span>
+      </h2>
+    </div>
+    <ol class="mt-16 md:mt-20 md:ml-[180px] border-t border-white/20">
+      {offers.map(([t, d], i) => (
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_1fr_1fr] gap-x-4 gap-y-1 py-6 border-b border-white/20">
+          <span class="font-display text-white/40">0{i + 1}</span>
+          <span class="font-display font-black uppercase text-2xl md:text-3xl">{t}</span>
+          <span class="col-start-2 md:col-start-3 text-white/65 md:self-center">{d}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-10 md:ml-[180px]">
+      <a href="/partner" data-track="partner_click" class="group inline-flex items-center gap-3 bg-pink text-black rounded-full pl-6 pr-2 py-2 text-xs font-display font-black uppercase tracking-widest shadow-[0_0_30px_#ff2d9566]">
+        Partner with me
+        <span class="grid place-items-center w-9 h-9 rounded-full bg-black text-white group-hover:translate-x-1 transition">→</span>
       </a>
-      <a href="/partner" class="card p-8 md:p-10 relative overflow-hidden" data-track="partner_click">
-        <span class="absolute -right-6 top-0 bottom-0 w-10 bg-pink -skew-x-[20deg] opacity-80" aria-hidden="true"></span>
-        <p class="kicker">For brands</p>
-        <h2 class="mt-2 text-3xl md:text-4xl italic uppercase">Partner with me</h2>
-        <p class="mt-3 text-muted max-w-md">Build features, reels, show presence and honest product testing for an engaged UK car-culture audience.</p>
-        <span class="mt-6 inline-block font-display font-semibold uppercase text-sm tracking-wider text-pink">See what you get →</span>
-      </a>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pt-20">
-    <div class="flex items-end justify-between gap-4">
-      <div>
-        <SectionLabel no={3} label="Latest" />
-        <h2 class="mt-3 text-4xl md:text-6xl italic uppercase">Reels</h2>
-      </div>
-      <a href="/media" class="text-sm font-display font-semibold uppercase tracking-wider text-blue hover:text-pink">All media →</a>
+  <!-- 06 · Latest reels -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 pb-12">
+    <div class="flex items-end justify-between gap-4 border-t border-white/20 pt-8">
+      <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-white/60">Latest reels</p>
+      <a href="/media" class="text-xs font-display font-semibold uppercase tracking-widest text-white/70 hover:text-pink">All media →</a>
     </div>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {reels.map((r) => <SocialEmbed url={r.url} platform={r.platform} title={r.title} />)}
@@ -95,12 +170,40 @@ const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
 </Base>
 
 <script>
-  // Only load the hero video on decent connections; otherwise the photo stays.
+  // Hero video only on decent connections.
   const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const conn = (navigator as any).connection;
   const slow = conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
   if (v) {
     if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) v.remove();
     else { v.preload = 'auto'; v.load(); v.play().catch(() => {}); }
+  }
+
+  // Build switcher tabs (arrow keys move between tabs).
+  const root = document.querySelector<HTMLElement>('[data-builds]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-build-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-build-panel]')];
+    const show = (i: number) => {
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => {
+        const on = i === j;
+        p.classList.toggle('opacity-100', on);
+        p.classList.toggle('opacity-0', !on);
+        p.classList.toggle('pointer-events-none', !on);
+        p.setAttribute('aria-hidden', String(!on));
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        const n = (i + d + tabs.length) % tabs.length;
+        tabs[n].focus();
+        show(n);
+      });
+    });
+    show(0);
   }
 </script>

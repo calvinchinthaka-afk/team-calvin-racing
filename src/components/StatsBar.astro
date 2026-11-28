@@ -1,7 +1,10 @@
 ---
 // Reach stats. Numbers count up when the strip scrolls into view (skipped for reduced-motion users).
 import site from '../data/site.json';
-const accents = ['text-pink glow-pink', 'text-blue glow-blue', 'text-purple', 'text-pink glow-pink'];
+interface Props { variant?: 'bar' | 'editorial' }
+const { variant = 'bar' } = Astro.props;
+const ed = variant === 'editorial';
+const accents = ed ? ['text-white', 'text-white', 'text-white', 'text-white'] : ['text-pink glow-pink', 'text-blue glow-blue', 'text-purple', 'text-pink glow-pink'];
 
 // "4,700+" -> { n: 4700, dp: 0, suffix: "+" }; ranges like "10–20" are shown as-is.
 const parse = (v: string) => {
@@ -12,15 +15,15 @@ const parse = (v: string) => {
 };
 ---
 
-<section aria-label="Audience reach" class="border-y border-line bg-panel/70">
-  <dl class="mx-auto max-w-6xl px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+<section aria-label="Audience reach" class:list={[!ed && 'border-y border-line bg-panel/70']}>
+  <dl class:list={[ed ? 'grid grid-cols-2 lg:grid-cols-4' : 'mx-auto max-w-6xl px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6']}>
     {site.stats.map((s, i) => {
       const p = parse(s.value);
       return (
-        <div>
+        <div class:list={[ed && 'border-t border-white/20 pt-5 pb-8 pr-4']}>
           <dt class="sr-only">{s.label}</dt>
           <dd>
-            <span class:list={['block font-display italic font-black text-4xl md:text-6xl tabular-nums', accents[i % accents.length]]}
+            <span class:list={['block font-display font-black tabular-nums', ed ? 'text-5xl md:text-7xl' : 'italic text-4xl md:text-6xl', accents[i % accents.length]]}
               data-count={p?.n} data-dp={p?.dp} data-suffix={p?.suffix} data-comma={p?.comma ? '1' : undefined}>{s.value}</span>
             <span class="block mt-1 font-display font-semibold uppercase tracking-wider text-sm">{s.label}</span>
             {s.note && <span class="block text-xs text-muted">{s.note}</span>}

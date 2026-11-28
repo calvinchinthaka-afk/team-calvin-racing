@@ -12,7 +12,8 @@ const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
-<header class="sticky top-0 z-40 bg-ink/85 backdrop-blur border-b border-line">
+<header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', path === '/' ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-line']}
+        data-header={path === '/' ? 'overlay' : undefined}>
   <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-xl leading-none">
       <span class="inline-block w-7 h-7 relative" aria-hidden="true">
@@ -46,5 +47,22 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </nav>
     </details>
   </div>
-  <div class="livery !h-[3px] origin-left"></div>
+  <div class:list={['livery !h-[3px] origin-left transition-opacity', path === '/' && 'opacity-0']} data-header-stripe></div>
 </header>
+
+<script>
+  // Home page: header floats over the hero, then turns solid once you scroll.
+  const h = document.querySelector<HTMLElement>('[data-header="overlay"]');
+  if (h) {
+    const stripe = h.querySelector<HTMLElement>('[data-header-stripe]');
+    const on = () => {
+      const solid = scrollY > 40;
+      h.classList.toggle('bg-ink/85', solid); h.classList.toggle('backdrop-blur', solid);
+      h.classList.toggle('border-line', solid); h.classList.toggle('bg-transparent', !solid);
+      h.classList.toggle('border-transparent', !solid);
+      stripe?.classList.toggle('opacity-0', !solid);
+    };
+    addEventListener('scroll', on, { passive: true });
+    on();
+  }
+</script>
