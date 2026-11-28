@@ -56,6 +56,7 @@ const events = defineCollection({
       location: z.string(),
       summary: z.string(),
       link: z.string().url().optional(),
+      reel: z.string().url().optional(), // Instagram / TikTok / YouTube link, embedded on the event page
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     }),
 });
@@ -71,6 +72,7 @@ const media = defineCollection({
     // For reels: which platform the url is on, so the right embed is used.
     platform: z.enum(['instagram', 'youtube', 'tiktok', 'facebook']).optional(),
     featured: z.boolean().default(false),
+    views: z.string().optional(), // e.g. "154k" — shown on the Partner page
   }),
 });
 

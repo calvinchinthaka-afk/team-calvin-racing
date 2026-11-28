@@ -4,26 +4,42 @@
   "tagline": "Motoring journalist, car podcaster, builder — and a positive person.",
   "description": "Team Calvin Racing: custom car builds, UK car shows, motoring content and a positive car community. Partner with Calvin to reach an engaged car-culture audience.",
   "formEndpoint": "https://formspree.io/f/YOUR_FORM_ID",
-
   "heroVideo": "",
   "heroVideoNote": "Put a short muted MP4 (under ~8 MB, 1080p, 10–20s loop) in public/video/ and set heroVideo to e.g. /video/impreza-loop.mp4. Leave empty to show the photo only.",
-
   "showreel": "",
   "showreelNote": "Paste a YouTube or Instagram link to the partner showreel. Leave empty to hide that section.",
-
   "bangAndFuel": "https://example.com/bang-and-fuel",
-
   "stats": [
-    { "value": "4,700+", "label": "Instagram followers", "note": "Verified account" },
-    { "value": "1.5M", "label": "Views in 30 days" },
-    { "value": "10–20", "label": "Car shows a year", "note": "London & across the UK" },
-    { "value": "100+", "label": "Reels posted", "note": "Instagram, Facebook & YouTube" }
+    {
+      "value": "4,700+",
+      "label": "Instagram followers",
+      "note": "Verified account"
+    },
+    {
+      "value": "1.5M",
+      "label": "Views in 30 days"
+    },
+    {
+      "value": "10–20",
+      "label": "Car shows a year",
+      "note": "London & across the UK"
+    },
+    {
+      "value": "100+",
+      "label": "Reels posted",
+      "note": "Instagram, Facebook & YouTube"
+    }
   ],
   "statsUpdated": "November 2026",
   "socials": [
-    { "name": "Instagram", "url": "https://www.instagram.com/YOUR_HANDLE" },
-    { "name": "YouTube", "url": "https://www.youtube.com/@YOUR_HANDLE" },
-    { "name": "TikTok", "url": "https://www.tiktok.com/@YOUR_HANDLE" },
-    { "name": "Facebook", "url": "https://www.facebook.com/YOUR_PAGE" }
-  ]
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/teamcalvinracing/"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@teamcalvinracing"
+    }
+  ],
+  "socialsNote": "Add YouTube and Facebook here once you have the links (names must be exactly YouTube / Facebook for the icons)."
 }

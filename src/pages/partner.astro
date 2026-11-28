@@ -1,99 +1,235 @@
 ---
+// Partner page — the money page. Built to answer a brand manager's questions in order:
+// who are you → how big → who's watching → what do I get → what does it cost → has it worked → how do I start.
+// Content that changes lives in src/data/partner.json.
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
 import StatsBar from '../components/StatsBar.astro';
-import LogoGrid from '../components/LogoGrid.astro';
 import ContactForm from '../components/ContactForm.astro';
 import SocialEmbed from '../components/SocialEmbed.astro';
-import SectionLabel from '../components/SectionLabel.astro';
+import PillLink from '../components/PillLink.astro';
+import { getMedia } from '../lib/content';
 import portrait from '../assets/images/about/calvin.jpg';
 import site from '../data/site.json';
+import p from '../data/partner.json';
 
 const sponsors = (await getCollection('sponsors')).filter((s) => s.data.kind === 'sponsor');
-const current = sponsors.filter((s) => s.data.current);
-const past = sponsors.filter((s) => !s.data.current);
-
-const offers = [
-  { title: 'Build features', text: 'Your parts or products fitted to a real build, documented step by step in the build log and on socials.' },
-  { title: 'Reels', text: 'Dedicated and integrated reels across Instagram, Facebook, YouTube and TikTok, shot in the neon studio.' },
-  { title: 'Show presence', text: 'Your brand on the car and stand at 10–20 shows a year across London and the UK.' },
-  { title: 'Product testing', text: 'Honest, hands-on testing — paints, rust cleaners, detailing, tools — on real restoration work.' },
-];
+const bestReels = (await getMedia())
+  .filter((m) => m.data.type === 'reel' && m.data.views)
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+  .slice(0, 3);
+const label = 'text-[11px] font-display font-semibold uppercase tracking-[.3em]';
+const Example = 'inline-block ml-3 align-middle text-[10px] font-display font-bold uppercase tracking-widest px-2 py-0.5 border border-current rounded-full';
+const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
 ---
 
-<Base title="Partner with me" description={`Partner with Team Calvin Racing: ${site.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}. Build features, reels, show presence and product testing.`}>
-  <PageHeader kicker="For brands" title="Partner with me" intro="Put your brand in front of an engaged, growing UK car-culture audience — through real builds, real shows and honest content.">
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href="#enquire" class="btn btn-pink">Start a conversation</a>
-      <a href="/media-kit.pdf" class="btn btn-ghost" download data-track="media_kit_download">Download media kit (PDF)</a>
-    </div>
-  </PageHeader>
-
-  <StatsBar />
-  <p class="mx-auto max-w-6xl px-4 mt-2 text-xs text-muted">Stats updated {site.statsUpdated}.</p>
-
-  <section class="mx-auto max-w-6xl px-4 pt-14 grid gap-10 md:grid-cols-[360px_1fr] items-center">
-    <Image src={portrait} alt="Calvin" widths={[400, 720]} sizes="(min-width: 768px) 360px, 100vw" class="rounded-2xl w-full aspect-[4/5] object-cover" />
-    <div>
-      <SectionLabel no={1} label="Who I am" />
-      <h2 class="mt-2 text-3xl md:text-4xl italic uppercase">Calvin — journalist, podcaster, builder</h2>
-      <div class="prose-tcr mt-4">
-        <p>I'm a motoring journalist, car podcaster and content creator — and above all, a positive person. I build cars properly, nut and bolt, and share every step with a community that's growing fast.</p>
-        <p>My audience is car people: enthusiasts, first-time builders, young people looking at careers in the trade, and the UK show scene. They trust what I use because they see me use it.</p>
+<Base title="Partner with me" description={`Partner with Team Calvin Racing: ${site.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}. Build features, reels, show presence and product testing for car-care, parts and motoring brands.`}>
+  <!-- 01 · Opening -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 pt-20 md:pt-32 pb-16 md:pb-24">
+    <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+      <p class:list={[label, 'text-white/60 md:pt-4']}>For brands</p>
+      <div>
+        <h1 class="uppercase leading-[.88] text-[clamp(3rem,9vw,8rem)]">
+          <span class="block">Your brand,</span>
+          <span class="block pl-[1em] text-pink glow-pink">on the build.</span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg text-white/75">Real builds, nut and bolt. A real UK car audience that trusts what I use — because they watch me use it.</p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <PillLink href="#enquire" label="Start a conversation" tone="pink" track="partner_cta" />
+          <PillLink href="/media-kit.pdf" label="Media kit (PDF)" track="media_kit_download" />
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pt-16">
-    <SectionLabel no={2} label="What you get" />
-    <h2 class="mt-2 text-3xl md:text-4xl italic uppercase">Ways to work together</h2>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {offers.map((o, i) => (
-        <article class="card p-6">
-          <span class:list={['block w-10 h-1.5 -skew-x-[20deg]', ['bg-pink', 'bg-blue', 'bg-purple', 'bg-pink'][i]]}></span>
-          <h3 class="mt-4 text-xl italic uppercase">{o.title}</h3>
-          <p class="mt-2 text-sm text-muted">{o.text}</p>
-        </article>
-      ))}
-    </div>
+  <!-- 02 · Numbers -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 pb-20 md:pb-28">
+    <p class:list={[label, 'text-white/60 mb-8']}>The numbers</p>
+    <StatsBar variant="editorial" />
+    <p class="mt-2 text-xs text-muted">Updated {site.statsUpdated}.</p>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pt-16 grid gap-10 md:grid-cols-2">
-    <div>
-      <h2 class="text-2xl italic uppercase">Current partners</h2>
-      <div class="mt-5"><LogoGrid items={current} empty="Partner slots are open — your logo could be here." /></div>
-    </div>
-    <div>
-      <h2 class="text-2xl italic uppercase">Past partners</h2>
-      <div class="mt-5"><LogoGrid items={past} empty="Past partner logos will appear here." /></div>
-    </div>
-  </section>
-
-  {site.showreel && (
-    <section class="mx-auto max-w-4xl px-4 pt-16">
-      <SectionLabel no={3} label="Showreel" />
-      <div class="mt-5"><SocialEmbed url={site.showreel} platform={site.showreel.includes('instagram') ? 'instagram' : 'youtube'} title="Team Calvin Racing showreel" /></div>
+  <!-- 03 · Best reels -->
+  {bestReels.length > 0 && (
+    <section class="border-t border-white/15">
+      <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-28">
+        <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+          <p class:list={[label, 'text-white/60 md:pt-4']}>Proof</p>
+          <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+            <span class="block">Content people</span><span class="block pl-[1.2em] text-blue glow-blue">actually watch.</span>
+          </h2>
+        </div>
+        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {bestReels.map((r) => (
+            <figure>
+              <SocialEmbed url={r.data.url} platform={r.data.platform} title={r.data.title} />
+              <figcaption class="mt-4 flex items-baseline justify-between gap-4 border-t border-white/20 pt-3">
+                <span class="text-sm text-white/75">{r.data.title}</span>
+                <span class="shrink-0 font-display font-black text-2xl">{r.data.views} <span class="text-xs font-semibold text-white/50 uppercase tracking-widest">views</span></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </section>
   )}
 
-  <section class="mx-auto max-w-6xl px-4 pt-16">
-    <div class="card p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div>
-        <h2 class="text-3xl italic uppercase">Media kit</h2>
-        <p class="mt-2 text-muted">Audience breakdown, rates and past campaigns in one PDF.</p>
+  <!-- 04 · Who's watching (light section) -->
+  <section class="bg-[#eeedf2] text-ink">
+    <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+      <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+        <p class:list={[label, 'text-ink/60 md:pt-4']}>The audience {p.audience.example && <span class={Example}>Example data</span>}</p>
+        <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+          <span class="block">Who's</span><span class="block pl-[1.2em]">watching</span>
+        </h2>
       </div>
-      <a href="/media-kit.pdf" class="btn btn-blue" download data-track="media_kit_download">Download (PDF)</a>
+      <div class="mt-14 md:ml-[180px] grid gap-12 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <p class:list={[label, 'text-ink/60']}>Age</p>
+          <ul class="mt-5 grid gap-3">
+            {p.audience.age.map((a) => (
+              <li class="grid grid-cols-[4rem_1fr_3rem] items-center gap-3 text-sm">
+                <span class="font-display font-semibold">{a.label}</span>
+                <span class="h-2.5 bg-ink/10"><span class="block h-full bg-ink" style={`width:${(a.pct / maxAge) * 100}%`}></span></span>
+                <span class="text-right tabular-nums">{a.pct}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="grid gap-10 content-start">
+          <div>
+            <p class:list={[label, 'text-ink/60']}>Based in the UK</p>
+            <p class="mt-2 font-display font-black text-6xl">{p.audience.ukShare}%</p>
+          </div>
+          <div>
+            <p class:list={[label, 'text-ink/60']}>Gender</p>
+            <p class="mt-2 font-display font-semibold text-xl">{p.audience.gender.map((g) => `${g.pct}% ${g.label.toLowerCase()}`).join(' · ')}</p>
+          </div>
+          <div>
+            <p class:list={[label, 'text-ink/60']}>Top locations</p>
+            <p class="mt-2 font-display font-semibold text-xl">{p.audience.topCities.join(' · ')}</p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-10 md:ml-[180px] text-xs text-ink/50">Source: {p.audience.source}.</p>
     </div>
   </section>
 
-  <section id="enquire" class="mx-auto max-w-3xl px-4 pt-16 scroll-mt-24">
-    <div class="card p-6 md:p-10">
-      <SectionLabel no={site.showreel ? 4 : 3} label="Enquire" />
-      <h2 class="mt-2 text-3xl italic uppercase">Let's build something</h2>
-      <p class="mt-2 mb-6 text-muted">Tell me about your brand and what you have in mind. I'll reply with ideas and rates.</p>
-      <ContactForm variant="partner" />
+  <!-- 05 · What you get -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+    <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+      <p class:list={[label, 'text-white/60 md:pt-4']}>What you get</p>
+      <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+        <span class="block">Four ways</span><span class="block pl-[1.2em] text-pink glow-pink">to work together.</span>
+      </h2>
     </div>
+    <ol class="mt-14 md:ml-[180px] border-t border-white/20">
+      {p.offers.map((o, i) => (
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_1fr_1.3fr] gap-x-4 gap-y-2 py-7 border-b border-white/20">
+          <span class="font-display text-white/40">0{i + 1}</span>
+          <span class="font-display font-black uppercase text-2xl md:text-3xl">{o.title}</span>
+          <span class="col-start-2 md:col-start-3 text-white/65">{o.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 06 · Packages -->
+  {p.packages.items.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-20 md:pb-32">
+      <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+        <p class:list={[label, 'text-white/60 md:pt-4']}>Packages {p.packages.example && <span class={Example}>Example prices</span>}</p>
+        <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+          <span class="block">Start small.</span><span class="block pl-[1.2em]">Go all season.</span>
+        </h2>
+      </div>
+      <div class="mt-14 grid gap-px bg-white/15 border border-white/15 md:grid-cols-3">
+        {p.packages.items.map((k) => (
+          <article class:list={['bg-ink p-8 md:p-10 flex flex-col', k.featured && 'bg-panel']}>
+            <p class:list={[label, k.featured ? 'text-pink' : 'text-white/50']}>{k.featured ? 'Most popular' : ' '}</p>
+            <h3 class="mt-4 uppercase text-3xl md:text-4xl">{k.name}</h3>
+            <p class="mt-2 text-white/65">{k.summary}</p>
+            <p class="mt-8 font-display font-black text-3xl">{k.from}</p>
+            <ul class="mt-6 grid gap-2.5 text-sm text-white/80 flex-1">
+              {k.includes.map((x) => <li class="flex gap-3"><span class="text-pink">—</span>{x}</li>)}
+            </ul>
+            <a href="#enquire" class:list={['mt-8 self-start text-xs font-display font-semibold uppercase tracking-widest border-b pb-1', k.featured ? 'border-pink text-pink' : 'border-white/40 hover:border-white']} data-track="package_click">Enquire →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 07 · Case studies + testimonials -->
+  {p.caseStudies.items.length > 0 && (
+    <section class="border-t border-white/15">
+      <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+        <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+          <p class:list={[label, 'text-white/60 md:pt-4']}>Results</p>
+          <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+            <span class="block">It's worked</span><span class="block pl-[1.2em] text-blue glow-blue">before.</span>
+          </h2>
+        </div>
+        <ol class="mt-14 md:ml-[180px] border-t border-white/20">
+          {p.caseStudies.items.map((c) => (
+            <li class:list={['grid gap-x-6 gap-y-2 py-8 border-b border-white/20 md:grid-cols-[1fr_1.4fr_auto] md:items-center', c.example && 'opacity-50']}>
+              <span class="font-display font-black uppercase text-xl md:text-2xl">{c.brand}{c.example && <span class={Example}>Example</span>}</span>
+              <span class="text-white/70">{c.url ? <a href={c.url} target="_blank" rel="noopener" class="hover:text-white underline decoration-white/30 underline-offset-4">{c.what}</a> : c.what}</span>
+              <span class="md:text-right"><span class="font-display font-black text-4xl md:text-5xl">{c.metric}</span> <span class="text-xs uppercase tracking-widest text-white/50">{c.metricLabel}</span></span>
+            </li>
+          ))}
+        </ol>
+
+        {p.testimonials.items.length > 0 && (
+          <div class="mt-20 md:ml-[180px] grid gap-14">
+            {p.testimonials.items.map((t) => (
+              <figure class:list={[p.testimonials.example && 'opacity-50']}>
+                <blockquote class="font-display font-semibold text-3xl md:text-5xl leading-[1.1] max-w-4xl">“{t.quote}”</blockquote>
+                <figcaption class="mt-5 text-sm text-white/60">— {t.name}, {t.role}{p.testimonials.example && <span class={Example}>Example</span>}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {sponsors.length > 0 && (
+          <ul class="mt-20 md:ml-[180px] flex flex-wrap gap-x-12 gap-y-6 items-center">
+            {sponsors.map((s) => (
+              <li>{s.data.logo
+                ? <Image src={s.data.logo} alt={s.data.name} height={48} class="h-10 w-auto opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition" />
+                : <span class="font-display font-black uppercase text-xl text-white/60">{s.data.name}</span>}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- 08 · Who I am -->
+  <section class="bg-[#eeedf2] text-ink">
+    <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32 grid gap-12 md:grid-cols-2 md:items-center">
+      <Image src={portrait} alt="Calvin" widths={[500, 800, 1100]} sizes="(min-width: 768px) 45vw, 100vw" class="w-full aspect-[4/5] object-cover grayscale contrast-125" />
+      <div class="md:pl-8">
+        <p class:list={[label, 'text-ink/60']}>Who you're working with</p>
+        <h2 class="mt-5 uppercase leading-[.92] text-[clamp(2.4rem,5vw,4.5rem)]">
+          <span class="block">Journalist.</span><span class="block pl-[1em]">Podcaster.</span><span class="block">Builder.</span>
+        </h2>
+        <p class="mt-8 max-w-md text-lg text-ink/75">I'm a motoring journalist, car podcaster and content creator — and above all, a positive person. My audience is car people: enthusiasts, first-time builders, young people heading into the trade, and the UK show scene.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · Enquire -->
+  <section id="enquire" class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32 scroll-mt-20 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+    <div>
+      <p class:list={[label, 'text-white/60']}>Enquire</p>
+      <h2 class="mt-5 uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+        <span class="block">Let's build</span><span class="block pl-[1em] text-pink glow-pink">something.</span>
+      </h2>
+      <p class="mt-8 text-lg text-white/75 max-w-md">Tell me about your brand and what you have in mind. I'll come back with ideas and rates.</p>
+      <p class="mt-6 inline-flex items-center gap-3 text-sm font-display font-semibold uppercase tracking-widest"><span class="w-2 h-2 rounded-full bg-pink shadow-[0_0_10px_#ff2d95]"></span>{p.replyPromise}</p>
+      <div class="mt-10"><PillLink href="/media-kit.pdf" label="Download the media kit" track="media_kit_download" /></div>
+    </div>
+    <div class="border border-white/15 p-6 md:p-10"><ContactForm variant="partner" /></div>
   </section>
 </Base>

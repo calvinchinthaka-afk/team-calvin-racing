@@ -1,0 +1,139 @@
+{
+  "_readme": "Everything on the Partner page that changes lives here. Anything with \"example\": true shows an 'Example' tag on the site — replace it with real info and remove the flag (or set it to false). Delete items to hide them.",
+  "replyPromise": "I reply to every brand within 24 hours.",
+  "audience": {
+    "example": true,
+    "source": "Instagram Insights, last 30 days",
+    "age": [
+      {
+        "label": "13–17",
+        "pct": 6
+      },
+      {
+        "label": "18–24",
+        "pct": 28
+      },
+      {
+        "label": "25–34",
+        "pct": 38
+      },
+      {
+        "label": "35–44",
+        "pct": 18
+      },
+      {
+        "label": "45+",
+        "pct": 10
+      }
+    ],
+    "gender": [
+      {
+        "label": "Men",
+        "pct": 82
+      },
+      {
+        "label": "Women",
+        "pct": 18
+      }
+    ],
+    "ukShare": 70,
+    "topCities": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Essex",
+      "Kent"
+    ]
+  },
+  "offers": [
+    {
+      "title": "Build features",
+      "text": "Your parts or products fitted to a real build and documented step by step — on the build page, in the build log and across socials."
+    },
+    {
+      "title": "Reels",
+      "text": "Dedicated or integrated reels across Instagram, Facebook, YouTube and TikTok, shot in the neon studio."
+    },
+    {
+      "title": "Show presence",
+      "text": "Your brand on the car and on the stand at 10–20 shows a year across London and the UK."
+    },
+    {
+      "title": "Product testing",
+      "text": "Honest, hands-on testing — paints, rust treatments, detailing, tools — on real restoration work."
+    }
+  ],
+  "packages": {
+    "example": true,
+    "items": [
+      {
+        "name": "Spotlight",
+        "from": "From £XXX",
+        "summary": "One product, one moment.",
+        "includes": [
+          "1 dedicated reel",
+          "Instagram stories",
+          "Credit on the build page"
+        ]
+      },
+      {
+        "name": "Build partner",
+        "from": "From £XXX",
+        "summary": "Your product becomes part of the build.",
+        "includes": [
+          "Product fitted to a build",
+          "3 reels across the build",
+          "Parts & partners credit",
+          "Build-log feature"
+        ],
+        "featured": true
+      },
+      {
+        "name": "Season",
+        "from": "From £X,XXX",
+        "summary": "A year on the car and at the shows.",
+        "includes": [
+          "Logo on the car",
+          "Show presence all season",
+          "Monthly content",
+          "Monthly results report"
+        ]
+      }
+    ]
+  },
+  "caseStudies": {
+    "items": [
+      {
+        "brand": "Bang Customs × ProXL",
+        "what": "PlastiGrip adhesion promoter shown in use on plastic parts — collab reel",
+        "metric": "11.3k",
+        "metricLabel": "views",
+        "url": "https://www.instagram.com/reel/Df_7-BgObFr/"
+      },
+      {
+        "brand": "Brand name",
+        "what": "Example — replace with another collab: what you did and the result",
+        "metric": "XXk",
+        "metricLabel": "views",
+        "example": true
+      },
+      {
+        "brand": "Brand name",
+        "what": "Example — show-day stand, product test or build feature",
+        "metric": "XXX",
+        "metricLabel": "people met",
+        "example": true
+      }
+    ]
+  },
+  "testimonials": {
+    "example": true,
+    "items": [
+      {
+        "quote": "Replace with a real quote from a brand or show organiser you've worked with.",
+        "name": "Name",
+        "role": "Role, Company"
+      }
+    ]
+  }
+}
