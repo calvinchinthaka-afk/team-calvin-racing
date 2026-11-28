@@ -10,7 +10,7 @@ import ContactForm from '../components/ContactForm.astro';
 import SocialEmbed from '../components/SocialEmbed.astro';
 import PillLink from '../components/PillLink.astro';
 import { getMedia } from '../lib/content';
-import portrait from '../assets/images/about/calvin.jpg';
+import portrait from '../assets/images/about/studio.jpg';
 import site from '../data/site.json';
 import p from '../data/partner.json';
 
@@ -222,7 +222,7 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
   <!-- 08 · Who I am -->
   <section class="bg-[#eeedf2] text-ink">
     <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32 grid gap-12 md:grid-cols-2 md:items-center">
-      <Image src={portrait} alt="Calvin" widths={[500, 800, 1100]} sizes="(min-width: 768px) 45vw, 100vw" class="w-full aspect-[4/5] object-cover grayscale contrast-125" />
+      <Image src={portrait} alt="The neon-lit Team Calvin Racing studio" widths={[500, 800, 1100]} sizes="(min-width: 768px) 45vw, 100vw" class="w-full aspect-[4/5] object-cover" />
       <div class="md:pl-8">
         <p class:list={[label, 'text-ink/60']}>Who you're working with</p>
         <h2 class="mt-5 uppercase leading-[.92] text-[clamp(2.4rem,5vw,4.5rem)]">

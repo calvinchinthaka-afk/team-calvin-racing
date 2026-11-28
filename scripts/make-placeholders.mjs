@@ -15,28 +15,15 @@ const palettes = {
 };
 
 const images = [
-  ['src/assets/images/hero-impreza.jpg', 1920, 1080, 'mix', '2005 IMPREZA WRX', 'HERO PHOTO'],
-  ['src/assets/images/projects/impreza.jpg', 1600, 1000, 'blue', 'IMPREZA WRX', 'GT300-INSPIRED LIVERY'],
-  ['src/assets/images/projects/mini.jpg', 1600, 1000, 'pink', 'CLASSIC MINI', 'NUT & BOLT RESTO'],
   ['src/assets/images/projects/mazda-323.jpg', 1600, 1000, 'purple', 'MAZDA 323 GTX', 'COMING NEXT YEAR'],
-  ['src/assets/images/build/impreza-engine-bay.jpg', 1600, 1000, 'purple', 'ENGINE BAY', 'LAMBORGHINI PURPLE'],
-  ['src/assets/images/build/impreza-bay-before.jpg', 1600, 1000, 'blue', 'BEFORE', 'ENGINE BAY AS BOUGHT'],
-  ['src/assets/images/build/mini-before.jpg', 1600, 1000, 'pink', 'BEFORE', 'MINI AS FOUND'],
   ['src/assets/images/journal/impreza-buying.jpg', 1600, 900, 'blue', 'BUYING GUIDE', 'IMPREZA WRX'],
   ['src/assets/images/journal/rust.jpg', 1600, 900, 'pink', 'RUST', 'REMOVE IT PROPERLY'],
   ['src/assets/images/journal/powder-coat.jpg', 1600, 900, 'purple', 'POWDER COAT', 'VS PAINT'],
   ['src/assets/images/journal/mini-resto.jpg', 1600, 900, 'mix', 'CLASSIC MINI', 'WHERE TO START'],
   ['src/assets/images/journal/car-shows.jpg', 1600, 900, 'blue', 'UK CAR SHOWS', 'CALENDAR'],
   ['src/assets/images/build/impreza-wheels.jpg', 1600, 1000, 'mix', 'SPLIT WHEELS', 'PINK + BLUE POWDER COAT'],
-  ['src/assets/images/build/impreza-signed.jpg', 1600, 1000, 'pink', 'SIGNED', 'NOEL GUGLIEMI'],
-  ['src/assets/images/build/mini-stripped.jpg', 1600, 1000, 'blue', 'BARE METAL', 'FULL PAINT STRIP'],
-  ['src/assets/images/events/midnight-run-1.jpg', 1600, 1000, 'purple', 'MIDNIGHT RUN', 'GALLERY 1'],
-  ['src/assets/images/events/midnight-run-2.jpg', 1600, 1000, 'blue', 'MIDNIGHT RUN', 'GALLERY 2'],
   ['src/assets/images/events/show-2026-1.jpg', 1600, 1000, 'pink', 'CAR SHOW', 'GALLERY 1'],
   ['src/assets/images/events/show-2026-2.jpg', 1600, 1000, 'mix', 'CAR SHOW', 'GALLERY 2'],
-  ['src/assets/images/community/meet.jpg', 1600, 1000, 'blue', 'COMMUNITY', 'YOUNG DRIVERS MEET'],
-  ['src/assets/images/about/calvin.jpg', 1200, 1500, 'purple', 'CALVIN', 'PORTRAIT'],
-  ['public/og-default.jpg', 1200, 630, 'mix', 'TEAM CALVIN RACING', 'BUILDS · SHOWS · COMMUNITY'],
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;");

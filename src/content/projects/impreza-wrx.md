@@ -5,7 +5,7 @@ status: in-progress
 order: 1
 summary: Fully custom build in a livery I designed myself, inspired by the JTCC / Super GT300 Subaru racers.
 cover: ../../assets/images/projects/impreza.jpg
-coverAlt: Blue 2005 Subaru Impreza WRX in its custom GT300-inspired livery
+coverAlt: The blue and pink 2005 Subaru Impreza WRX in its GT300-inspired livery at TRAX, Silverstone
 highlights:
   - Custom livery designed by Calvin, inspired by the JTCC / Super GT300 Subaru
   - Pink and blue split powder-coated wheels
@@ -20,10 +20,6 @@ specs:
   - { label: Engine bay, value: "Nut-and-bolt, Lamborghini purple powder coat" }
   - { label: Power, value: TBC }
   - { label: Signed by, value: "Noel Gugliemi (Hector, Fast & Furious)" }
-beforeAfter:
-  - before: ../../assets/images/build/impreza-bay-before.jpg
-    after: ../../assets/images/build/impreza-engine-bay.jpg
-    caption: Engine bay — as bought vs Lamborghini purple
 parts:
   # Example rows — replace with the real products and brands used.
   - { product: Powder coating, brand: Brand name, usedFor: Wheels and engine bay brackets }

@@ -6,9 +6,7 @@ summary: The JDM Midnight Run — an underground night gathering run by a tight-
 reel: https://www.tiktok.com/@teamcalvinracing/video/7666861316493102358
 gallery:
   - src: ../../assets/images/events/midnight-run-1.jpg
-    alt: Cars lined up at Midnight Run
-  - src: ../../assets/images/events/midnight-run-2.jpg
-    alt: The Impreza at night under neon
+    alt: A black Impreza with gold wheels and purple underglow at the JDM Midnight Run
 ---
 
 Write up the night here.
