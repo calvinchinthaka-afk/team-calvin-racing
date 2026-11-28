@@ -25,8 +25,8 @@ jobs:
       PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
       # Served at https://calvinchinthaka-afk.github.io/team-calvin-racing/ until a custom domain is added.
       # With a custom domain: set the repo variables SITE_URL=https://yourdomain and SITE_BASE=/ (or delete these two lines).
-      SITE_URL: ${{ vars.SITE_URL || 'https://calvinchinthaka-afk.github.io' }}
-      SITE_BASE: ${{ vars.SITE_BASE || '/team-calvin-racing' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://teamracing.uk' }}
+      SITE_BASE: ${{ vars.SITE_BASE || '/' }}
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v4

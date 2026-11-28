@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 // - GitHub Pages without a custom domain: SITE_URL=https://calvinchinthaka-afk.github.io SITE_BASE=/team-calvin-racing
 //   (set in .github/workflows/deploy.yml)
 // - Custom domain or local dev: leave SITE_BASE unset so the site lives at the root.
-const SITE_URL = process.env.SITE_URL || 'https://teamcalvinracing.pages.dev';
+const SITE_URL = process.env.SITE_URL || 'https://teamracing.uk';
 const SITE_BASE = (process.env.SITE_BASE || '/').replace(/\/$/, '') || '/';
 
 /**

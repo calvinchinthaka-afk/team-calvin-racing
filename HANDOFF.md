@@ -2,7 +2,7 @@
 
 **As of:** 28 November 2026
 **Status:** Live on GitHub Pages, deploys automatically. **No real content yet** (placeholders throughout).
-**Live site:** https://calvinchinthaka-afk.github.io/team-calvin-racing/
+**Live site:** https://teamracing.uk (domain from GoDaddy; DNS: four A records to GitHub Pages 185.199.108–111.153, www CNAME to calvinchinthaka-afk.github.io)
 **Repo:** https://github.com/calvinchinthaka-afk/team-calvin-racing (public, branch `main`)
 **Local folder:** `~/Desktop/websites/tcr/team-calvin-racing`
 **Brief:** "Team Calvin Racing" tab of the Website Briefs doc — https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
@@ -64,7 +64,7 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 | Name | Where | Effect |
 | --- | --- | --- |
 | `PUBLIC_GA_ID` | GitHub → Settings → Secrets and variables → Actions → **Variables** | Turns on GA4 |
-| `SITE_URL`, `SITE_BASE` | GitHub Actions **variables** (optional) | Defaults to the github.io sub-folder. With a custom domain set `SITE_URL=https://yourdomain`, `SITE_BASE=/` |
+| `SITE_URL`, `SITE_BASE` | GitHub Actions **variables** (optional) | Set to `SITE_URL=https://teamracing.uk`, `SITE_BASE=/` (also the defaults) |
 | `INSTAGRAM_TOKEN` | GitHub Actions **secret** | Home page pulls latest 3 reels; long-lived token, refresh every 60 days (see README) |
 | `CF_DEPLOY_HOOK` | GitHub Actions secret | Daily Cloudflare rebuild (only if using Cloudflare) |
 
@@ -76,7 +76,7 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 
 - **All photos** (neon placeholders) and `public/og-default.jpg`
 - `public/media-kit.pdf` (one-page placeholder)
-- Domain: none yet (site is on the github.io address)
+- Domain: teamracing.uk (GoDaddy), custom domain set in GitHub Pages
 - `site.json`: social handles (`YOUR_HANDLE`), `formEndpoint` (`YOUR_FORM_ID`), `heroVideo`, `showreel`, `bangAndFuel` (example.com)
 - Projects: timeline dates ("Year TBC"), Mini/Mazda years, Impreza power ("TBC"), **Parts & partners rows are examples**
 - Example content to edit or delete: `events/example-spring-show-2027.md`, all `media/example-*.md`
