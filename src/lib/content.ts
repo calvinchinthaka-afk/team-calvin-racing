@@ -18,3 +18,13 @@ export const getEvents = async () => {
 
 export const getMedia = async () =>
   (await getCollection('media')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+/** Split a title into two lines for staggered headlines: "2005 Subaru Impreza WRX" -> ["2005 Subaru", "Impreza WRX"]. */
+export const splitTitle = (t: string): [string, string] => {
+  const w = t.split(' ');
+  if (w.length < 2) return [t, ''];
+  const k = Math.floor(w.length / 2);
+  return [w.slice(0, k).join(' '), w.slice(k).join(' ')];
+};
+
+export const statusLabel = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming next year' } as const;

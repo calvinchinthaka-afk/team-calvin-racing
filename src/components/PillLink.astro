@@ -1,0 +1,16 @@
+---
+// Rounded "Discover more →" link used across the editorial pages.
+interface Props { href: string; label: string; tone?: 'dark' | 'light' | 'pink'; track?: string; class?: string }
+const { href, label, tone = 'dark', track, class: cls } = Astro.props;
+const styles = {
+  dark: ['border border-white/40 hover:border-white', 'bg-white text-black'],
+  light: ['border border-ink/30 hover:border-ink text-ink', 'bg-ink text-white'],
+  pink: ['bg-pink text-black shadow-[0_0_30px_#ff2d9566]', 'bg-black text-white'],
+}[tone];
+---
+
+<a href={href} data-track={track}
+   class:list={['group inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2 text-xs font-display font-semibold uppercase tracking-widest', styles[0], cls]}>
+  {label}
+  <span class:list={['grid place-items-center w-8 h-8 rounded-full group-hover:translate-x-1 transition', styles[1]]} aria-hidden="true">→</span>
+</a>

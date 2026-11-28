@@ -1,6 +1,6 @@
 ---
 const links = [
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Builds' },
   { href: '/events', label: 'Events' },
   { href: '/community', label: 'Community' },
   { href: '/media', label: 'Media' },
@@ -10,11 +10,13 @@ const links = [
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
+// Pages with a full-screen hero: the header floats over it until you scroll.
+const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
 ---
 
-<header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', path === '/' ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-line']}
-        data-header={path === '/' ? 'overlay' : undefined}>
-  <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+<header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', overlay ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-line']}
+        data-header={overlay ? 'overlay' : undefined}>
+  <div class="mx-auto max-w-7xl px-5 md:px-10 h-16 flex items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-xl leading-none">
       <span class="inline-block w-7 h-7 relative" aria-hidden="true">
         <span class="absolute inset-y-0 left-0 w-2 bg-pink -skew-x-[20deg]"></span>
@@ -47,7 +49,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </nav>
     </details>
   </div>
-  <div class:list={['livery !h-[3px] origin-left transition-opacity', path === '/' && 'opacity-0']} data-header-stripe></div>
+  <div class:list={['livery !h-[3px] origin-left transition-opacity', overlay && 'opacity-0']} data-header-stripe></div>
 </header>
 
 <script>

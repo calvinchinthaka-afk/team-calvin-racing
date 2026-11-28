@@ -1,38 +1,46 @@
 ---
+// Build page — editorial, magazine-feature style:
+// full-screen hero → spec strip → story → before/after → build log → history (light) → parts & partners → next build.
 import { Image, getImage } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SocialEmbed from '../../components/SocialEmbed.astro';
 import BeforeAfter from '../../components/BeforeAfter.astro';
-import SectionLabel from '../../components/SectionLabel.astro';
-import { getProjects, fmtDate } from '../../lib/content';
+import PillLink from '../../components/PillLink.astro';
+import { getProjects, fmtDate, splitTitle, statusLabel } from '../../lib/content';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, index: i, next: projects[(i + 1) % projects.length] },
+  }));
 }
 
-const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const { project, index, next } = Astro.props as { project: CollectionEntry<'projects'>; index: number; next: CollectionEntry<'projects'> };
 const d = project.data;
 const { Content } = await render(project);
+const [titleA, titleB] = splitTitle(d.title);
+const [nextA, nextB] = splitTitle(next.data.title);
 
 const log = (await getCollection('buildlog', (e) => e.data.project.id === project.id))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const entries = await Promise.all(log.map(async (e) => ({ entry: e, Content: (await render(e)).Content })));
 
-// Parts & partners: link sponsor rows to their sponsor file when given.
 const sponsors = await getCollection('sponsors');
 const parts = d.parts.map((p) => {
   const s = p.sponsor ? sponsors.find((x) => x.id === p.sponsor) : undefined;
-  return { ...p, url: p.url ?? s?.data.url, logo: s?.data.logo };
+  return { ...p, url: p.url ?? s?.data.url };
 });
 
 const related = (await getCollection('journal', (j) => !j.data.draft || import.meta.env.DEV))
   .filter((j) => j.data.projects.some((p) => p.id === project.id))
   .slice(0, 3);
 
+// No spec sheet yet? Fall back to the highlights so the strip is never empty.
+const specs = d.specs.length ? d.specs : d.highlights.slice(0, 4).map((h, i) => ({ label: `0${i + 1}`, value: h }));
+
 const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const statusLabel = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming next year' }[d.status];
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -41,137 +49,172 @@ const schema = {
   creator: { '@type': 'Person', name: 'Calvin' },
   about: { '@type': 'Car', name: d.title, ...(d.year ? { vehicleModelDate: String(d.year) } : {}) },
 };
-let n = 0;
-const no = () => ++n;
+const label = 'text-[11px] font-display font-semibold uppercase tracking-[.3em]';
 ---
 
 <Base title={d.title} description={d.summary} image={og.src} type="article" schema={schema} pageEvent={{ name: 'build_view', project: project.id }}>
-  <section class="relative">
-    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="100vw" loading="eager" fetchpriority="high"
-      class="w-full h-[56svh] md:h-[70svh] object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-transparent"></div>
-    <div class="absolute bottom-0 left-0 right-0">
-      <div class="mx-auto max-w-6xl px-4 pb-10">
-        <a href="/projects" class="text-sm font-display font-semibold uppercase tracking-wider text-white/70 hover:text-pink">← Projects</a>
-        <p class="kicker mt-4">{statusLabel}</p>
-        <h1 class="mt-2 text-5xl md:text-8xl italic uppercase max-w-4xl leading-[.9]">{d.title}</h1>
-      </div>
-      <div class="livery"></div>
+  <!-- Hero -->
+  <section class="relative h-[100svh] min-h-[560px] overflow-hidden -mt-16 pt-16">
+    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/45"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent"></div>
+    <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-12 md:pb-16">
+      <a href="/projects" class:list={[label, 'text-white/60 hover:text-white']}>← All builds</a>
+      <p class:list={[label, 'mt-6 flex gap-4']}>
+        <span class="text-white/50">Build 0{index + 1}</span><span class="text-pink">{statusLabel[d.status]}</span>
+      </p>
+      <h1 class="mt-4 uppercase leading-[.86] text-[clamp(3rem,10vw,9.5rem)]">
+        <span class="block">{titleA}</span>
+        {titleB && <span class="block pl-[.8em]">{titleB}</span>}
+      </h1>
+    </div>
+    <div class="absolute bottom-0 inset-x-0 livery"></div>
+  </section>
+
+  <!-- Spec strip -->
+  {specs.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pt-16 md:pt-24" aria-label="Spec sheet">
+      <p class:list={[label, 'text-white/60']}>Spec sheet</p>
+      <dl class="mt-8 grid grid-cols-2 lg:grid-cols-4">
+        {specs.map((s) => (
+          <div class="border-t border-white/20 pt-4 pb-8 pr-6">
+            <dt class:list={[label, '!tracking-[.2em] text-white/45']}>{s.label}</dt>
+            <dd class="mt-2 font-display font-semibold text-lg md:text-xl leading-snug">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  <!-- Story -->
+  <section class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32 grid gap-8 md:grid-cols-[180px_1fr]">
+    <p class:list={[label, 'text-white/60 md:pt-3']}>The story</p>
+    <div>
+      <p class="font-display font-semibold text-3xl md:text-5xl leading-[1.1] max-w-4xl">{d.summary}</p>
+      <div class="prose-tcr mt-10 text-lg md:ml-[20%]"><Content /></div>
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 pt-12 grid gap-12 lg:grid-cols-[1fr_340px]">
-    <div class="min-w-0">
-      <!-- Magazine-style standfirst + story -->
-      <p class="text-2xl md:text-3xl font-display font-semibold leading-snug text-white max-w-2xl">{d.summary}</p>
-      <div class="prose-tcr mt-6 text-lg"><Content /></div>
+  <!-- Before / after -->
+  {d.beforeAfter.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-20 md:pb-32">
+      <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+        <p class:list={[label, 'text-white/60 md:pt-4']}>Before &amp; after</p>
+        <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+          <span class="block">Then.</span><span class="block pl-[1.2em] text-pink glow-pink">Now.</span>
+        </h2>
+      </div>
+      <div class="mt-12 grid gap-8">{d.beforeAfter.map((b) => <BeforeAfter before={b.before} after={b.after} caption={b.caption} />)}</div>
+    </section>
+  )}
 
-      {d.specs.length === 0 && d.highlights.length > 0 && (
-        <ul class="mt-10 grid gap-3 sm:grid-cols-2">
-          {d.highlights.map((h, i) => (
-            <li class="card p-4 flex gap-3">
-              <span class:list={['shrink-0 w-1.5 -skew-x-[20deg]', ['bg-pink', 'bg-blue', 'bg-purple'][i % 3]]}></span>
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {d.beforeAfter.length > 0 && (
-        <section class="mt-14">
-          <SectionLabel no={no()} label="Before & after" />
-          <div class="mt-5 grid gap-6">
-            {d.beforeAfter.map((b) => <BeforeAfter before={b.before} after={b.after} caption={b.caption} />)}
-          </div>
-        </section>
-      )}
-
-      <section class="mt-14">
-        <SectionLabel no={no()} label="Build log" />
-        <h2 class="mt-3 text-4xl italic uppercase">The timeline</h2>
-        {entries.length === 0 && <p class="mt-4 text-muted">No updates yet — watch this space.</p>}
-        <ol class="mt-8 relative border-l-2 border-line ml-2 grid gap-10">
-          {entries.map(({ entry, Content: EntryContent }, i) => (
-            <li class="relative pl-8" id={entry.id}>
-              <span class:list={['absolute -left-[9px] top-1 w-4 h-4 rotate-45', i === 0 ? 'bg-pink shadow-[0_0_14px_#ff2d95]' : 'bg-blue']}></span>
-              <time class="text-xs font-display font-black uppercase tracking-widest text-blue" datetime={entry.data.date.toISOString()}>{fmtDate(entry.data.date)}</time>
-              <h3 class="mt-1 text-2xl italic uppercase">{entry.data.title}</h3>
+  <!-- Build log -->
+  <section class="border-t border-white/15">
+    <div class="mx-auto max-w-7xl px-5 md:px-10 pt-20 md:pt-32">
+      <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+        <p class:list={[label, 'text-white/60 md:pt-4']}>Build log</p>
+        <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+          <span class="block">Every update,</span><span class="block pl-[1.2em] text-blue glow-blue">dated.</span>
+        </h2>
+      </div>
+    </div>
+    {entries.length === 0 ? (
+      <p class="mx-auto max-w-7xl px-5 md:px-10 py-16 text-white/60">No updates yet — watch this space.</p>
+    ) : (
+      <ol class="mt-12 md:mt-16">
+        {entries.map(({ entry, Content: EntryContent }, i) => (
+          <li id={entry.id} class="border-t border-white/15 scroll-mt-20">
+            <div class="mx-auto max-w-7xl px-5 md:px-10 py-12 md:py-16 grid gap-8 md:grid-cols-12 md:items-start">
+              <div class:list={['md:col-span-5', i % 2 === 1 && 'md:order-2 md:col-start-8']}>
+                <time class:list={[label, 'text-blue']} datetime={entry.data.date.toISOString()}>{fmtDate(entry.data.date)}</time>
+                <h3 class="mt-3 uppercase leading-[.95] text-3xl md:text-5xl">{entry.data.title}</h3>
+                <div class="prose-tcr mt-5"><EntryContent /></div>
+                {entry.data.reel && <div class="mt-6 max-w-[240px]"><SocialEmbed url={entry.data.reel} title={entry.data.title} /></div>}
+              </div>
               {entry.data.image && (
                 <Image src={entry.data.image} alt={entry.data.imageAlt ?? entry.data.title} widths={[480, 800, 1200]}
-                  sizes="(min-width: 1024px) 720px, 100vw" class="mt-4 w-full aspect-[16/9] object-cover rounded-xl" />
+                  sizes="(min-width: 768px) 55vw, 100vw"
+                  class:list={['w-full aspect-[16/10] object-cover md:col-span-7', i % 2 === 1 ? 'md:order-1 md:col-start-1' : '']} />
               )}
-              <div class="prose-tcr mt-4"><EntryContent /></div>
-              {entry.data.reel && <div class="mt-5 max-w-xs"><SocialEmbed url={entry.data.reel} title={entry.data.title} /></div>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <!-- History: the light section -->
+  {d.timeline.length > 0 && (
+    <section class="bg-[#eeedf2] text-ink">
+      <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+        <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+          <p class:list={[label, 'text-ink/60 md:pt-4']}>History</p>
+          <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+            <span class="block">How it</span><span class="block pl-[1.2em]">got here</span>
+          </h2>
+        </div>
+        <ol class="mt-14 grid gap-0 md:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+          {d.timeline.map((t, i) => (
+            <li class="relative border-t-2 border-ink/80 pt-5 pb-8 pr-6">
+              <span class:list={['absolute -top-[7px] left-0 w-3 h-3 rotate-45', i === d.timeline.length - 1 ? 'bg-pink' : 'bg-ink']}></span>
+              <p class:list={[label, '!tracking-[.2em] text-ink/50']}>{t.date}</p>
+              <p class="mt-2 font-display font-black uppercase text-xl leading-tight">{t.title}</p>
+              {t.text && <p class="mt-2 text-sm text-ink/70">{t.text}</p>}
             </li>
           ))}
         </ol>
-      </section>
+      </div>
+    </section>
+  )}
 
-      {related.length > 0 && (
-        <section class="mt-14">
-          <SectionLabel no={no()} label="From the journal" />
-          <ul class="mt-5 grid gap-3">
-            {related.map((j) => (
-              <li><a href={`/journal/${j.id}`} class="card block p-5 font-display font-black italic uppercase text-xl hover:text-pink">{j.data.title} →</a></li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
+  <!-- Parts & partners -->
+  {parts.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+      <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+        <p class:list={[label, 'text-white/60 md:pt-4']}>Parts &amp; partners</p>
+        <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+          <span class="block">What went</span><span class="block pl-[1.2em] text-pink glow-pink">into it.</span>
+        </h2>
+      </div>
+      <ol class="mt-12 md:ml-[180px] border-t border-white/20">
+        {parts.map((p, i) => (
+          <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_1fr_1fr] gap-x-4 gap-y-1 py-6 border-b border-white/20">
+            <span class="font-display text-white/40">0{i + 1}</span>
+            <span class="font-display font-black uppercase text-xl md:text-2xl">
+              {p.url ? <a href={p.url} target="_blank" rel="noopener sponsored" class="hover:text-pink">{p.brand} — {p.product}</a> : <>{p.brand} — {p.product}</>}
+            </span>
+            {p.usedFor && <span class="col-start-2 md:col-start-3 text-white/65 md:self-center">{p.usedFor}</span>}
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 md:ml-[180px]"><PillLink href="/partner" label="Get your brand on a build" tone="pink" track="partner_click" /></div>
+    </section>
+  )}
 
-    <!-- Side column: spec sheet, parts & partners, history -->
-    <aside class="lg:sticky lg:top-24 self-start grid gap-8">
-      {d.specs.length > 0 && (
-        <section class="card p-6">
-          <h2 class="text-2xl italic uppercase">Spec sheet</h2>
-          <dl class="mt-4 divide-y divide-line">
-            {d.specs.map((s) => (
-              <div class="py-2.5 grid grid-cols-[100px_1fr] gap-3 text-sm">
-                <dt class="font-display font-semibold uppercase tracking-wider text-muted">{s.label}</dt>
-                <dd>{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
+  <!-- From the journal -->
+  {related.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-20">
+      <p class:list={[label, 'text-white/60 border-t border-white/20 pt-8']}>From the journal</p>
+      <ul class="mt-6 grid gap-6 md:grid-cols-3">
+        {related.map((j) => (
+          <li><a href={`/journal/${j.id}`} class="group block font-display font-black uppercase text-2xl leading-tight hover:text-pink">{j.data.title} <span class="inline-block group-hover:translate-x-1 transition">→</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 
-      {parts.length > 0 && (
-        <section class="card p-6 border-pink/60">
-          <h2 class="text-2xl italic uppercase">Parts & partners</h2>
-          <p class="mt-1 text-xs text-muted">Products that went into this build.</p>
-          <ul class="mt-4 grid gap-3">
-            {parts.map((p) => (
-              <li class="flex gap-3 items-start text-sm">
-                <span class="mt-1.5 shrink-0 w-2.5 h-2.5 bg-pink rotate-45"></span>
-                <span>
-                  {p.url
-                    ? <a href={p.url} target="_blank" rel="noopener sponsored" class="font-semibold text-white hover:text-pink">{p.brand} — {p.product}</a>
-                    : <span class="font-semibold text-white">{p.brand} — {p.product}</span>}
-                  {p.usedFor && <span class="block text-muted">{p.usedFor}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <a href="/partner" class="mt-5 inline-block text-xs font-display font-semibold uppercase tracking-wider text-pink" data-track="partner_click">Get your brand on a build →</a>
-        </section>
-      )}
-
-      {d.timeline.length > 0 && (
-        <section>
-          <h2 class="text-2xl italic uppercase">History</h2>
-          <ol class="mt-5 relative border-l-2 border-line pl-6 grid gap-5">
-            {d.timeline.map((t, i) => (
-              <li class="relative">
-                <span class:list={['absolute -left-[31px] top-1 w-3 h-3 rotate-45', i === d.timeline.length - 1 ? 'bg-pink shadow-[0_0_12px_#ff2d95]' : 'bg-blue']}></span>
-                <p class="text-xs font-display font-semibold uppercase tracking-widest text-muted">{t.date}</p>
-                <p class="font-display font-black uppercase">{t.title}</p>
-                {t.text && <p class="text-sm text-muted mt-1">{t.text}</p>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-    </aside>
-  </div>
+  <!-- Next build -->
+  {next.id !== project.id && (
+    <a href={`/projects/${next.id}`} class="group relative block h-[60svh] min-h-[380px] overflow-hidden mt-8">
+      <Image src={next.data.cover} alt="" widths={[640, 1024, 1600]} sizes="100vw" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+      <div class="absolute inset-0 bg-ink/60 group-hover:bg-ink/45 transition"></div>
+      <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-12">
+        <p class:list={[label, 'text-white/60']}>Next build →</p>
+        <p class="mt-3 font-display font-black uppercase leading-[.9] text-[clamp(2.4rem,7vw,6.5rem)]">
+          <span class="block">{nextA}</span>{nextB && <span class="block pl-[.8em] group-hover:text-pink transition-colors">{nextB}</span>}
+        </p>
+      </div>
+    </a>
+  )}
 </Base>
