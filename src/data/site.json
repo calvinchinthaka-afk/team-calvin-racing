@@ -11,9 +11,9 @@
   "bangAndFuel": "https://example.com/bang-and-fuel",
   "stats": [
     {
-      "value": "4,700+",
+      "value": "4,740",
       "label": "Instagram followers",
-      "note": "Verified account"
+      "note": "+14% in the last 30 days"
     },
     {
       "value": "1.5M",
@@ -30,7 +30,7 @@
       "note": "Instagram, Facebook & YouTube"
     }
   ],
-  "statsUpdated": "November 2026",
+  "statsUpdated": "27 November 2026",
   "socials": [
     {
       "name": "Instagram",

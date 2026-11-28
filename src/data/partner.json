@@ -2,48 +2,72 @@
   "_readme": "Everything on the Partner page that changes lives here. Anything with \"example\": true shows an 'Example' tag on the site — replace it with real info and remove the flag (or set it to false). Delete items to hide them.",
   "replyPromise": "I reply to every brand within 24 hours.",
   "audience": {
-    "example": true,
-    "source": "Instagram Insights, last 30 days",
+    "source": "Instagram Insights, 30 days to 27 November 2026",
+    "followers": "4,740",
+    "growth": "+588 followers (+14.3%) in 30 days",
     "age": [
       {
         "label": "13–17",
-        "pct": 6
+        "pct": 0.8
       },
       {
         "label": "18–24",
-        "pct": 28
+        "pct": 13.4
       },
       {
         "label": "25–34",
-        "pct": 38
+        "pct": 32.8
       },
       {
         "label": "35–44",
-        "pct": 18
+        "pct": 31.7
       },
       {
-        "label": "45+",
-        "pct": 10
+        "label": "45–54",
+        "pct": 13.5
+      },
+      {
+        "label": "55–64",
+        "pct": 5.6
+      },
+      {
+        "label": "65+",
+        "pct": 2.1
       }
     ],
     "gender": [
       {
         "label": "Men",
-        "pct": 82
+        "pct": 76.0
       },
       {
         "label": "Women",
-        "pct": 18
+        "pct": 24.0
       }
     ],
-    "ukShare": 70,
-    "topCities": [
-      "London",
-      "Birmingham",
-      "Manchester",
-      "Essex",
-      "Kent"
-    ]
+    "countries": [
+      {
+        "label": "United Kingdom",
+        "pct": 52.5
+      },
+      {
+        "label": "United States",
+        "pct": 14.3
+      },
+      {
+        "label": "India",
+        "pct": 3.0
+      },
+      {
+        "label": "Australia",
+        "pct": 2.5
+      },
+      {
+        "label": "Canada",
+        "pct": 1.9
+      }
+    ],
+    "english": 80.6
   },
   "offers": [
     {

@@ -15,9 +15,11 @@ import site from '../data/site.json';
 import p from '../data/partner.json';
 
 const sponsors = (await getCollection('sponsors')).filter((s) => s.data.kind === 'sponsor');
+// "154k" -> 154000, so the best reels sort by real views.
+const viewsNum = (v = '') => { const m = v.replace(/,/g, '').match(/([\d.]+)\s*([km])?/i); return m ? parseFloat(m[1]) * (m[2] ? (m[2].toLowerCase() === 'k' ? 1e3 : 1e6) : 1) : 0; };
 const bestReels = (await getMedia())
   .filter((m) => m.data.type === 'reel' && m.data.views)
-  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+  .sort((a, b) => viewsNum(b.data.views) - viewsNum(a.data.views))
   .slice(0, 3);
 const label = 'text-[11px] font-display font-semibold uppercase tracking-[.3em]';
 const Example = 'inline-block ml-3 align-middle text-[10px] font-display font-bold uppercase tracking-widest px-2 py-0.5 border border-current rounded-full';
@@ -79,7 +81,7 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
   <section class="bg-[#eeedf2] text-ink">
     <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
       <div class="grid gap-8 md:grid-cols-[180px_1fr]">
-        <p class:list={[label, 'text-ink/60 md:pt-4']}>The audience {p.audience.example && <span class={Example}>Example data</span>}</p>
+        <p class:list={[label, 'text-ink/60 md:pt-4']}>The audience</p>
         <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
           <span class="block">Who's</span><span class="block pl-[1.2em]">watching</span>
         </h2>
@@ -99,17 +101,29 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
         </div>
         <div class="grid gap-10 content-start">
           <div>
-            <p class:list={[label, 'text-ink/60']}>Based in the UK</p>
-            <p class="mt-2 font-display font-black text-6xl">{p.audience.ukShare}%</p>
+            <p class:list={[label, 'text-ink/60']}>Followers</p>
+            <p class="mt-2 font-display font-black text-6xl">{p.audience.followers}</p>
+            <p class="mt-1 text-sm text-ink/70">{p.audience.growth}</p>
           </div>
           <div>
             <p class:list={[label, 'text-ink/60']}>Gender</p>
             <p class="mt-2 font-display font-semibold text-xl">{p.audience.gender.map((g) => `${g.pct}% ${g.label.toLowerCase()}`).join(' · ')}</p>
           </div>
           <div>
-            <p class:list={[label, 'text-ink/60']}>Top locations</p>
-            <p class="mt-2 font-display font-semibold text-xl">{p.audience.topCities.join(' · ')}</p>
+            <p class:list={[label, 'text-ink/60']}>English-speaking</p>
+            <p class="mt-2 font-display font-semibold text-xl">{p.audience.english}%</p>
           </div>
+        </div>
+        <div class="lg:col-span-3">
+          <p class:list={[label, 'text-ink/60']}>Top countries</p>
+          <ul class="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-5">
+            {p.audience.countries.map((c, i) => (
+              <li class="border-t-2 border-ink/80 pt-3">
+                <p class:list={['font-display font-black', i === 0 ? 'text-5xl' : 'text-3xl']}>{c.pct}%</p>
+                <p class="mt-1 text-sm text-ink/70">{c.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <p class="mt-10 md:ml-[180px] text-xs text-ink/50">Source: {p.audience.source}.</p>
