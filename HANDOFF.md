@@ -1,11 +1,12 @@
 # Team Calvin Racing website — handoff
 
 **As of:** 28 November 2026
-**Status:** Built, builds cleanly (15 pages), checked in the browser at phone and desktop sizes. **Not deployed, not in git, no real content yet.**
+**Status:** Live on GitHub Pages, deploys automatically. **No real content yet** (placeholders throughout).
+**Live site:** https://calvinchinthaka-afk.github.io/team-calvin-racing/
+**Repo:** https://github.com/calvinchinthaka-afk/team-calvin-racing (public, branch `main`)
+**Local folder:** `~/Desktop/websites/tcr/team-calvin-racing`
 **Brief:** "Team Calvin Racing" tab of the Website Briefs doc — https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
 **Sister sites:** Bang and Fuel and Rare Now were built in the same session and handed off to their own chat tabs ("Bang & Fuel website", "Rare now"). Only Team Calvin Racing is here.
-
-> ⚠️ This project currently lives in a temporary folder that is deleted with this chat. Move it somewhere permanent (or push it to GitHub) before closing the chat.
 
 ---
 
@@ -28,7 +29,7 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 - Content: Astro content collections (Markdown + frontmatter) in `src/content/`, schemas in `src/content.config.ts`
 - Images: `astro:assets` → WebP, responsive, lazy. All current images are generated placeholders (`node scripts/make-placeholders.mjs`; never overwrites real files)
 - Forms: Formspree (endpoint in `src/data/site.json`)
-- Hosting: Cloudflare Pages (recommended) or GitHub Pages (`.github/workflows/deploy.yml`)
+- Hosting: **GitHub Pages** via `.github/workflows/deploy.yml` (every push to `main` + daily at 05:00 UTC). Served from the `/team-calvin-racing/` sub-folder: `astro.config.mjs` reads `SITE_URL` / `SITE_BASE` and a small build step prefixes root links. Local `npm run dev` stays at the root.
 
 ## Site map
 
@@ -62,8 +63,9 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 
 | Name | Where | Effect |
 | --- | --- | --- |
-| `PUBLIC_GA_ID` | Cloudflare variable or GitHub Actions variable | Turns on GA4 |
-| `INSTAGRAM_TOKEN` | Cloudflare secret or GitHub Actions secret | Home page pulls latest 3 reels; long-lived token, refresh every 60 days (see README) |
+| `PUBLIC_GA_ID` | GitHub → Settings → Secrets and variables → Actions → **Variables** | Turns on GA4 |
+| `SITE_URL`, `SITE_BASE` | GitHub Actions **variables** (optional) | Defaults to the github.io sub-folder. With a custom domain set `SITE_URL=https://yourdomain`, `SITE_BASE=/` |
+| `INSTAGRAM_TOKEN` | GitHub Actions **secret** | Home page pulls latest 3 reels; long-lived token, refresh every 60 days (see README) |
 | `CF_DEPLOY_HOOK` | GitHub Actions secret | Daily Cloudflare rebuild (only if using Cloudflare) |
 
 ## Analytics events (GA4)
@@ -74,7 +76,7 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 
 - **All photos** (neon placeholders) and `public/og-default.jpg`
 - `public/media-kit.pdf` (one-page placeholder)
-- Domain: `astro.config.mjs` `site:` and `public/robots.txt` (currently `teamcalvinracing.pages.dev`)
+- Domain: none yet (site is on the github.io address)
 - `site.json`: social handles (`YOUR_HANDLE`), `formEndpoint` (`YOUR_FORM_ID`), `heroVideo`, `showreel`, `bangAndFuel` (example.com)
 - Projects: timeline dates ("Year TBC"), Mini/Mazda years, Impreza power ("TBC"), **Parts & partners rows are examples**
 - Example content to edit or delete: `events/example-spring-show-2027.md`, all `media/example-*.md`
@@ -84,20 +86,18 @@ Day-to-day "how to add a project / build log / event / reel / sponsor / article"
 
 ## Not done / not verified
 
-- Not deployed; no GitHub repo; no domain connected
+- No custom domain connected
 - Formspree, GA4 and the Instagram feed are **untested** (no keys yet)
 - Search Console and GA4 setup steps are documented in the README but not done
 - Privacy: no cookie banner by request; UK rules on analytics cookies are changing, so check current ICO guidance before launch
 
 ## Suggested next steps
 
-1. Move the project to a permanent folder and `git init`; push to a new GitHub repo.
-2. Connect Cloudflare Pages (build `npm run build`, output `dist`).
-3. Buy the domain; update `astro.config.mjs` and `public/robots.txt`.
-4. Fill `site.json` (handles, Formspree, Bang and Fuel URL) and swap in real photos.
-5. Set `PUBLIC_GA_ID`; then Search Console (see README).
-6. Get an Instagram token for the auto-reels feed.
-7. Finish and publish the journal drafts, 1–2 a week.
+1. Buy the domain. Then: add `public/CNAME` with the domain, point DNS at GitHub Pages (A records `185.199.108.153`–`185.199.111.153`), set it in repo Settings → Pages → Custom domain, set the repo variables `SITE_URL` and `SITE_BASE=/`, and update `public/robots.txt`.
+2. Fill `site.json` (handles, Formspree, Bang and Fuel URL) and swap in real photos.
+3. Set `PUBLIC_GA_ID`; then Search Console (see README).
+4. Get an Instagram token for the auto-reels feed.
+5. Finish and publish the journal drafts, 1–2 a week.
 
 ## Open questions from the brief
 
