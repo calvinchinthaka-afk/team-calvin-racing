@@ -162,3 +162,9 @@ Day-to-day "how to add a build log / event / reel / sponsor / article" steps are
 - Current sponsor names and logos; charity partners.
 - Podcast platform.
 - Email on the domain (e.g. hello@teamracing.uk). This would need MX records in GoDaddy.
+
+## Event listings (draft, not live yet)
+- `/events` shows the confirmed shows in `src/data/listings.json` plus approved listings from Supabase. Areas and towns are in `src/lib/events-directory.ts`.
+- `/events/list-your-event` is the free sign-in and dashboard. In `npm run dev` it runs in practice mode, in one browser only.
+- To switch it on: create a Supabase project, run `supabase/events.sql`, add `https://teamracing.uk/events/list-your-event` as a sign-in redirect URL, connect an email sender (SMTP), set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` as GitHub repository variables, then give the site owner `role: admin` in `app_metadata`. Without the two variables the live page shows an Instagram message link instead.
+- The partner and contact forms copy the message and open Instagram until `formEndpoint` in `src/data/site.json` is set.

@@ -23,7 +23,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Root-relative images (e.g. /og-default.jpg) need the base folder; Astro's own image URLs already include it.
 const ogImage = new URL(image.startsWith('/') && !image.startsWith(base + '/') ? base + image : image, Astro.site);
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
-const onPartnerPage = Astro.url.pathname.slice(base.length).startsWith('/partner');
 
 const baseSchema = {
   '@context': 'https://schema.org',
@@ -42,7 +41,7 @@ const schemas = [baseSchema, ...(schema ? (Array.isArray(schema) ? schema : [sch
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07070c" />
+    <meta name="theme-color" content="#000000" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -90,26 +89,7 @@ const schemas = [baseSchema, ...(schema ? (Array.isArray(schema) ? schema : [sch
     </main>
     <Footer />
 
-    {!onPartnerPage && (
-      <a href="/partner" data-track="partner_click" data-sticky-cta
-         class="btn btn-pink fixed z-40 bottom-4 right-4 md:bottom-6 md:right-6 shadow-[0_0_30px_#ff2d9588] translate-y-24 opacity-0 transition-all duration-300">
-        Partner with me
-      </a>
-    )}
-
     <script>
-      // Sticky "Partner with me" button: appears once you scroll past the first screen.
-      const cta = document.querySelector<HTMLElement>('[data-sticky-cta]');
-      if (cta) {
-        const toggle = () => {
-          const show = scrollY > innerHeight * 0.6;
-          cta.classList.toggle('translate-y-24', !show);
-          cta.classList.toggle('opacity-0', !show);
-        };
-        addEventListener('scroll', toggle, { passive: true });
-        toggle();
-      }
-
       // Analytics events: [data-track] clicks + outbound clicks to socials / Bang and Fuel.
       const track = (name: string, params: Record<string, string> = {}) => (window as any).tcrTrack?.(name, params);
       document.addEventListener('click', (e) => {

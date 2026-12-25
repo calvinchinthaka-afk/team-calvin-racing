@@ -14,10 +14,10 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
 ---
 
-<header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', overlay ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-line']}
+<header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', overlay ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-white/10']}
         data-header={overlay ? 'overlay' : undefined}>
   <div class="mx-auto max-w-7xl px-5 md:px-10 h-16 flex items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-xl leading-none">
+    <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-lg md:text-xl leading-none whitespace-nowrap">
       <span class="inline-block w-7 h-7 relative" aria-hidden="true">
         <span class="absolute inset-y-0 left-0 w-2 bg-pink -skew-x-[20deg]"></span>
         <span class="absolute inset-y-0 left-2.5 w-2 bg-blue -skew-x-[20deg]"></span>
@@ -26,12 +26,12 @@ const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
       <span>Team <span class="text-pink">Calvin</span> Racing</span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-5 text-sm font-display font-semibold uppercase tracking-wider" aria-label="Main">
+    <nav class="hidden md:flex items-center gap-5 text-[15px] font-medium" aria-label="Main">
       {links.map((l) => (
         <a href={l.href} class:list={['hover:text-pink transition-colors', isActive(l.href) ? 'text-pink' : 'text-white/80']}
            aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a href="/partner" class="btn btn-pink !py-2 !px-4 text-xs" data-track="partner_click">Partner with me</a>
+      <a href="/partner" class="btn btn-ghost !py-2 !px-4 !text-[15px]" data-track="partner_click">Partner with me</a>
     </nav>
 
     <details class="md:hidden relative group">
@@ -41,7 +41,7 @@ const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
           <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </summary>
-      <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-4 py-4 flex flex-col gap-1 font-display uppercase tracking-wider" aria-label="Mobile">
+      <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-4 py-4 flex flex-col gap-1" aria-label="Mobile">
         {links.map((l) => (
           <a href={l.href} class:list={['py-3 border-b border-line/60', isActive(l.href) ? 'text-pink' : '']}>{l.label}</a>
         ))}
@@ -49,20 +49,17 @@ const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
       </nav>
     </details>
   </div>
-  <div class:list={['livery !h-[3px] origin-left transition-opacity', overlay && 'opacity-0']} data-header-stripe></div>
 </header>
 
 <script>
   // Home page: header floats over the hero, then turns solid once you scroll.
   const h = document.querySelector<HTMLElement>('[data-header="overlay"]');
   if (h) {
-    const stripe = h.querySelector<HTMLElement>('[data-header-stripe]');
     const on = () => {
       const solid = scrollY > 40;
       h.classList.toggle('bg-ink/85', solid); h.classList.toggle('backdrop-blur', solid);
-      h.classList.toggle('border-line', solid); h.classList.toggle('bg-transparent', !solid);
+      h.classList.toggle('border-white/10', solid); h.classList.toggle('bg-transparent', !solid);
       h.classList.toggle('border-transparent', !solid);
-      stripe?.classList.toggle('opacity-0', !solid);
     };
     addEventListener('scroll', on, { passive: true });
     on();

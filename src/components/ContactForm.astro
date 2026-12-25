@@ -1,92 +1,56 @@
 ---
-// Posts to Formspree (free tier). Set `formEndpoint` in src/data/site.json.
+// Posts to Formspree (free tier) once `formEndpoint` is set in src/data/site.json.
+// Until then the same form copies the finished message and opens Instagram, so nothing is lost.
 import site from '../data/site.json';
 interface Props { variant?: 'general' | 'partner' }
 const { variant = 'general' } = Astro.props;
-// Until a real Formspree address is set, a form would only ever fail, so show Instagram instead.
 const ready = !site.formEndpoint.includes('YOUR_FORM_ID');
-const subject = variant === 'partner' ? 'New partnership enquiry — Team Calvin Racing' : 'New message — Team Calvin Racing';
+const partner = variant === 'partner';
+const subject = partner ? 'New partnership enquiry, Team Calvin Racing' : 'New message, Team Calvin Racing';
+const about = partner
+  ? ['Brand activation at shows', 'Social videos', 'Unboxing', 'Product application', 'Product testing', 'Build feature', 'Press or media', 'Something else']
+  : ['General', 'Partnership or sponsorship', 'Press or media', 'Community, get involved', 'Young people, schools and colleges', 'Events'];
 ---
 
-{!ready && (
-  <div class="grid gap-5 justify-items-start">
-    <h3 class="uppercase text-2xl md:text-3xl">Message me on Instagram</h3>
-    <p class="text-white/75 max-w-md">{variant === 'partner'
-      ? "Tell me your brand, the product and what you'd like to make. That's enough to get started."
-      : 'It goes straight to me, and it is the quickest way to get a reply.'}</p>
-    <a href="https://ig.me/m/teamcalvinracing" target="_blank" rel="noopener" class="btn btn-pink">Message @teamcalvinracing</a>
-  </div>
-)}
-{ready && <form action={site.formEndpoint} method="POST" class="grid gap-4" data-contact-form data-variant={variant}>
+<form action={ready ? site.formEndpoint : 'https://ig.me/m/teamcalvinracing'} method={ready ? 'POST' : 'GET'} class="grid gap-8" data-contact-form data-variant={variant} data-ready={String(ready)}>
   <input type="hidden" name="_subject" value={subject} />
   <!-- Honeypot: bots fill this in, humans never see it -->
   <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
-
-  <div class="grid gap-4 sm:grid-cols-2">
-    <label class="grid gap-1.5 text-sm">
-      <span class="font-display uppercase tracking-wider">Name</span>
-      <input class="field" name="name" required autocomplete="name" />
-    </label>
-    <label class="grid gap-1.5 text-sm">
-      <span class="font-display uppercase tracking-wider">Email</span>
-      <input class="field" type="email" name="email" required autocomplete="email" />
-    </label>
-  </div>
-
-  {variant === 'partner' && (
-    <div class="grid gap-4 sm:grid-cols-2">
-      <label class="grid gap-1.5 text-sm">
-        <span class="font-display uppercase tracking-wider">Brand / company</span>
-        <input class="field" name="company" required autocomplete="organization" />
-      </label>
-      <label class="grid gap-1.5 text-sm">
-        <span class="font-display uppercase tracking-wider">Interested in</span>
-        <select class="field" name="interest">
-          <option>Brand activation</option>
-          <option>Social videos</option>
-          <option>Unboxing</option>
-          <option>Application</option>
-          <option>Product testing</option>
-          <option>Build feature</option>
-          <option>Something else</option>
-        </select>
-      </label>
-    </div>
-  )}
-
-  {variant === 'general' && (
-    <label class="grid gap-1.5 text-sm">
-      <span class="font-display uppercase tracking-wider">What's it about?</span>
-      <select class="field" name="topic" data-topic>
-        <option>General</option>
-        <option>Partnership / sponsorship</option>
-        <option>Press / media</option>
-        <option>Community / get involved</option>
-        <option value="Young people / schools">Young people, schools &amp; colleges</option>
-        <option>Events</option>
-      </select>
-    </label>
-  )}
-
-  <label class="grid gap-1.5 text-sm">
-    <span class="font-display uppercase tracking-wider">Message</span>
-    <textarea class="field min-h-36" name="message" required></textarea>
+  <label class="grid gap-1">What's it about?
+    <select class="line-field" name="about" required data-topic><option value="">Please choose</option>{about.map((a) => <option>{a}</option>)}</select>
   </label>
-
-  <button type="submit" class="btn btn-pink justify-self-start">Send message</button>
-  <p class="text-sm" role="status" aria-live="polite" data-form-status></p>
-</form>}
+  <div class="grid gap-8 sm:grid-cols-2">
+    <label class="grid gap-1">Name<input class="line-field" name="name" required autocomplete="name" /></label>
+    {partner && <label class="grid gap-1">Brand or company<input class="line-field" name="company" required autocomplete="organization" /></label>}
+    <label class="grid gap-1">Email<input class="line-field" type="email" name="email" required autocomplete="email" /></label>
+  </div>
+  <label class="grid gap-2">Message<textarea class="line-field min-h-40" name="message" required></textarea></label>
+  <button type="submit" class:list={['btn justify-self-start', partner ? 'bg-black text-white hover:bg-black/80' : 'btn-pink']}>{ready ? 'Send enquiry' : 'Copy and open Instagram'}</button>
+  {!ready && <p class="text-sm opacity-70 -mt-4">This copies your message and opens my Instagram inbox. Paste it there and press send.</p>}
+  <p role="status" aria-live="polite" data-form-status></p>
+</form>
 
 <script>
   // /contact?topic=schools preselects the young people / schools option
   const topic = new URLSearchParams(location.search).get('topic');
   const sel = document.querySelector<HTMLSelectElement>('[data-topic]');
-  if (sel && topic === 'schools') sel.value = 'Young people / schools';
+  if (sel && topic === 'schools') sel.value = 'Young people, schools and colleges';
 
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (form.dataset.ready !== 'true') {
+        const d = new FormData(form);
+        const text = [d.get('about'), d.get('message'), [d.get('name'), d.get('company'), d.get('email')].filter(Boolean).join(', ')].join('\n\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = 'Copied. Paste it into the Instagram chat and press send.';
+        } catch { status.textContent = 'Your browser blocked copying. Select your message, copy it, then paste it into Instagram.'; }
+        window.open(form.action, '_blank', 'noopener');
+        (window as any).tcrTrack?.('instagram_enquiry');
+        return;
+      }
       const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
       btn.disabled = true;
       status.textContent = 'Sending…';
@@ -95,12 +59,10 @@ const subject = variant === 'partner' ? 'New partnership enquiry — Team Calvin
         if (!res.ok) throw new Error();
         form.reset();
         (window as any).tcrTrack?.(form.dataset.variant === 'partner' ? 'partner_enquiry' : 'contact_enquiry');
-        status.textContent = 'Thanks — message received. I’ll get back to you soon.';
-        status.className = 'text-sm text-blue';
-      } catch {
+        status.textContent = 'Thanks, I’ve got your message. I’ll get back to you soon.';
+              } catch {
         status.textContent = 'Something went wrong. Please try again or message me on Instagram.';
-        status.className = 'text-sm text-pink';
-      } finally {
+              } finally {
         btn.disabled = false;
       }
     });

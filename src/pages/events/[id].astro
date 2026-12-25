@@ -31,12 +31,12 @@ const schema = {
       {d.link && <a href={d.link} target="_blank" rel="noopener" class="btn btn-blue">Event info</a>}
     </div>
   </PageHeader>
-  <div class="mx-auto max-w-6xl px-4 pt-10">
+  <div class="mx-auto max-w-7xl px-5 md:px-10 pt-10">
     {d.reel && <div class="max-w-xs mb-10"><SocialEmbed url={d.reel} title={d.title} /></div>}
     <div class="prose-tcr"><Content /></div>
     {d.gallery.length > 0 && (
       <section class="mt-10">
-        <h2 class="text-2xl italic uppercase mb-5">Gallery</h2>
+        <h2 class="text-2xl uppercase mb-5">Gallery</h2>
         <Gallery images={d.gallery} />
       </section>
     )}

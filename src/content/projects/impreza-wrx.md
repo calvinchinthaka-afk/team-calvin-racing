@@ -27,7 +27,6 @@ parts:
 timeline:
   - date: "Year TBC"
     title: Bought the car
-    text: Replace with the story of how the Impreza came home.
   - date: "Year TBC"
     title: Livery designed and applied
     text: JTCC / Super GT300-inspired design, drawn up by Calvin.
@@ -40,6 +39,4 @@ timeline:
     text: Every bracket and component stripped and powder coated.
 ---
 
-The Impreza is the heart of Team Calvin Racing. Write the full story of the car here — where it came from, why the GT300 look, and what's next.
-
-Everything in this box is plain Markdown, so **bold**, lists and links all work.
+The Impreza is the heart of Team Calvin Racing.

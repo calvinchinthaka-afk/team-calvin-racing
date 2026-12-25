@@ -23,6 +23,8 @@ jobs:
     env:
       INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
       PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
       # Served at https://calvinchinthaka-afk.github.io/team-calvin-racing/ until a custom domain is added.
       # With a custom domain: set the repo variables SITE_URL=https://yourdomain and SITE_BASE=/ (or delete these two lines).
       SITE_URL: ${{ vars.SITE_URL || 'https://teamracing.uk' }}

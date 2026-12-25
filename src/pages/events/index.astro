@@ -1,48 +1,148 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { getEvents, fmtDate } from '../../lib/content';
-import type { CollectionEntry } from 'astro:content';
+import PillLink from '../../components/PillLink.astro';
+import { getEvents } from '../../lib/content';
+import { regions, places, eventTypes, upcoming, when, monthOf, type Listing } from '../../lib/events-directory';
+import { approved } from '../../lib/events-store';
+import official from '../../data/listings.json';
 
-const { upcoming, past } = await getEvents();
-const schema = upcoming.map((e) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Event',
-  name: e.data.title,
-  startDate: e.data.date.toISOString().slice(0, 10),
-  location: { '@type': 'Place', name: e.data.location },
-  description: e.data.summary,
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+// Approved listings are baked in at build time (for Google) and refreshed in the browser.
+const listed = await approved().catch(() => [] as Listing[]);
+const all = upcoming([...(official as Listing[]), ...listed]);
+const shows = await getEvents();
+const visited = [...shows.upcoming, ...shows.past];
+const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
+const schema = all.map((e) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: e.title, startDate: e.starts, endDate: e.ends || e.starts,
+  location: { '@type': 'Place', name: e.venue, address: `${e.place}, ${e.region}, UK` }, description: e.summary, ...(e.link && { url: e.link }),
 }));
-const groups: [string, CollectionEntry<'events'>[]][] = [['Upcoming', upcoming], ['Shows attended', past]];
 ---
 
-<Base title="Events" description="Car shows Team Calvin Racing has attended and is heading to next — London and across the UK, with photo galleries from each." schema={schema}>
-  <PageHeader kicker="10–20 shows a year" title="Events" intro="Where the Impreza's been and where to find it next. Come and say hello." />
+<Base title="UK car events" description="Find car meets, shows and club events near you, by region and town, or list your own car event for free." schema={schema}>
+  <PageHeader title="Find a car event near you" intro="Meets, shows and club days across the UK. Running one? List it here for free.">
+    <div class="mt-8"><PillLink href="/events/list-your-event" label="List your event" track="list_event_click" /></div>
+  </PageHeader>
 
-  {groups.map(([label, list]) => (
-    <section class="mx-auto max-w-6xl px-4 pt-12">
-      <h2 class="text-2xl md:text-3xl italic uppercase">{label}</h2>
-      {list.length === 0 ? <p class="mt-4 text-muted">Nothing announced yet — follow on Instagram for dates.</p> : (
-        <ul class="mt-6 grid gap-5 md:grid-cols-2">
-          {list.map((e) => (
-            <li>
-              <a href={`/events/${e.id}`} class="card group grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] h-full">
-                {e.data.gallery[0]
-                  ? <Image src={e.data.gallery[0].src} alt="" width={320} height={320} class="w-full h-full object-cover" />
-                  : <span class="bg-gradient-to-br from-pink/40 to-blue/40"></span>}
-                <div class="p-5">
-                  <time class="text-xs font-display uppercase tracking-widest text-blue" datetime={e.data.date.toISOString()}>{fmtDate(e.data.date)}</time>
-                  <h3 class="mt-1 text-xl italic uppercase group-hover:text-pink">{e.data.title}</h3>
-                  <p class="text-sm text-muted">{e.data.location}</p>
-                  <p class="mt-2 text-sm text-white/80 line-clamp-2">{e.data.summary}</p>
-                </div>
-              </a>
-            </li>
+  <section class="mx-auto max-w-7xl px-5 md:px-10" data-directory>
+    <div class="border-y border-white/20 py-8 grid gap-7">
+      <fieldset>
+        <legend class="sr-only">Area</legend>
+        <div class="flex flex-wrap gap-x-7 gap-y-1" data-regions>
+          {['All of the UK', ...regions].map((r, i) => (
+            <button type="button" data-region={i ? r : ''} aria-pressed={i ? 'false' : 'true'}
+              class="py-2 border-b border-transparent text-white/60 hover:text-white aria-pressed:text-white aria-pressed:border-white transition-colors">{r}</button>
           ))}
-        </ul>
-      )}
-    </section>
-  ))}
+        </div>
+      </fieldset>
+      <fieldset hidden data-places-wrap>
+        <legend class="sr-only">Town or district</legend>
+        <div class="flex flex-wrap gap-2" data-places></div>
+      </fieldset>
+      <label class="flex items-center gap-4 text-white/60 max-w-xs">
+        <span class="shrink-0">Type</span>
+        <select class="line-field !text-white" data-type><option value="">All events</option>{eventTypes.map((t) => <option>{t}</option>)}</select>
+      </label>
+    </div>
+    <p class="mt-6 text-white/60" role="status" data-count-line></p>
+
+    <div data-results>
+      {all.map((e, i) => (
+        <Fragment>
+          {(i === 0 || monthOf(all[i - 1]) !== monthOf(e)) && <h2 class="t2 mt-14 mb-4 first:mt-8">{monthOf(e)}</h2>}
+          <article class="border-t border-white/15 py-6 grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr_16rem]">
+            <time datetime={e.starts} class="text-white/75 tabular-nums">{when(e)}</time>
+            <div>
+              <h3 class="text-xl md:text-2xl">{e.title}</h3>
+              <p class="mt-2 max-w-xl text-white/70">{e.summary}</p>
+              {e.link && <a href={e.link} target="_blank" rel="noopener nofollow" class="mt-3 inline-block underline underline-offset-4 decoration-white/40 hover:decoration-white">Event website</a>}
+            </div>
+            <p class="text-white/75 mt-2 md:mt-0">{e.venue}{!e.venue.includes(e.place) && <><br />{e.place}</>}<br /><span class="text-white/55">{e.region}, {e.free_entry ? 'free entry' : 'tickets needed'}</span></p>
+          </article>
+        </Fragment>
+      ))}
+    </div>
+    <div hidden class="py-14 border-t border-white/15 mt-8" data-empty>
+      <h2 class="t2">Nothing listed here yet</h2>
+      <p class="mt-3 text-white/70 max-w-md">Try the wider region, or be the first to put an event on the map.</p>
+      <div class="mt-6"><PillLink href="/events/list-your-event" label="List your event" /></div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 md:px-10 mt-24 md:mt-36">
+    <h2 class="t2">Where I've been</h2>
+    <ul class="mt-8 border-t border-white/15">
+      {visited.map((e) => (
+        <li class="border-b border-white/15"><a href={`/events/${e.id}`} class="group grid gap-x-8 py-4 md:grid-cols-[9rem_1fr_16rem]">
+          <time class="text-white/60" datetime={e.data.date.toISOString()}>{day(e.data.date)}</time>
+          <span class="font-medium group-hover:text-pink transition-colors">{e.data.title}</span>
+          <span class="text-white/60">{e.data.location}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  <script type="application/json" data-official set:html={JSON.stringify(official).replace(/</g, '\\u003c')} />
 </Base>
+
+<script>
+  import { places, upcoming, when, monthOf, type Listing } from '../../lib/events-directory';
+  import { approved } from '../../lib/events-store';
+
+  const root = document.querySelector<HTMLElement>('[data-directory]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const results = $('[data-results]'), wrap = $('[data-places-wrap]'), chips = $('[data-places]'), type = $<HTMLSelectElement>('[data-type]');
+  const official = JSON.parse(document.querySelector('[data-official]')!.textContent!) as Listing[];
+  let all = upcoming(official);
+  const q = new URLSearchParams(location.search);
+  let region = q.get('region') ?? '', place = q.get('place') ?? '';
+  if (!places[region]) region = place = '';
+  type.value = q.get('type') ?? '';
+  if (type.selectedIndex < 0) type.value = '';
+
+  // Listings are written by the public, so everything goes in as text, never as HTML.
+  const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+  const row = (e: Listing) => {
+    const a = el('article', 'border-t border-white/15 py-6 grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr_16rem]');
+    const t = el('time', 'text-white/75 tabular-nums', when(e)) as HTMLTimeElement; t.dateTime = e.starts;
+    const m = el('div'); m.append(el('h3', 'text-xl md:text-2xl break-words', e.title), el('p', 'mt-2 max-w-xl text-white/70 break-words', e.summary));
+    if (e.link && /^https?:\/\//.test(e.link)) {
+      const l = el('a', 'mt-3 inline-block underline underline-offset-4 decoration-white/40 hover:decoration-white', 'Event website') as HTMLAnchorElement;
+      l.href = e.link; l.target = '_blank'; l.rel = 'noopener nofollow ugc'; m.append(l);
+    }
+    const w = el('p', 'text-white/75 mt-2 md:mt-0', e.venue);
+    if (!e.venue.includes(e.place)) w.append(el('br'), e.place);
+    w.append(el('br'), el('span', 'text-white/55', `${e.region}, ${e.free_entry ? 'free entry' : 'tickets needed'}`));
+    a.append(t, m, w); return a;
+  };
+
+  const draw = () => {
+    root.querySelectorAll<HTMLElement>('[data-region]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === region)));
+    wrap.hidden = !region;
+    if (region) {
+      // Include any town a listing uses that is not in the standard list.
+      const towns = [...new Set([...places[region], ...all.filter((l) => l.region === region).map((l) => l.place)])];
+      chips.replaceChildren(...['', ...towns].map((p) => {
+        const n = all.filter((l) => l.region === region && l.place === p).length;
+        const b = el('button', 'px-4 py-2 text-sm border border-white/25 text-white/75 hover:border-white aria-pressed:bg-white aria-pressed:text-black transition-colors', p ? p + (n ? ` (${n})` : '') : `All of ${region}`);
+        b.setAttribute('type', 'button'); b.dataset.place = p; b.setAttribute('aria-pressed', String(p === place)); return b;
+      }));
+    }
+    const list = all.filter((l) => (!region || l.region === region) && (!place || l.place === place) && (!type.value || l.type === type.value));
+    const out: HTMLElement[] = []; let month = '';
+    for (const l of list) { const m = monthOf(l); if (m !== month) { out.push(el('h2', 't2 mt-14 mb-4 first:mt-8', m)); month = m; } out.push(row(l)); }
+    results.replaceChildren(...out);
+    $('[data-empty]').hidden = list.length > 0;
+    const where = place || region || 'the UK';
+    $('[data-count-line]').textContent = list.length ? `${list.length} upcoming ${list.length === 1 ? 'event' : 'events'} in ${where}` : '';
+    const s = new URLSearchParams(); if (region) s.set('region', region); if (place) s.set('place', place); if (type.value) s.set('type', type.value);
+    history.replaceState(null, '', location.pathname + (s.size ? '?' + s : ''));
+  };
+  root.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return;
+    if (b.dataset.region !== undefined) { region = b.dataset.region; place = ''; draw(); }
+    else if (b.dataset.place !== undefined) { place = b.dataset.place; draw(); chips.querySelector<HTMLElement>('[aria-pressed=true]')?.focus(); }
+  });
+  type.addEventListener('change', draw);
+  draw();
+  approved().then((l) => { if (l.length) { all = upcoming([...official, ...l]); draw(); } }).catch(() => {});
+</script>

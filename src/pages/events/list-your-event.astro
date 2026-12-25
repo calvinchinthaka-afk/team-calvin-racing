@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PillLink from '../../components/PillLink.astro';
+import { regions, eventTypes } from '../../lib/events-directory';
+import { mode } from '../../lib/events-store';
+---
+
+<Base title="List your car event for free" description="Running a car meet, club day or show in the UK? List it on Team Calvin Racing for free.">
+  <PageHeader title="List your event, free" intro="For car clubs, organisers and anyone running a meet. I check every event before it goes on the site." />
+
+  <div class="mx-auto max-w-3xl px-5 md:px-10 md:mx-[max(0px,calc((100vw-80rem)/2))]">
+    {mode === 'off' ? (
+      <div class="border-t border-white/20 pt-8">
+        <h2 class="t2">Send it to me on Instagram</h2>
+        <p class="mt-4 text-white/75 max-w-md">Online listing opens soon. Until then, message me the name, date and place, and I'll add it.</p>
+        <div class="mt-7"><PillLink href="https://ig.me/m/teamcalvinracing" label="Message @teamcalvinracing" /></div>
+      </div>
+    ) : (
+      <div data-app>
+        {mode === 'practice' && <p class="border border-white/30 px-4 py-3 mb-10 text-sm text-white/75">Practice mode. Nothing you add here leaves this browser, and any email address will sign you in.</p>}
+        <p class="mb-6" role="alert" data-error hidden></p>
+
+        <form data-signin hidden class="border-t border-white/20 pt-8 grid gap-6 max-w-md">
+          <h2 class="t2">Sign in</h2>
+          <p class="text-white/75">Enter your email and I'll send you a sign-in link. There's no password to remember.</p>
+          <label class="grid gap-1">Email<input class="line-field" type="email" name="email" required autocomplete="email" /></label>
+          <button class="btn btn-pink justify-self-start">Send my link</button>
+          <p class="text-sm text-white/60">Your email is only used to manage your events. See <a class="underline" href="/privacy">privacy</a>.</p>
+        </form>
+        <div data-sent hidden class="border-t border-white/20 pt-8"><h2 class="t2">Check your email</h2><p class="mt-3 text-white/75">Open the link on this device to sign in.</p></div>
+
+        <div data-dash hidden>
+          <div class="flex flex-wrap justify-between gap-4 border-t border-white/20 pt-5 text-white/70">
+            <p class="break-all" data-who></p><button type="button" class="underline underline-offset-4" data-signout>Sign out</button>
+          </div>
+          <section data-review hidden class="mt-14"><h2 class="t2">Waiting for your OK</h2><ul class="mt-5 border-t border-white/15" data-waiting></ul></section>
+          <section class="mt-14"><h2 class="t2">Your events</h2><ul class="mt-5 border-t border-white/15" data-mine></ul></section>
+
+          <form data-event class="mt-16 grid gap-7">
+            <h2 class="t2" data-form-title>Add an event</h2>
+            <label class="grid gap-1">Event name<input class="line-field" name="title" required minlength="3" maxlength="90" /></label>
+            <div class="grid gap-7 sm:grid-cols-2">
+              <label class="grid gap-1">Type of event<select class="line-field" name="type" required><option value="">Choose one</option>{eventTypes.map((t) => <option>{t}</option>)}</select></label>
+              <label class="grid gap-1">Club or organiser (optional)<input class="line-field" name="host" maxlength="80" /></label>
+              <label class="grid gap-1">Starts<input class="line-field" type="date" name="starts" required /></label>
+              <label class="grid gap-1">Ends (if more than a day)<input class="line-field" type="date" name="ends" /></label>
+              <label class="grid gap-1">Area<select class="line-field" name="region" required><option value="">Choose one</option>{regions.map((r) => <option>{r}</option>)}</select></label>
+              <label class="grid gap-1">Town or district<input class="line-field" name="place" list="towns" required minlength="2" maxlength="60" autocomplete="off" /><datalist id="towns"></datalist></label>
+            </div>
+            <label class="grid gap-1">Venue and postcode<input class="line-field" name="venue" required minlength="2" maxlength="120" /></label>
+            <label class="grid gap-1">Website or social link (optional)<input class="line-field" type="url" name="link" maxlength="300" placeholder="https://" /></label>
+            <label class="grid gap-2">What should people know?<textarea class="line-field min-h-32" name="summary" required minlength="10" maxlength="400"></textarea></label>
+            <label class="flex items-center gap-3"><input type="checkbox" name="free_entry" class="w-5 h-5 accent-white" checked /> Free to get in</label>
+            <div class="flex flex-wrap items-center gap-5"><button class="btn btn-pink" data-save>Send for checking</button><button type="button" class="underline underline-offset-4" data-cancel hidden>Cancel changes</button></div>
+          </form>
+          <p class="mt-5" role="status" data-done></p>
+        </div>
+      </div>
+    )}
+  </div>
+</Base>
+
+<script>
+  import { places, when, today, type Listing } from '../../lib/events-directory';
+  import { openStore, type Draft } from '../../lib/events-store';
+
+  const app = document.querySelector<HTMLElement>('[data-app]');
+  if (app) start(app);
+
+  async function start(app: HTMLElement) {
+    const $ = <T extends HTMLElement>(s: string) => app.querySelector<T>(s)!;
+    const err = $('[data-error]'), done = $('[data-done]'), signin = $<HTMLFormElement>('[data-signin]'), form = $<HTMLFormElement>('[data-event]');
+    const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const store = await openStore();
+    let editing: string | undefined;
+
+    // Runs one action, and says plainly if it fails.
+    const run = async (fn: () => Promise<void>, btn?: HTMLButtonElement | null) => {
+      err.hidden = true; if (btn) btn.disabled = true;
+      try { await fn(); } catch (e) { err.textContent = `That didn't work: ${(e as Error).message}`; err.hidden = false; err.scrollIntoView({ block: 'center' }); }
+      finally { if (btn) btn.disabled = false; }
+    };
+    const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+    const button = (text: string, fn: () => Promise<void>) => { const b = el('button', 'underline underline-offset-4', text) as HTMLButtonElement; b.type = 'button'; b.onclick = () => run(fn, b); return b; };
+    const label = { pending: 'Being checked', approved: 'On the site', rejected: 'Not accepted' };
+
+    const item = (l: Listing, buttons: HTMLElement[], full = false) => {
+      const li = el('li', 'border-b border-white/15 py-5 flex flex-wrap justify-between gap-x-8 gap-y-3');
+      const t = el('div', 'min-w-0');
+      t.append(el('p', 'font-medium break-words', l.title), el('p', 'text-white/60', `${when(l)}, ${l.place}`));
+      if (full) t.append(el('p', 'mt-2 text-white/75 max-w-lg break-words', `${l.type}. ${l.venue}. ${l.summary}${l.link ? ' ' + l.link : ''}`));
+      else t.append(el('p', 'mt-1 text-sm text-white/75', label[l.status ?? 'pending']));
+      const b = el('div', 'flex gap-5'); b.append(...buttons); li.append(t, b); return li;
+    };
+    const towns = () => $('#towns').replaceChildren(...(places[f('region').value] ?? []).map((p) => { const o = document.createElement('option'); o.value = p; return o; }));
+    const reset = () => { editing = undefined; form.reset(); towns(); $('[data-form-title]').textContent = 'Add an event'; $('[data-save]').textContent = 'Send for checking'; $('[data-cancel]').hidden = true; };
+    const edit = (l: Listing) => {
+      editing = l.id;
+      for (const k of ['title', 'type', 'host', 'starts', 'ends', 'region', 'place', 'venue', 'link', 'summary'] as const) f(k).value = l[k] ?? '';
+      f('free_entry').checked = l.free_entry; towns();
+      $('[data-form-title]').textContent = 'Change your event'; $('[data-save]').textContent = 'Save and send for checking'; $('[data-cancel]').hidden = false;
+      form.scrollIntoView(); f('title').focus({ preventScroll: true });
+    };
+
+    const render = async () => {
+      const me = await store.me();
+      signin.hidden = !!me; $('[data-dash]').hidden = !me;
+      if (!me) return;
+      $('[data-who]').textContent = `Signed in as ${me.email}`;
+      const mine = await store.mine();
+      $('[data-mine]').replaceChildren(...(mine.length ? mine.map((l) => item(l, [
+        button('Change', async () => edit(l)),
+        button('Delete', async () => { if (confirm(`Delete "${l.title}"? This can't be undone.`)) { await store.remove(l.id); if (editing === l.id) reset(); await render(); } }),
+      ])) : [el('li', 'py-5 text-white/60', 'Nothing yet. Add your first event below.')]));
+      const waiting = me.admin ? await store.waiting() : [];
+      $('[data-review]').hidden = !waiting.length;
+      $('[data-waiting]').replaceChildren(...waiting.map((l) => item(l, [
+        button('Approve', async () => { await store.decide(l.id, 'approved'); await render(); }),
+        button('Reject', async () => { await store.decide(l.id, 'rejected'); await render(); }),
+      ], true)));
+    };
+
+    f('starts').min = f('ends').min = today();
+    f('starts').onchange = () => { f('ends').min = f('starts').value || today(); };
+    f('region').onchange = towns;
+    $('[data-cancel]').onclick = reset;
+    $<HTMLButtonElement>('[data-signout]').onclick = () => run(async () => { await store.signOut(); reset(); done.textContent = ''; await render(); });
+    signin.onsubmit = (e) => { e.preventDefault(); run(async () => {
+      if (await store.signIn(String(new FormData(signin).get('email')).trim())) await render();
+      else { signin.hidden = true; $('[data-sent]').hidden = false; }
+    }, signin.querySelector('button')); };
+    form.onsubmit = (e) => { e.preventDefault(); run(async () => {
+      const v = (n: string) => f(n).value.trim();
+      const d: Draft = { title: v('title'), type: v('type'), host: v('host') || null, starts: v('starts'), ends: v('ends') || null, region: v('region'), place: v('place'), venue: v('venue'), link: v('link') || null, summary: v('summary'), free_entry: f('free_entry').checked };
+      await store.save(d, editing); reset(); await render();
+      done.textContent = "Sent. I'll check it, then it goes on the events page.";
+      (window as any).tcrTrack?.('event_listed');
+    }, $<HTMLButtonElement>('[data-save]')); };
+    await run(render);
+  }
+</script>

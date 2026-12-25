@@ -11,7 +11,7 @@ highlights:
   - Panels being welded
   - Engine rebuild underway
 specs:
-  - { label: Model, value: Classic Mini (year TBC) }
+  - { label: Model, value: Classic Mini }
   - { label: Body, value: "Paint stripped, panels being welded" }
   - { label: Engine, value: Rebuild underway }
 timeline:
@@ -22,5 +22,3 @@ timeline:
   - date: "Now"
     title: Welding and engine rebuild
 ---
-
-Write the Mini's story here. Add a `year:` line to the frontmatter once confirmed.
