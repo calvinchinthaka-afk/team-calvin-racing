@@ -2,6 +2,7 @@
 title: "How to Modify a Car, Step by Step"
 description: "The right order to modify a car: plan, service, tyres, brakes, suspension, then power. What to do at each stage and what to check before the next one."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: getting-started
 pillar: false
 cover: ../../assets/images/guides/engine-block-clean.jpg
@@ -9,11 +10,20 @@ coverAlt: Cleaning an engine block with a Dremel and Scotch-Brite pad
 projects: [impreza-wrx]
 target: ["how to modify a car", "car modification order", "best first car mods"]
 draft: false
+question: "How do you modify a car?"
+answer: "Work in this order: plan the build, fix and service the car, then do tyres, brakes, suspension and power. Leave paint until the dirty work is finished. Check that parts work together, that they're road legal and that your insurer will cover them before you order anything."
+faqs:
+  - q: "What should I modify first on my car?"
+    a: "Tyres, once the car is serviced and healthy."
+  - q: "Can I modify a car on my driveway?"
+    a: "Plenty of jobs, yes: servicing, brakes, wheels, interior and polishing. You need flat, solid ground and axle stands. Welding and two-pack paint need a proper space and safety kit."
+  - q: "How long does it take?"
+    a: "Longer than you think. Plan one stage at a time so the car stays usable in between."
+  - q: "Can you modify a car on finance?"
+    a: "Usually only with the lender's permission. On PCP and hire purchase the finance company owns the car until the agreement ends, and on PCP you may be charged at hand-back if a change lowers the car's value. Ask in writing first. With an ordinary personal loan the car is yours, so you can choose. [MoneySuperMarket explains the differences](https://www.moneysupermarket.com/loans/car-finance/can-i-modify-a-financed-car/)."
 ---
 
 Most modified cars that go wrong were built in the wrong order. Power went in first, and the brakes, tyres and cooling never caught up. Here's an order that works.
-
-**The short answer:** plan, fix, grip, stop, handle, then power. Leave paint until the dirty work is finished.
 
 ## Step 1: Plan the whole build
 
@@ -66,17 +76,3 @@ Drive gently at first. After a short run, re-check wheel nuts, look for leaks an
 - The original parts, labelled.
 
 It helps with insurance, with selling the car, and with remembering how it went together.
-
-## Common questions
-
-### What should I modify first?
-
-Tyres, once the car is serviced and healthy.
-
-### Can I modify a car on my driveway?
-
-Plenty of jobs, yes: servicing, brakes, wheels, interior and polishing. You need flat, solid ground and axle stands. Welding and two-pack paint need a proper space and safety kit.
-
-### How long does it take?
-
-Longer than you think. Plan one stage at a time so the car stays usable in between.

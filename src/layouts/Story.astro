@@ -1,0 +1,13 @@
+---
+// Shared layout for the About, Mission and Collaborations pages.
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { crumbSchema } from '../lib/faq';
+interface Props { title: string; heading: string; description: string; intro: string; path: string }
+const { title, heading, description, intro, path } = Astro.props;
+---
+
+<Base title={title} description={description} schema={crumbSchema(Astro.site, [['Home', '/'], [title, path + '/']])}>
+  <PageHeader title={heading} intro={intro}><slot name="header" /></PageHeader>
+  <slot />
+</Base>

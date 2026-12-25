@@ -1,0 +1,25 @@
+---
+import Story from '../layouts/Story.astro';
+import Points from '../components/Points.astro';
+import PillLink from '../components/PillLink.astro';
+---
+
+<Story path="/collaborations" title="Collaborations" heading="Let's make something" description="Collaborate with Team Calvin Racing: garages, painters, fabricators, photographers, podcasters, car clubs, schools and colleges across the UK." intro="For garages, makers, car clubs, creators and schools with an idea for a car, a video or an event.">
+  <div slot="header" class="mt-8"><PillLink href="/contact?topic=collaboration" label="Tell me your idea" track="collab_click" /></div>
+  <Points title="Who I'd like to hear from" items={[
+    ['Garages and specialists', 'Paint, welding, engines, trim. Show me how you do it and we film the job.'],
+    ['Photographers and filmmakers', 'A shoot with one of the cars, in the studio or at a show.'],
+    ['Podcasters and writers', 'An episode, an interview or an article about cars and the people who build them.'],
+    ['Car clubs and organisers', 'Bring a car to your show, or list your event here for free.'],
+    ['Schools and colleges', 'Talks, visits and advice for young people who are thinking about the motor trade.'],
+    ['Car owners', "You've built something with a story. Tell me about it."],
+  ]} />
+  <Points title="How it works" items={[
+    ['Send the idea', "Say who you are, what you have in mind and roughly when. A few lines are enough."],
+    ['Agree it in writing', 'We settle the plan, the costs, the credits and who can use the content before we start.'],
+  ]} />
+  <div class="mx-auto max-w-7xl px-5 md:px-10 pt-8">
+    <p class="text-lg text-white/75 max-w-xl">Are you a brand with a product or a budget? Use partnership enquiries instead.</p>
+    <div class="mt-6 flex flex-wrap gap-4"><PillLink href="/partner" label="Partnership enquiries" track="partner_click" /><PillLink href="/events/list-your-event" label="List your event" /></div>
+  </div>
+</Story>

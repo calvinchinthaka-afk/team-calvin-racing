@@ -2,6 +2,7 @@
 title: "Why Modify a Car? The Honest Pros and Cons"
 description: "Is modifying a car worth it? The real reasons people do it, what it costs in money and time, when to leave a car standard and how to decide."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: getting-started
 pillar: false
 cover: ../../assets/images/events/midnight-run-1.jpg
@@ -9,11 +10,22 @@ coverAlt: Modified Subaru at the JDM Midnight Run in England
 projects: [impreza-wrx]
 target: ["why modify a car", "is it worth modifying a car"]
 draft: false
+question: "Is it worth modifying a car?"
+answer: "It's worth it if you'll enjoy the work and the result. It's rarely worth it as an investment, because you usually spend more than you get back. Good reasons are making the car yours, learning real skills and meeting people. Choose changes you'll notice, and keep the original parts."
+faqs:
+  - q: "Does modifying a car reduce its value?"
+    a: "Often, yes, especially if it's hard to reverse or badly done. Quality work with receipts, photos and the original parts holds up far better."
+  - q: "What's the best first modification?"
+    a: "For driving, good tyres. For looks, a proper clean and polish. Both are easy, and neither upsets anything else on the car."
+  - q: "Why do people modify cars?"
+    a: "To make a car feel like their own, to learn skills, to fix something that bothers them and to be part of a community. For a lot of us, the people matter as much as the car."
+  - q: "Does modifying a car increase insurance?"
+    a: "It can, and power changes usually cost more than small cosmetic ones. Some insurers won't cover certain mods at all, so ask before you buy the part."
+  - q: "Does modifying a car void the warranty?"
+    a: "It can affect it, especially if the modification caused the fault. Read the warranty terms and ask the dealer in writing before you fit anything to a newer car."
 ---
 
 Modifying a car rarely makes sense on paper. You usually spend more than you get back, and it takes longer than you planned. People still do it, and I think the reasons are good ones.
-
-**The short answer:** modify a car because you'll enjoy the work and the result. Don't do it as an investment.
 
 ## Good reasons to modify a car
 
@@ -59,15 +71,5 @@ An hour in the garage with one job to focus on is an hour away from your phone. 
 3. **Can I afford it to go wrong?** If not, wait.
 
 Three yeses means go for it.
-
-## Common questions
-
-### Does modifying a car reduce its value?
-
-Often, yes, especially if it's hard to reverse or badly done. Quality work with receipts, photos and the original parts holds up far better.
-
-### What's the best first modification?
-
-For driving, good tyres. For looks, a proper clean and polish. Both are easy, and neither upsets anything else on the car.
 
 Ready to start? Read [how to get into car modification](/journal/how-to-get-into-car-modification).

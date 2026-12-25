@@ -17,7 +17,8 @@ interface Props {
 }
 
 const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website', pageEvent } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.headline} Builds, Shows & Car Community`;
+// Long titles drop the site name so Google can show them in full.
+const fullTitle = title ? (title.length > 44 ? title : `${title} | ${site.name}`) : `${site.name} | Car Builds and UK Car Events`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Root-relative images (e.g. /og-default.jpg) need the base folder; Astro's own image URLs already include it.

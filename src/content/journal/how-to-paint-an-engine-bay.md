@@ -2,6 +2,7 @@
 title: "How to Paint an Engine Bay Like a Show Car"
 description: "How to prep and paint an engine bay: stripping, sanding, seam sealer, primer, guide coat, colour and clear, from a real Subaru Impreza show build."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: engine-bays
 pillar: true
 cover: ../../assets/images/reels/purple-engine-bay.jpg
@@ -9,11 +10,22 @@ coverAlt: The Impreza engine bay in glossy purple paint
 projects: [impreza-wrx]
 target: ["how to paint an engine bay", "engine bay respray", "guide coat engine bay"]
 draft: false
+question: "How do you paint an engine bay?"
+answer: "Strip the bay, degrease it, repair any rust, sand everything, seal the seams, then prime, guide coat, colour and clear. Most of the work is preparation. I spent 40 hours on mine before I'd even started masking, because the finish is decided long before the colour goes on."
+faqs:
+  - q: "Can you paint an engine bay without removing the engine?"
+    a: "You can tidy it up, but you can't reach enough of it for a show finish. If the engine is coming out anyway, that's the time."
+  - q: "What sandpaper should I use?"
+    a: "I used 80 grit then 180 for the heavy prep. Primer needs finer paper before colour, and your paint's data sheet will give the exact grade."
+  - q: "Do I need clear coat?"
+    a: "With most modern base colours, yes. The clear gives the gloss and protects the colour underneath."
+  - q: "Can you paint an engine bay with spray cans?"
+    a: "For a tidy-up, yes. Use one paint system and check that it can cope with heat, fuel and oil. It's hard to get an even show finish across a whole bay from cans. Two-pack cans contain the same harmful isocyanates as spray gun paint, so follow the safety sheet."
+  - q: "How much does it cost to paint an engine bay?"
+    a: "It depends on the rust, the paint and who does the work. Labour is the big part, because preparation takes far longer than spraying. You can save a lot by stripping, cleaning and sanding it yourself. Send a body shop clear photos and ask for a written quote."
 ---
 
 "How long does a show-quality engine bay take?" is one of the questions I'm asked most, and [my reel about it](https://www.instagram.com/reel/DfiFxyMoDd4/) is one of my most-watched. The honest answer: I was 40 hours in before I'd even started masking.
-
-**The short answer:** the paint is the quick part. Strip it, clean it, sand it, seal it, prime it, guide coat it, then spray. The finish is decided long before the colour goes on.
 
 I'm learning this with Mitch at Bang Custom Paintworks. Here's the process we've followed on the [Impreza](/projects/impreza-wrx).
 
@@ -77,17 +89,3 @@ Let the paint cure fully first. Tape over the edges, use new clips and wrap your
 ## How long does it take?
 
 It depends how far you want to go. A tidy, one-colour refresh might be a few weekends. A show bay is weeks of work. Mine is purple, with the brackets and components done to match.
-
-## Common questions
-
-### Can I paint an engine bay with the engine in?
-
-You can tidy it up, but you can't reach enough of it for a show finish. If the engine is coming out anyway, that's the time.
-
-### What sandpaper should I use?
-
-I used 80 grit then 180 for the heavy prep. Primer needs finer paper before colour, and your paint's data sheet will give the exact grade.
-
-### Do I need clear coat?
-
-With most modern base colours, yes. The clear gives the gloss and protects the colour underneath.

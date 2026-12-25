@@ -2,7 +2,9 @@
 import { Image, getImage } from 'astro:assets';
 import { getEntries, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SectionLabel from '../../components/SectionLabel.astro';
+import ShortAnswer from '../../components/ShortAnswer.astro';
+import Faqs from '../../components/Faqs.astro';
+import { faqSchema, crumbSchema } from '../../lib/faq';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getJournal, clusters } from '../../lib/journal';
 import { fmtDate } from '../../lib/content';
@@ -36,46 +38,50 @@ const schema = {
   publisher: { '@type': 'Organization', name: 'Team Calvin Racing' },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
 };
+const updated = d.updated ?? d.date;
+const schemas = [schema, crumbSchema(Astro.site, [['Home', '/'], ['Journal', '/journal/'], [d.title, `/journal/${post.id}/`]]),
+  ...(d.question && d.answer ? [faqSchema([{ q: d.question, a: d.answer }, ...d.faqs])] : [])];
+const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
 ---
 
-<Base title={d.title} description={d.description} image={og.src} type="article" schema={schema}>
+<Base title={d.title} description={d.description} image={og.src} type="article" schema={schemas}>
   <article>
-    <header class="mx-auto max-w-3xl px-4 pt-12">
-      <a href="/journal" class="text-sm font-medium text-white/70 hover:text-pink">← Journal</a>
-      <p class="kicker mt-6">{clusters[d.cluster]}{d.draft && ' · DRAFT (not on the live site)'}</p>
-      <h1 class="mt-2 text-4xl md:text-6xl uppercase leading-[1.02]">{d.title}</h1>
-      <p class="mt-4 text-lg text-white/85">{d.description}</p>
-      <p class="mt-5 text-sm text-muted">
-        By <span class="text-white">{d.author}</span> ·
-        <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
-        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}
+    <header class:list={[wrap, 'pt-10 md:pt-16']}>
+      <nav aria-label="Breadcrumb" class="text-sm text-white/60"><a href="/journal" class="inline-block py-2 hover:text-white">Journal</a> <span aria-hidden="true">/</span> {clusters[d.cluster]}{d.draft && ' (draft, not on the live site)'}</nav>
+      <h1 class="mt-4 max-w-5xl uppercase text-[clamp(1.6rem,4.4vw,3.75rem)] break-words">{d.title}</h1>
+      <p class="mt-5 text-sm text-white/60">
+        By {d.author}. Updated <time datetime={updated.toISOString()}>{fmtDate(updated)}</time>{+updated !== +d.date && <>, first published <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time></>}
       </p>
     </header>
-    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1152px) 1120px, 100vw" loading="eager"
-      class="mt-8 mx-auto max-w-6xl w-full aspect-[16/8] object-cover md:rounded-2xl" />
-    <div class="mx-auto max-w-3xl px-4 pt-10">
+    {d.question && d.answer && <div class:list={[wrap, 'pt-8 md:pt-10']}><ShortAnswer question={d.question} answer={d.answer} /></div>}
+    <div class:list={[wrap, 'pt-10 md:pt-14 max-md:px-0']}>
+      <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager"
+        class="w-full aspect-[4/3] md:aspect-[16/8] object-cover" />
+    </div>
+    <div class:list={[wrap, 'pt-10 md:pt-14']}>
       <div class="prose-tcr text-lg"><Content /></div>
+      {d.faqs.length > 0 && <div class="mt-14 md:mt-20"><Faqs items={d.faqs} /></div>}
     </div>
   </article>
 
   {builds.length > 0 && (
-    <section class="mx-auto max-w-7xl px-5 md:px-10 pt-16">
-      <SectionLabel no={1} label="See the build" />
-      <div class="mt-5 grid gap-5 md:grid-cols-2">{builds.map((b) => <ProjectCard project={b} />)}</div>
+    <section class:list={[wrap, 'pt-16 md:pt-24']}>
+      <h2 class="t2">See the build</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">{builds.map((b) => <ProjectCard project={b} />)}</div>
     </section>
   )}
 
   {related.length > 0 && (
-    <section class="mx-auto max-w-7xl px-5 md:px-10 pt-16">
-      <SectionLabel no={builds.length ? 2 : 1} label="Keep reading" />
-      <ul class="mt-5 grid gap-4 md:grid-cols-3">
-        {related.map((r) => (
-          <li><a href={`/journal/${r.id}`} class="card block p-5 h-full">
-            <p class="text-xs font-medium text-blue">{clusters[r.data.cluster]}</p>
-            <p class="mt-1 font-display font-semibold uppercase text-lg">{r.data.title}</p>
-          </a></li>
-        ))}
+    <section class:list={[wrap, 'pt-16 md:pt-24']}>
+      <h2 class="t2">Keep reading</h2>
+      <ul class="mt-8 border-t border-white/15">
+        {related.map((r) => <li class="border-b border-white/15"><a href={`/journal/${r.id}`} class="block py-5 text-lg md:text-xl font-medium hover:text-pink transition-colors">{r.data.title}</a></li>)}
       </ul>
     </section>
   )}
 </Base>
+
+<script>
+  // Wide tables scroll sideways on phones, so let keyboard users reach them.
+  document.querySelectorAll<HTMLElement>('.prose-tcr table').forEach((t) => { if (t.scrollWidth > t.clientWidth) t.tabIndex = 0; });
+</script>

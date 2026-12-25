@@ -5,6 +5,8 @@ import PillLink from '../../components/PillLink.astro';
 import { getEvents } from '../../lib/content';
 import { regions, places, eventTypes, upcoming, when, monthOf, type Listing } from '../../lib/events-directory';
 import { approved } from '../../lib/events-store';
+import Faqs from '../../components/Faqs.astro';
+import { faqSchema } from '../../lib/faq';
 import official from '../../data/listings.json';
 
 // Approved listings are baked in at build time (for Google) and refreshed in the browser.
@@ -13,10 +15,17 @@ const all = upcoming([...(official as Listing[]), ...listed]);
 const shows = await getEvents();
 const visited = [...shows.upcoming, ...shows.past];
 const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' });
-const schema = all.map((e) => ({
+const faqs = [
+  { q: 'How do I find car meets near me?', a: 'Pick your region above, then your town. New events are added through the year, and I check each one first. Always look at the organiser\'s own page before you travel, because dates change.' },
+  { q: 'Are car meets legal in the UK?', a: 'An organised meet with the landowner\'s permission is generally fine. Some councils have orders against unauthorised meets, and taking part can bring a fine. [Swindon\'s order](https://www.swindon.gov.uk/news/article/1302/council_cracks_down_on_dangerous_car_meets_with_new_pspo) is one example, so check with your local council.' },
+  { q: 'How do I organise a car meet?', a: 'Get written permission from the landowner first. Then talk to the council if you expect a crowd, plan parking, toilets and first aid, ask about event insurance, and set clear rules on noise and driving. When the date is fixed, [list it here for free](/events/list-your-event).' },
+  { q: 'What is cars and coffee?', a: 'A relaxed meet, usually in the morning, where people bring their cars, get a coffee and talk. You normally don\'t need a special car to go along.' },
+  { q: 'How do I list my car event?', a: 'It\'s free. Go to [list your event](/events/list-your-event) and send the name, date and place. I check it, then it goes on this page.' },
+];
+const schema = [faqSchema(faqs), ...all.map((e) => ({
   '@context': 'https://schema.org', '@type': 'Event', name: e.title, startDate: e.starts, endDate: e.ends || e.starts,
   location: { '@type': 'Place', name: e.venue, address: `${e.place}, ${e.region}, UK` }, description: e.summary, ...(e.link && { url: e.link }),
-}));
+}))];
 ---
 
 <Base title="UK car events" description="Find car meets, shows and club events near you, by region and town, or list your own car event for free." schema={schema}>
@@ -49,7 +58,7 @@ const schema = all.map((e) => ({
     <div data-results>
       {all.map((e, i) => (
         <Fragment>
-          {(i === 0 || monthOf(all[i - 1]) !== monthOf(e)) && <h2 class="t2 mt-14 mb-4 first:mt-8">{monthOf(e)}</h2>}
+          {(i === 0 || monthOf(all[i - 1]) !== monthOf(e)) && <h2 class="t2 mt-8 md:mt-12 mb-4 first:mt-8">{monthOf(e)}</h2>}
           <article class="border-t border-white/15 py-6 grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr_16rem]">
             <time datetime={e.starts} class="text-white/75 tabular-nums">{when(e)}</time>
             <div>
@@ -69,7 +78,7 @@ const schema = all.map((e) => ({
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 md:px-10 mt-24 md:mt-36">
+  <section class="mx-auto max-w-7xl px-5 md:px-10 mt-14 md:mt-24 lg:mt-32">
     <h2 class="t2">Where I've been</h2>
     <ul class="mt-8 border-t border-white/15">
       {visited.map((e) => (
@@ -81,6 +90,7 @@ const schema = all.map((e) => ({
       ))}
     </ul>
   </section>
+  <div class="mx-auto max-w-7xl px-5 md:px-10 mt-14 md:mt-20 lg:mt-28"><Faqs items={faqs} title="Car event questions" /></div>
   <script type="application/json" data-official set:html={JSON.stringify(official).replace(/</g, '\\u003c')} />
 </Base>
 
@@ -129,7 +139,7 @@ const schema = all.map((e) => ({
     }
     const list = all.filter((l) => (!region || l.region === region) && (!place || l.place === place) && (!type.value || l.type === type.value));
     const out: HTMLElement[] = []; let month = '';
-    for (const l of list) { const m = monthOf(l); if (m !== month) { out.push(el('h2', 't2 mt-14 mb-4 first:mt-8', m)); month = m; } out.push(row(l)); }
+    for (const l of list) { const m = monthOf(l); if (m !== month) { out.push(el('h2', 't2 mt-8 md:mt-12 mb-4 first:mt-8', m)); month = m; } out.push(row(l)); }
     results.replaceChildren(...out);
     $('[data-empty]').hidden = list.length > 0;
     const where = place || region || 'the UK';

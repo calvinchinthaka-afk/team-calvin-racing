@@ -1,0 +1,21 @@
+---
+import Story from '../layouts/Story.astro';
+import Points from '../components/Points.astro';
+import PillLink from '../components/PillLink.astro';
+---
+
+<Story path="/mission" title="Our mission" heading="Get more people building" description="The Team Calvin Racing mission: build cars properly, get young people into the motor trade, share what we learn and talk openly about mental health." intro="Built, not bought. I want more people to pick up a spanner, learn a skill and find good people to do it with.">
+  <Points title="What we stand for" items={[
+    ['Do it properly', 'Preparation first. If a job needs a professional, say so and use one.'],
+    ['Show the real work', 'The dust, the mistakes and the hours, not only the finished car.'],
+    ['Open doors', 'Show young people that mechanics, bodywork, paint, fabrication and media are real careers.'],
+    ['Look after each other', "Talk openly about men's mental health, and check in on people."],
+  ]} />
+  <Points title="How we do it" items={[
+    ['Share every build', 'A dated build log for each car, so you can follow the job from start to finish.'],
+    ['Write free guides', 'Plain answers to the questions people really ask, with official sources for law and safety.'],
+    ['List events for free', 'Car clubs and organisers can put their event on the site at no cost.'],
+    ['Visit and talk', 'Schools and colleges can ask about show visits, talks and advice on the motor trade.'],
+  ]} />
+  <div class="mx-auto max-w-7xl px-5 md:px-10 pt-8 flex flex-wrap gap-4"><PillLink href="/community" label="The community" /><PillLink href="/collaborations" label="Get involved" /></div>
+</Story>

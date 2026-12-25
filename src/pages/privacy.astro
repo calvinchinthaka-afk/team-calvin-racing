@@ -1,33 +1,74 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+import { mode } from '../lib/events-store';
+const formReady = !site.formEndpoint.includes('YOUR_FORM_ID');
 ---
 
-<Base title="Privacy" description="How Team Calvin Racing uses Google Analytics and the contact form.">
-  <PageHeader title="Privacy" intro="Short and plain: what this site collects and why." />
-  <div class="mx-auto max-w-3xl px-4 pt-10 prose-tcr">
-    <h2>Analytics</h2>
-    <p>This site uses <strong>Google Analytics</strong> to count visits and see which pages and builds people read, which links they click (for example to Instagram or YouTube), and whether forms and the media kit are used. It helps me make better content and show partners how the site performs.</p>
-    <p>Google Analytics sets cookies and collects things like your approximate location, device and browser. It doesn't tell me who you are. Google processes this data — see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>.</p>
+<Policy path="/privacy" title="Privacy and cookies" description="What teamracing.uk collects, why, who it is shared with, how long it is kept, how to turn analytics off and your UK data rights." intro="What this site collects, why, and how to say no.">
+  <h2>Who looks after your data</h2>
+  <p>Calvin, who runs Team Calvin Racing, is responsible for the personal data described here. Reach me through the <a href="/contact">contact page</a> or on <a href="https://www.instagram.com/teamcalvinracing/" target="_blank" rel="noopener">Instagram</a>.</p>
 
-    <h2>Turn analytics off</h2>
-    <p>You can switch analytics off for this browser at any time:</p>
-    <p><button type="button" class="btn btn-ghost" data-optout>Turn off analytics</button></p>
-    <p class="text-sm" data-optout-status></p>
+  <h2>Turn analytics off</h2>
+  <p>This site uses <strong>Google Analytics</strong>. You can switch it off in this browser at any time:</p>
+  <p><button type="button" class="btn btn-ghost" data-optout>Turn off analytics</button></p>
+  <p class="text-sm" role="status" data-optout-status></p>
 
-    <h2>Contact forms</h2>
-    <p>If you send a message, your name, email and message are delivered to me by <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree</a>. I only use them to reply to you.</p>
+  <h2>What is collected and why</h2>
+  <h3>When you visit</h3>
+  <p>Google Analytics counts visits and shows me which pages people read, which links they press and whether forms are used. It also collects your approximate location, device and browser. It doesn't tell me your name. I use it to improve the site and to show partners how it performs, because I have a legitimate interest in knowing what works.</p>
+  <p>The site is hosted by GitHub, which records visitors' IP addresses to keep its service secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</p>
 
-    <h2>Event listings</h2>
-    <p>If you list an event, I keep your email address so you can sign in and manage it. It is never shown on the site. The event details you enter are public once I approve them, so don't include anything private. Listings and sign-ins are stored by <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>. You can delete an event yourself at any time, or ask me to delete your account.</p>
+  <h3>When you send a message</h3>
+  {formReady ? (
+    <p>Your name, email and message reach me through <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree</a>. I use them to reply and to take the steps you asked for.</p>
+  ) : (
+    <p>The forms on this site don't send or store anything themselves. They copy your message so you can paste it into Instagram, and it reaches me there under <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram's privacy policy</a>. I use what you send to reply and to take the steps you asked for.</p>
+  )}
 
-    <h2>Embedded posts</h2>
-    <p>Reels and videos from Instagram, YouTube, TikTok and Facebook are embedded. Those platforms may collect data when you play them, under their own privacy policies.</p>
+  <h3>When you list an event</h3>
+  {mode === 'off' ? (
+    <p>For now you send event details to me on Instagram, and I publish the event name, date, place, description and link. I don't publish your personal contact details.</p>
+  ) : (
+    <p>I keep your email address so you can sign in and manage your event. It's never shown on the site. The event details are public once I approve them, so don't include anything private. They're stored by <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>. You can delete an event yourself at any time, or ask me to delete your account.</p>
+  )}
 
-    <h2>Questions</h2>
-    <p><a href="/contact">Get in touch</a> and I'll answer.</p>
-  </div>
-</Base>
+  <h3>When you see a reel or video</h3>
+  <p>Some pages show posts from Instagram, TikTok or YouTube. Those companies can collect data and set cookies when the post loads, under their own privacy policies.</p>
+
+  <h2>Cookies and storage</h2>
+  <table>
+    <thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead>
+    <tbody>
+      <tr><td>_ga, _ga_*</td><td>Google Analytics, to count visits</td><td>Up to 2 years</td></tr>
+      <tr><td>tcr-analytics-optout</td><td>Remembers that you turned analytics off</td><td>Until you clear it</td></tr>
+      <tr><td>Instagram, TikTok, YouTube</td><td>Set by those companies on pages with their posts</td><td>Set by them</td></tr>
+    </tbody>
+  </table>
+  <p>You can also delete or block cookies in your browser's settings.</p>
+
+  <h2>Who it's shared with</h2>
+  <p>Only the companies named on this page, which provide the service. I don't sell your data. Some of them work outside the UK, including in the United States, and use the legal safeguards described in their own policies. Here's <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites like this one</a>.</p>
+
+  <h2>How long I keep it</h2>
+  <p>I keep messages for as long as I need them to deal with your question or our work together, and any records for as long as the law requires. You can ask me to delete a message sooner.</p>
+
+  <h2>Your rights</h2>
+  <p>Under UK data protection law you can ask me to:</p>
+  <ul>
+    <li>give you a copy of the data I hold about you</li>
+    <li>correct it or delete it</li>
+    <li>limit how I use it, or stop using it</li>
+    <li>pass it to you or someone else in a usable format, in some cases</li>
+  </ul>
+  <p>It's free, and I'll normally answer within one month.</p>
+
+  <h2>If you're not happy</h2>
+  <p>Please <a href="/contact">tell me first</a> so I can put it right. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a> or call 0303 123 1113.</p>
+
+  <h2>Children</h2>
+  <p>This site isn't aimed at children under 13. If you're under 18, ask a parent, guardian or teacher before you send me personal details.</p>
+</Policy>
 
 <script>
   const KEY = 'tcr-analytics-optout';

@@ -2,6 +2,7 @@
 title: "Etch Primer or Epoxy Primer: Which Should You Use?"
 description: "Etch primer or epoxy primer on bare metal? What each one does, whether filler can go on top, when to choose which and the mistakes that ruin paint."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: restoration
 pillar: false
 cover: ../../assets/images/guides/seam-sealing.jpg
@@ -9,11 +10,24 @@ coverAlt: Sealing a seam in a primed engine bay
 projects: [classic-mini, impreza-wrx]
 target: ["etch primer vs epoxy primer", "etch or epoxy primer", "can you put filler over etch primer"]
 draft: false
+question: "Should you use etch primer or epoxy primer?"
+answer: "For a restoration with filler and a long build time, epoxy primer is usually the safer choice, because it seals bare metal against moisture. For small areas of clean bare metal that you'll paint soon, etch primer works well. Don't put them on top of each other unless the paint maker says you can."
+faqs:
+  - q: "Can I use etch primer on aluminium?"
+    a: "Often, but only if the label says it's suitable. There's more on that in [painting an aluminium radiator](/journal/can-you-paint-an-aluminium-radiator)."
+  - q: "Do I need both?"
+    a: "No. Choose one for the bare metal, then build on top of it."
+  - q: "Are spray cans good enough?"
+    a: "For brackets and small repairs, yes. For whole panels, a spray gun and two-pack products last longer, but they need the right safety kit."
+  - q: "Can you put epoxy primer over etch primer?"
+    a: "Usually not. Many makers advise against it, because the acid in the etch can stop the epoxy curing or sticking properly. Check the data sheet for both products."
+  - q: "Can you put filler over etch primer?"
+    a: "No. The acid can react with the filler and make it lift. Put filler on clean, sanded bare metal or over sanded epoxy primer, if the filler maker allows it."
+  - q: "Can you put epoxy primer over old paint?"
+    a: "Often, if the old paint is sound, clean and well sanded. Anything flaking, cracked or soft has to come off first. Check the primer's data sheet and test a small area."
 ---
 
 I asked this question [on Instagram](https://www.instagram.com/reel/DfnI378oKql/), and it's worth a proper answer. Both primers stick to bare metal. They do it in different ways, and mixing them up can ruin a paint job.
-
-**The short answer:** for a restoration with filler and a long build time, epoxy is usually the safer choice. For small areas of clean bare metal that you'll paint soon, etch works well.
 
 ## What's the difference?
 
@@ -62,17 +76,3 @@ It seals the metal while you get on with the rest of the car, which suits a slow
 ## Stay safe
 
 Etch primer contains acid. Many two-pack products contain isocyanates, which can cause asthma, and [HSE says](https://www.hse.gov.uk/mvr/bodyshop/respiratory-protective-equipment.htm) filter masks aren't suitable for spraying those. Read the safety data sheet, and if the product needs air-fed breathing kit you don't have, let a body shop spray it.
-
-## Common questions
-
-### Can I use etch primer on aluminium?
-
-Often, but only if the label says it's suitable. There's more on that in [painting an aluminium radiator](/journal/can-you-paint-an-aluminium-radiator).
-
-### Do I need both?
-
-No. Choose one for the bare metal, then build on top of it.
-
-### Are spray cans good enough?
-
-For brackets and small repairs, yes. For whole panels, a spray gun and two-pack products last longer, but they need the right safety kit.

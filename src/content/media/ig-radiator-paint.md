@@ -1,5 +1,5 @@
 ---
-title: "Painting an aluminium radiator — properly"
+title: "Painting an aluminium radiator properly"
 type: reel
 platform: instagram
 url: https://www.instagram.com/reel/Df76xGaoLy1/

@@ -2,6 +2,7 @@
 title: "How to Learn Car Modification"
 description: "The best ways to learn car modification in the UK: manuals, videos, magazines, evening classes, college, clubs and mentors, plus a simple 12-month plan."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: getting-started
 pillar: false
 cover: ../../assets/images/build/mini-sparks.jpg
@@ -9,11 +10,20 @@ coverAlt: Grinding the seams of the Classic Mini with sparks flying
 projects: [classic-mini, impreza-wrx]
 target: ["how to learn car modification", "learn to work on cars UK", "car modification course"]
 draft: false
+question: "How do you learn car modification?"
+answer: "Learn from four places at once: a workshop manual, good videos, a real person and your own car. The manual gives you the right figures, videos show the technique, and a mentor or evening class stops bad habits. Practise on scrap panels before you touch a car you care about."
+faqs:
+  - q: "Can you teach yourself car mechanics?"
+    a: "Yes, most of it. Get hands-on training for welding and spraying, because bad technique there can hurt you."
+  - q: "How long before I'm any good?"
+    a: "You'll be confident with servicing in a few months. Paint and metalwork take years to master, and that's part of the fun."
+  - q: "Is it a good career?"
+    a: "It can be. If you're at school or college and curious, [get in touch](/contact?topic=schools). I love hearing from young people who want to get into cars."
+  - q: "Can I teach myself to weld?"
+    a: "You can practise on your own, but get some training first. An evening course teaches you to set the welder, protect your eyes and lungs, and spot a weak weld. Practise on offcuts, and leave structural repairs to someone qualified until yours have been checked."
 ---
 
 Nobody is born knowing how to block-sand a panel. Everyone who's good at this learned it, usually from somebody patient and usually by getting it wrong first.
-
-**The short answer:** learn from four places at once: a workshop manual, good videos, a real person and your own car.
 
 ## 1. Start with the manual
 
@@ -64,17 +74,3 @@ Never learn on the panel you care about. A scrapyard bonnet or wing costs very l
 - Eye protection for grinding, and a proper dust mask for sanding.
 - Disconnect the battery before electrical work.
 - **Don't spray two-pack paint without air-fed breathing kit.** [HSE says](https://www.hse.gov.uk/mvr/bodyshop/isocyanates.htm) it can cause asthma.
-
-## Common questions
-
-### Can I teach myself?
-
-Yes, most of it. Get hands-on training for welding and spraying, because bad technique there can hurt you.
-
-### How long before I'm any good?
-
-You'll be confident with servicing in a few months. Paint and metalwork take years to master, and that's part of the fun.
-
-### Is it a good career?
-
-It can be. If you're at school or college and curious, [get in touch](/contact?topic=schools). I love hearing from young people who want to get into cars.

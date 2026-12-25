@@ -6,4 +6,4 @@ image: ../../assets/images/build/impreza-signed.jpg
 imageAlt: Noel Gugliemi, Hector from The Fast and the Furious, holding the signed fuel cap
 ---
 
-Hector from Fast & Furious signed the car. Tell the story here.
+Hector from Fast & Furious signed the car's fuel cap.

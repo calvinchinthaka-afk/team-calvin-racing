@@ -6,6 +6,9 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SocialEmbed from '../../components/SocialEmbed.astro';
 import BeforeAfter from '../../components/BeforeAfter.astro';
+import ShortAnswer from '../../components/ShortAnswer.astro';
+import Faqs from '../../components/Faqs.astro';
+import { faqSchema, crumbSchema } from '../../lib/faq';
 import PillLink from '../../components/PillLink.astro';
 import { getProjects, fmtDate, splitTitle, statusLabel } from '../../lib/content';
 
@@ -49,10 +52,12 @@ const schema = {
   creator: { '@type': 'Person', name: 'Calvin' },
   about: { '@type': 'Car', name: d.title, ...(d.year ? { vehicleModelDate: String(d.year) } : {}) },
 };
+const schemas = [schema, crumbSchema(Astro.site, [['Home', '/'], ['Builds', '/projects/'], [d.title, `/projects/${project.id}/`]]),
+  ...(d.question && d.answer ? [faqSchema([{ q: d.question, a: d.answer }, ...d.faqs])] : [])];
 const label = 'text-sm';
 ---
 
-<Base title={d.title} description={d.summary} image={og.src} type="article" schema={schema} pageEvent={{ name: 'build_view', project: project.id }}>
+<Base title={d.title} description={d.summary} image={og.src} type="article" schema={schemas} pageEvent={{ name: 'build_view', project: project.id }}>
   <!-- Hero -->
   <section class="relative h-[100svh] min-h-[560px] overflow-hidden -mt-16 pt-16">
     <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high"
@@ -60,7 +65,7 @@ const label = 'text-sm';
     <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/45"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent"></div>
     <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-12 md:pb-16">
-      <a href="/projects" class:list={[label, 'text-white/60 hover:text-white']}>← All builds</a>
+      <a href="/projects" class:list={[label, 'inline-block self-start py-2 text-white/60 hover:text-white']}>← All builds</a>
       <p class:list={[label, 'mt-6 flex gap-4']}>
         <span class="text-white/50">Build 0{index + 1}</span><span class="text-pink">{statusLabel[d.status]}</span>
       </p>
@@ -87,17 +92,19 @@ const label = 'text-sm';
   )}
 
   <!-- Story -->
-  <section class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32 grid gap-8 md:grid-cols-[180px_1fr]">
+  <section class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 lg:py-28 grid gap-8 md:grid-cols-[180px_1fr]">
     <p class:list={[label, 'text-white/60 md:pt-3']}>The story</p>
     <div>
       <p class="font-display font-semibold text-3xl md:text-5xl leading-[1.1] max-w-4xl">{d.summary}</p>
       {project.body?.trim() && <div class="prose-tcr mt-10 text-lg"><Content /></div>}
+      {d.question && d.answer && <div class="mt-12"><ShortAnswer question={d.question} answer={d.answer} /></div>}
+      {d.updated && <p class="mt-6 text-sm text-white/60">Page updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></p>}
     </div>
   </section>
 
   <!-- Before / after -->
   {d.beforeAfter.length > 0 && (
-    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-20 md:pb-32">
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
       <div class="grid gap-8 md:grid-cols-[180px_1fr]">
         <p class:list={[label, 'text-white/60 md:pt-4']}>Before &amp; after</p>
         <h2 class="uppercase leading-[1.02] t2">
@@ -110,7 +117,7 @@ const label = 'text-sm';
 
   <!-- Build log -->
   <section class="border-t border-white/15">
-    <div class="mx-auto max-w-7xl px-5 md:px-10 pt-20 md:pt-32">
+    <div class="mx-auto max-w-7xl px-5 md:px-10 pt-14 md:pt-20 lg:pt-28">
       <div class="grid gap-8 md:grid-cols-[180px_1fr]">
         <p class:list={[label, 'text-white/60 md:pt-4']}>Build log</p>
         <h2 class="uppercase leading-[1.02] t2">
@@ -119,7 +126,7 @@ const label = 'text-sm';
       </div>
     </div>
     {entries.length === 0 ? (
-      <p class="mx-auto max-w-7xl px-5 md:px-10 py-16 text-white/60">No updates yet — watch this space.</p>
+      <p class="mx-auto max-w-7xl px-5 md:px-10 py-16 text-white/60">No updates yet. Follow along on Instagram for the first one.</p>
     ) : (
       <ol class="mt-12 md:mt-16">
         {entries.map(({ entry, Content: EntryContent }, i) => (
@@ -127,7 +134,7 @@ const label = 'text-sm';
             <div class="mx-auto max-w-7xl px-5 md:px-10 py-12 md:py-16 grid gap-8 md:grid-cols-12 md:items-start">
               <div class:list={['md:col-span-5', i % 2 === 1 && 'md:order-2 md:col-start-8']}>
                 <time class:list={[label, 'text-white/60']} datetime={entry.data.date.toISOString()}>{fmtDate(entry.data.date)}</time>
-                <h3 class="mt-3 uppercase leading-[1.02] text-3xl md:text-5xl">{entry.data.title}</h3>
+                <h3 class="mt-3 uppercase leading-[1.02] t2">{entry.data.title}</h3>
                 <div class="prose-tcr mt-5"><EntryContent /></div>
                 {entry.data.reel && entry.data.image && <div class="mt-6 max-w-[240px]"><SocialEmbed url={entry.data.reel} title={entry.data.title} /></div>}
               </div>
@@ -151,7 +158,7 @@ const label = 'text-sm';
   <!-- History: the light section -->
   {d.timeline.length > 0 && (
     <section class="bg-[#eeedf2] text-ink">
-      <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 lg:py-28">
         <div class="grid gap-8 md:grid-cols-[180px_1fr]">
           <p class:list={[label, 'text-ink/60 md:pt-4']}>History</p>
           <h2 class="uppercase leading-[1.02] t2">
@@ -174,7 +181,7 @@ const label = 'text-sm';
 
   <!-- Parts & partners -->
   {parts.length > 0 && (
-    <section class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
+    <section class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 lg:py-28">
       <div class="grid gap-8 md:grid-cols-[180px_1fr]">
         <p class:list={[label, 'text-white/60 md:pt-4']}>Parts &amp; partners</p>
         <h2 class="uppercase leading-[1.02] t2">
@@ -186,7 +193,7 @@ const label = 'text-sm';
           <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_1fr_1fr] gap-x-4 gap-y-1 py-6 border-b border-white/20">
             <span class="font-display text-white/40">0{i + 1}</span>
             <span class="font-display font-semibold uppercase text-xl md:text-2xl">
-              {p.url ? <a href={p.url} target="_blank" rel="noopener sponsored" class="hover:text-pink">{p.brand} — {p.product}</a> : <>{p.brand} — {p.product}</>}
+              {p.url ? <a href={p.url} target="_blank" rel="noopener sponsored" class="hover:text-pink">{p.brand}, {p.product}</a> : <>{p.brand}, {p.product}</>}
             </span>
             {p.usedFor && <span class="col-start-2 md:col-start-3 text-white/65 md:self-center">{p.usedFor}</span>}
           </li>
@@ -195,6 +202,8 @@ const label = 'text-sm';
       <div class="mt-10 md:ml-[180px]"><PillLink href="/partner" label="Get your brand on a build" tone="pink" track="partner_click" /></div>
     </section>
   )}
+
+  {d.faqs.length > 0 && <div class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 lg:py-28"><Faqs items={d.faqs} title="Questions about this build" /></div>}
 
   <!-- From the journal -->
   {related.length > 0 && (

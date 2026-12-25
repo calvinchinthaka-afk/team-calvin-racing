@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Story from '../layouts/Story.astro';
+import Points from '../components/Points.astro';
+import PillLink from '../components/PillLink.astro';
+import car from '../assets/images/projects/impreza.jpg';
+---
+
+<Story path="/about" title="About" heading="About Team Calvin Racing" description="Team Calvin Racing is Calvin: a UK motoring journalist, car podcaster and content creator who builds cars nut and bolt and shares every step." intro="I'm Calvin. I build cars, talk about cars and help other people get into them.">
+  <div class="mx-auto max-w-7xl px-5 md:px-10">
+    <Image src={car} alt="The Team Calvin Racing Impreza WRX at TRAX, Silverstone" widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" class="w-full aspect-[4/3] md:aspect-[16/8] object-cover" />
+    <div class="prose-tcr text-lg mt-10 md:mt-14">
+      <p>I'm a motoring journalist, car podcaster and content creator. Team Calvin Racing is where I build my own cars and share the whole job, including the parts that go wrong.</p>
+      <p>I'm still learning. Mitch at Bang Custom Paintworks guides me on paint, and Colin at CRS Fabrications on welding and metalwork. You see me do the work as I learn it.</p>
+    </div>
+  </div>
+  <Points title="What I do" items={[
+    ['Build cars', 'A 2005 Subaru Impreza WRX in a livery I designed, a Classic Mini taken back to bare metal, and a Mazda 323 GTX coming in 2027.'],
+    ['Go to shows', 'I go to 10 to 20 car shows a year, in London and across the UK.'],
+    ['Make videos', 'Reels from the workshop and from shows, on Instagram and TikTok.'],
+    ['Help people start', 'Practical guides, and a way in for young people who want to work with cars.'],
+  ]} />
+  <div class="mx-auto max-w-7xl px-5 md:px-10 pt-8 flex flex-wrap gap-4"><PillLink href="/projects" label="See the builds" /><PillLink href="/mission" label="Our mission" /></div>
+</Story>

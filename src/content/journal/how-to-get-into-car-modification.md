@@ -2,6 +2,7 @@
 title: "How to Get Into Car Modification"
 description: "New to modifying cars? How to pick a first car, what to spend, which tools to buy, which jobs to start with and how to find people who will teach you."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: getting-started
 pillar: true
 cover: ../../assets/images/hero-impreza.jpg
@@ -9,11 +10,20 @@ coverAlt: The blue and pink Team Calvin Racing Impreza WRX
 projects: [impreza-wrx]
 target: ["how to get into car modification", "car modification for beginners"]
 draft: false
+question: "How do you get into car modification?"
+answer: "Start with the car you already own. Get it healthy, learn basic servicing, then make one small change you'll notice every day. Buy tools as you need them, go to shows and find someone experienced who will show you how. Tell your insurer before you fit anything."
+faqs:
+  - q: "How much money do I need to start?"
+    a: "Enough for a service, a basic toolkit and the insurance. Set a budget per job, and keep some back, because old cars always find another bill."
+  - q: "Do I need to be a mechanic?"
+    a: "No. Learn one job at a time, and pay a professional for anything you can't do safely."
+  - q: "Can I modify a car as a new driver?"
+    a: "Yes, but insurance is the limit. Ask for a quote with the modification included before you spend anything."
+  - q: "Can you modify a car on finance?"
+    a: "Usually only with the lender's permission. On PCP and hire purchase the finance company owns the car until the agreement ends, and on PCP you may be charged at hand-back if a change lowers the car's value. Ask in writing first. With an ordinary personal loan the car is yours, so you can choose. [MoneySuperMarket explains the differences](https://www.moneysupermarket.com/loans/car-finance/can-i-modify-a-financed-car/)."
 ---
 
 You don't need a big garage, a big budget or a mechanic's qualification to start modifying cars. You need a car you like, a few decent tools and the patience to do one job at a time.
-
-**The short answer:** start with the car you already own, get it healthy, learn basic servicing, then make one small change you'll notice every day. Tell your insurer before you fit anything.
 
 ## 1. Decide what you want from the car
 
@@ -78,19 +88,5 @@ Go to shows, talk to owners and ask questions. Most car people love explaining h
 - **Buying the cheapest version of a safety part.** Save money on trim, never on tyres or brakes.
 - **Not telling your insurer.** See [car mods and UK law](/journal/car-modifications-uk-law-insurance-mot).
 - **Rushing the prep.** It shows in every finish.
-
-## Common questions
-
-### How much money do I need to start?
-
-Enough for a service, a basic toolkit and the insurance. Set a budget per job, and keep some back, because old cars always find another bill.
-
-### Do I need to be a mechanic?
-
-No. Learn one job at a time, and pay a professional for anything you can't do safely.
-
-### Can I modify a car as a new driver?
-
-Yes, but insurance is the limit. Ask for a quote with the modification included before you spend anything.
 
 You can watch me learn as I go on the [Impreza build](/projects/impreza-wrx).

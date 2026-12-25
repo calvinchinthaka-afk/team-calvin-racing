@@ -2,6 +2,7 @@
 title: "10 Best YouTube Channels to Learn Car Modification"
 description: "The 10 best YouTube channels for learning to modify, repair, weld and paint cars, starting with Mat Armstrong. What each one is good for and where to begin."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: getting-started
 pillar: false
 cover: ../../assets/images/about/studio.jpg
@@ -9,6 +10,17 @@ coverAlt: The neon-lit Team Calvin Racing studio
 projects: [impreza-wrx]
 target: ["best car modification YouTube channels", "learn car modification YouTube"]
 draft: false
+question: "What are the best YouTube channels to learn car modification?"
+answer: "Start with Mat Armstrong for inspiration, ChrisFix for your first jobs, Urchfab for welding, Paint Society for spraying and Engineering Explained for how mods work. Bad Obsession Motorsport, Driftworks, Fitzee's Fabrications, M539 Restorations and HubNut complete my ten. Watch two or three videos of the same job before you start."
+faqs:
+  - q: "What are the best UK car YouTube channels?"
+    a: "From this list, Mat Armstrong, Bad Obsession Motorsport, Urchfab, Driftworks and HubNut are all based in the UK, so the cars, parts and rules will feel familiar."
+  - q: "Which YouTube channel is best for car maintenance?"
+    a: "ChrisFix for beginners, because each job is shown step by step. M539 Restorations is better once you want to learn how to find a fault properly."
+  - q: "Can you learn to be a mechanic from YouTube?"
+    a: "You can learn a lot about working on your own car. To do it as a job you need hands-on training too, such as a college course or an apprenticeship. Here's [how to learn car modification](/journal/how-to-learn-car-modification)."
+  - q: "Which channel is best for learning to weld?"
+    a: "Urchfab. Use the videos for technique, then practise on scrap metal with somebody experienced beside you."
 ---
 
 You can learn a huge amount about cars for free. The trick is knowing which channel to watch for which job. These are my ten, starting with the one I'd send anybody to first.

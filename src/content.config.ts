@@ -2,6 +2,13 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Shown at the top and bottom of guides and build pages, and sent to Google as FAQ data.
+const qa = {
+  question: z.string().optional(),
+  answer: z.string().optional(), // 40 to 60 words
+  faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+};
+
 // Every collection is a folder of Markdown files in src/content/<name>/.
 // The file name becomes the URL slug, e.g. projects/impreza-wrx.md -> /projects/impreza-wrx
 
@@ -31,6 +38,8 @@ const projects = defineCollection({
       timeline: z
         .array(z.object({ date: z.string(), title: z.string(), text: z.string().optional() }))
         .default([]),
+      updated: z.coerce.date().optional(),
+      ...qa,
     }),
 });
 
@@ -115,6 +124,7 @@ const journal = defineCollection({
       coverAlt: z.string(),
       projects: z.array(reference('projects')).default([]), // builds this article links to
       target: z.array(z.string()).default([]), // searches this article aims at (notes only, not shown)
+      ...qa,
       draft: z.boolean().default(false), // drafts show in `npm run dev` but are left out of the live site
     }),
 });

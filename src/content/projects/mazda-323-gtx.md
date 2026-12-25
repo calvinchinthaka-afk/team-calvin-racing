@@ -2,7 +2,7 @@
 title: Mazda 323 GTX
 status: coming-soon
 order: 3
-summary: The next project, coming in 2027.
+summary: The next Team Calvin Racing project is a Mazda 323 GTX, coming in 2027.
 cover: ../../assets/images/projects/mazda-323.jpg
 coverAlt: Mazda 323 GTX teaser
 ---

@@ -61,8 +61,9 @@
   a.card:hover, .card-hover:hover { border-color: var(--color-pink); }
 
   /* Two heading sizes for the whole site */
-  .t1 { font-size: clamp(2rem, 5.2vw, 4.75rem); }
+  .t1 { font-size: clamp(min(2rem, 8vw), 5.2vw, 4.75rem); }
   .t2 { font-size: clamp(1.6rem, 3.4vw, 3rem); }
+  @media (max-width: 359px) { .t1 { font-size: 1.55rem; } .t2 { font-size: 1.4rem; } }
   /* Underlined form fields */
   .line-field {
     width: 100%; background: transparent; border: 0; border-bottom: 1px solid currentColor; border-radius: 0;
@@ -88,6 +89,14 @@
   .prose-tcr table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
   .prose-tcr th { text-align: left; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: #fff; border-bottom: 2px solid var(--color-pink); padding: .5em .8em; }
   .prose-tcr td { border-bottom: 1px solid var(--color-line); padding: .55em .8em; vertical-align: top; }
+  .prose-tcr > :first-child { margin-top: 0; }
+  @media (max-width: 639px) {
+    .prose-tcr table { font-size: .875rem; line-height: 1.5; }
+    .prose-tcr th { text-transform: none; letter-spacing: 0; }
+    .prose-tcr th, .prose-tcr td { padding: .6em .8em .6em 0; }
+    .prose-tcr td { min-width: 5rem; overflow-wrap: anywhere; }
+    .prose-tcr td:last-child { min-width: 7.5rem; }
+  }
 
   .field {
     width: 100%; background: transparent; border: 1px solid var(--color-line); border-radius: 2px; color-scheme: dark;

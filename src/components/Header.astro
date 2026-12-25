@@ -17,7 +17,7 @@ const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
 <header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', overlay ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-white/10']}
         data-header={overlay ? 'overlay' : undefined}>
   <div class="mx-auto max-w-7xl px-5 md:px-10 h-16 flex items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-lg md:text-xl leading-none whitespace-nowrap">
+    <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-[15px] min-[360px]:text-lg md:text-xl leading-none whitespace-nowrap">
       <span class="inline-block w-7 h-7 relative" aria-hidden="true">
         <span class="absolute inset-y-0 left-0 w-2 bg-pink -skew-x-[20deg]"></span>
         <span class="absolute inset-y-0 left-2.5 w-2 bg-blue -skew-x-[20deg]"></span>
@@ -26,22 +26,22 @@ const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
       <span>Team <span class="text-pink">Calvin</span> Racing</span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-5 text-[15px] font-medium" aria-label="Main">
+    <nav class="hidden lg:flex items-center gap-5 text-[15px] font-medium" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} class:list={['hover:text-pink transition-colors', isActive(l.href) ? 'text-pink' : 'text-white/80']}
+        <a href={l.href} class:list={['py-2 hover:text-pink transition-colors', isActive(l.href) ? 'text-pink' : 'text-white/80']}
            aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
       <a href="/partner" class="btn btn-ghost !py-2 !px-4 !text-[15px]" data-track="partner_click">Partner with me</a>
     </nav>
 
-    <details class="md:hidden relative group">
+    <details class="lg:hidden relative group">
       <summary class="list-none cursor-pointer p-2 -mr-2" aria-label="Menu">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" />
           <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </summary>
-      <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-4 py-4 flex flex-col gap-1" aria-label="Mobile">
+      <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-5 md:px-10 py-4 max-h-[calc(100dvh-4rem)] overflow-y-auto flex flex-col gap-1" aria-label="Mobile">
         {links.map((l) => (
           <a href={l.href} class:list={['py-3 border-b border-line/60', isActive(l.href) ? 'text-pink' : '']}>{l.label}</a>
         ))}

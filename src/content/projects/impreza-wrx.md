@@ -18,12 +18,7 @@ specs:
   - { label: Wheels, value: Pink and blue split powder coat }
   - { label: Engine, value: Full rebuild }
   - { label: Engine bay, value: "Nut-and-bolt, Lamborghini purple powder coat" }
-  - { label: Power, value: TBC }
   - { label: Signed by, value: "Noel Gugliemi (Hector, Fast & Furious)" }
-parts:
-  # Example rows — replace with the real products and brands used.
-  - { product: Powder coating, brand: Brand name, usedFor: Wheels and engine bay brackets }
-  - { product: Rust treatment, brand: Brand name, usedFor: Engine bay prep }
 timeline:
   - date: "Year TBC"
     title: Bought the car
@@ -37,6 +32,20 @@ timeline:
   - date: "Now"
     title: Engine rebuild and Lamborghini purple engine bay
     text: Every bracket and component stripped and powder coated.
+updated: 2026-12-25
+question: "What is the Team Calvin Racing Impreza?"
+answer: "It's a 2005 Subaru Impreza WRX that I'm building nut and bolt. It has a livery I designed myself, inspired by the JTCC and Super GT300 Subaru racers, with split pink and blue wheels. The EJ205 engine is out for a rebuild while the engine bay is finished in purple."
+faqs:
+  - q: "What engine is in it?"
+    a: "The 2.0-litre turbo EJ205 flat-four. It came out in October 2026 for a refresh and a few upgrades."
+  - q: "Who designed the livery?"
+    a: "I did. It's inspired by the Subarus that raced in the JTCC and Super GT300 in Japan."
+  - q: "How long does the engine bay take?"
+    a: "I was 40 hours in before I'd even started masking it for paint. Here's [how to paint an engine bay](/journal/how-to-paint-an-engine-bay)."
+  - q: "Who signed the car?"
+    a: "Noel Gugliemi, who plays Hector in the Fast & Furious films. He signed the fuel cap."
+  - q: "Is a WRX a good car to modify?"
+    a: "Yes, if you start with a solid body and a healthy engine. I've explained why in [is a Subaru WRX worth modifying](/journal/is-a-subaru-wrx-worth-modifying)."
 ---
 
 The Impreza is the heart of Team Calvin Racing.
