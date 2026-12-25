@@ -109,7 +109,7 @@ const journal = defineCollection({
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),
       author: z.string().default('Calvin'),
-      cluster: z.enum(['impreza', 'restoration', 'engine-bays', 'classic-mini', 'car-shows', 'careers', 'mental-health']),
+      cluster: z.enum(['getting-started', 'impreza', 'restoration', 'engine-bays', 'classic-mini', 'car-shows', 'careers', 'mental-health']),
       pillar: z.boolean().default(false), // the in-depth "main" article of its cluster
       cover: image(),
       coverAlt: z.string(),

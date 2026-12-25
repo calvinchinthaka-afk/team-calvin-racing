@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 
 export const clusters: Record<string, string> = {
+  'getting-started': 'Getting into car modification',
   impreza: 'Subaru Impreza',
   restoration: 'Restoration',
   'engine-bays': 'Engine bays & detailing',
