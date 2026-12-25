@@ -2,6 +2,7 @@
 // Home page: full-screen builds, two photo panels, then events, journal and reels.
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
 import PillLink from '../components/PillLink.astro';
 import { getProjects, getTopReels, statusLabel, fmtDate } from '../lib/content';
 import { getJournal, clusters } from '../lib/journal';
@@ -49,7 +50,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
             )}
           </>
         ) : (
-          <Image src={p.data.cover} alt={p.data.coverAlt} widths={[640, 1024, 1600]} sizes="100vw" class="absolute inset-0 w-full h-full object-cover" />
+          <Cover project={p} />
         )}
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 via-35% to-transparent to-65%"></div>
         <div class:list={[wrap, 'relative h-full flex flex-col justify-end pb-20 md:pb-24']}>

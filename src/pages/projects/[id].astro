@@ -9,6 +9,7 @@ import BeforeAfter from '../../components/BeforeAfter.astro';
 import ShortAnswer from '../../components/ShortAnswer.astro';
 import Faqs from '../../components/Faqs.astro';
 import { faqSchema, crumbSchema } from '../../lib/faq';
+import Cover from '../../components/Cover.astro';
 import PillLink from '../../components/PillLink.astro';
 import { getProjects, fmtDate, splitTitle, statusLabel } from '../../lib/content';
 
@@ -60,8 +61,7 @@ const label = 'text-sm';
 <Base title={d.title} description={d.summary} image={og.src} type="article" schema={schemas} pageEvent={{ name: 'build_view', project: project.id }}>
   <!-- Hero -->
   <section class="on-dark relative h-[100svh] min-h-[560px] overflow-hidden -mt-16 pt-16">
-    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover" />
+    <Cover project={project} eager />
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/40"></div>
     <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-12 md:pb-16">
       <a href="/projects" class:list={[label, 'inline-block self-start py-2 text-fg/70 hover:text-fg']}>← All builds</a>

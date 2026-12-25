@@ -21,6 +21,8 @@ const projects = defineCollection({
       status: z.enum(['in-progress', 'complete', 'coming-soon']),
       summary: z.string(),
       cover: image(),
+      /** Taller photo for phones (optional) */
+      coverPhone: image().optional(),
       coverAlt: z.string(),
       order: z.number().default(99),
       highlights: z.array(z.string()).default([]),

@@ -4,6 +4,7 @@ status: in-progress
 order: 2
 summary: Nut-and-bolt restoration. Fully paint stripped, panels being welded, engine rebuild underway.
 cover: ../../assets/images/projects/mini.jpg
+coverPhone: ../../assets/images/build/mini-sparks.jpg
 coverAlt: Grinding the Classic Mini shell back to bare metal, sparks flying
 highlights:
   - Full nut-and-bolt restoration

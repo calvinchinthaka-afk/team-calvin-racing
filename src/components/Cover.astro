@@ -1,0 +1,15 @@
+---
+// Full-screen build photo. Phones get the taller `coverPhone` picture when a build has one.
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
+const { project: { data: d }, eager = false } = Astro.props;
+const w = [540, 828, 1080];
+const phone = d.coverPhone && (await Promise.all(w.map((width) => getImage({ src: d.coverPhone!, width, format: 'webp' })))).map((x, i) => `${x.src} ${w[i]}w`).join(', ');
+---
+
+<picture>
+  {phone && <source media="(max-width: 767px)" srcset={phone} sizes="100vw" type="image/webp" />}
+  <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="100vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'}
+    class="absolute inset-0 w-full h-full object-cover" />
+</picture>
