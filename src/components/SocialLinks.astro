@@ -16,7 +16,7 @@ const px = size === 'lg' ? 'w-12 h-12' : 'w-10 h-10';
   {site.socials.map((s) => (
     <li>
       <a href={s.url} target="_blank" rel="noopener me" aria-label={s.name}
-         class:list={[px, 'grid place-items-center rounded-full border border-line hover:border-pink hover:text-pink hover:shadow-[0_0_18px_#ff2d9555] transition']}>
+         class:list={[px, 'grid place-items-center rounded-full border border-line hover:border-accent hover:text-accent transition']}>
         <svg viewBox="0 0 24 24" class="w-1/2 h-1/2" fill="currentColor" aria-hidden="true"><path d={icons[s.name]} /></svg>
       </a>
     </li>

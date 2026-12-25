@@ -10,23 +10,23 @@ const projects = await getProjects();
 <Base title="Builds" description="Custom car builds by Team Calvin Racing: the GT300-inspired 2005 Subaru Impreza WRX, a nut-and-bolt classic Mini restoration and the Mazda 323 GTX.">
   <section class="mx-auto max-w-7xl px-5 md:px-10 pt-14 md:pt-20 lg:pt-28 pb-16 md:pb-24">
     <div class="grid gap-8 md:grid-cols-[180px_1fr]">
-      <p class="text-sm text-white/60 md:pt-4">In the garage</p>
+      <p class="text-sm text-fg/70 md:pt-4">In the garage</p>
       <div>
-        <h1 class="uppercase leading-[1.02] t1">
+        <h1 class="t1">
           <span class="block">Every build.</span>
-          <span class="block pl-[1em]">Nut and bolt.</span>
+          <span class="block">Nut and bolt.</span>
         </h1>
-        <p class="mt-8 max-w-lg text-lg text-white/70">From first spanner to finished livery, with a dated build log, spec sheet and the parts that went in.</p>
+        <p class="mt-8 max-w-lg text-lg text-fg/70">From first spanner to finished livery, with a dated build log, spec sheet and the parts that went in.</p>
       </div>
     </div>
   </section>
 
-  <div class="border-t border-white/15 -mb-8 md:-mb-16">
+  <div class="border-t border-fg/15 -mb-8 md:-mb-16">
     {projects.map((p, i) => {
       const [a, b] = splitTitle(p.data.title);
       const flip = i % 2 === 1;
       return (
-        <article class="border-b border-white/15">
+        <article class="border-b border-fg/15">
           <div class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 grid gap-8 md:gap-14 md:grid-cols-12 md:items-center">
             <a href={`/projects/${p.id}`} class:list={['group block overflow-hidden md:col-span-7', flip && 'md:order-2']} tabindex="-1" aria-hidden="true">
               <Image src={p.data.cover} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 768px) 58vw, 100vw"
@@ -34,16 +34,15 @@ const projects = await getProjects();
             </a>
             <div class:list={['md:col-span-5', flip && 'md:order-1']}>
               <p class="flex items-center gap-4 text-sm">
-                <span class="text-white/60">0{i + 1}</span>
-                <span class="text-pink">{statusLabel[p.data.status]}</span>
+                <span class="text-accent">{statusLabel[p.data.status]}</span>
               </p>
-              <h2 class="mt-4 uppercase leading-[1.02] t2">
-                <a href={`/projects/${p.id}`} class="hover:text-pink transition-colors">
+              <h2 class="mt-4 t2">
+                <a href={`/projects/${p.id}`} class="hover:text-accent transition-colors">
                   <span class="block">{a}</span>
-                  {b && <span class="block pl-[.8em]">{b}</span>}
+                  {b && <span class="block">{b}</span>}
                 </a>
               </h2>
-              <p class="mt-5 text-white/70 max-w-md">{p.data.summary}</p>
+              <p class="mt-5 text-fg/70 max-w-md">{p.data.summary}</p>
               <PillLink href={`/projects/${p.id}`} label={p.data.status === 'coming-soon' ? 'Sneak peek' : 'Discover the build'} class="mt-7" />
             </div>
           </div>

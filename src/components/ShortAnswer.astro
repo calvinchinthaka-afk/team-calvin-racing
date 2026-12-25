@@ -5,7 +5,7 @@ interface Props { question: string; answer: string }
 const { question, answer } = Astro.props;
 ---
 
-<section class="border-l-4 border-pink pl-5 md:pl-7 max-w-3xl">
+<section class="border-l-2 border-accent pl-5 md:pl-7 max-w-3xl">
   <h2 class="text-xl md:text-2xl">{question}</h2>
-  <p class="mt-3 text-lg leading-relaxed text-white/85 [&_a]:underline [&_a]:underline-offset-4" set:html={faqHtml(answer)} />
+  <p class="mt-3 text-lg leading-relaxed text-fg/85 [&_a]:underline [&_a]:underline-offset-4" set:html={faqHtml(answer)} />
 </section>

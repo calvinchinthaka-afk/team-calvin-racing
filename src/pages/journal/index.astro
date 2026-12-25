@@ -14,7 +14,7 @@ const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluste
 
   {used.length > 1 && (
     <nav class="mx-auto max-w-7xl px-5 md:px-10 pt-8 flex flex-wrap gap-2" aria-label="Topics">
-      {used.map((c) => <a href={`#${c}`} class="px-3 py-1.5 border border-line rounded-full text-xs font-medium hover:border-pink hover:text-pink">{clusters[c]}</a>)}
+      {used.map((c) => <a href={`#${c}`} class="px-3 py-1.5 border border-line rounded-xs text-sm font-medium hover:border-accent hover:text-accent">{clusters[c]}</a>)}
     </nav>
   )}
 
@@ -23,18 +23,18 @@ const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluste
   ) : (
     used.map((c) => (
       <section id={c} class="mx-auto max-w-7xl px-5 md:px-10 pt-12 scroll-mt-24">
-        <h2 class="text-3xl uppercase">{clusters[c]}</h2>
+        <h2 class="text-3xl">{clusters[c]}</h2>
         <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar)).map((p) => (
             <li>
               <a href={`/journal/${p.id}`} class="card group block h-full">
                 <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 800]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="w-full aspect-[16/9] object-cover" />
                 <div class="p-5">
-                  <p class="text-sm text-white/60">
+                  <p class="text-sm text-fg/70">
                     {p.data.pillar && 'Guide, '}{fmtDate(p.data.date)}
-                    {p.data.draft && <span class="ml-2 text-pink">DRAFT</span>}
+                    {p.data.draft && <span class="ml-2 text-accent">DRAFT</span>}
                   </p>
-                  <h3 class="mt-1 text-xl uppercase group-hover:text-pink">{p.data.title}</h3>
+                  <h3 class="mt-1 text-xl group-hover:text-accent">{p.data.title}</h3>
                   <p class="mt-2 text-sm text-muted">{p.data.description}</p>
                 </div>
               </a>

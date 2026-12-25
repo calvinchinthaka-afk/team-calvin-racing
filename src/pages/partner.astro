@@ -23,21 +23,21 @@ const facts = [
 ---
 
 <Base title="Partnership enquiries" description={`Partner with Team Calvin Racing in 2027. Build features, reels, show days and product testing, with ${site.stats[1].value} Instagram views in 30 days.`}>
-  <section id="enquire" class="bg-[#ececee] text-black [color-scheme:light]">
+  <section id="enquire" class="bg-panel">
     <div class="mx-auto max-w-4xl px-5 md:px-10 py-14 md:py-20 lg:py-28">
       <div class="text-center">
         <h1 class="t1">Partnership enquiries</h1>
-        <p class="mt-6 mx-auto max-w-xl text-lg text-black/75">I'm taking on brand collaborations for 2027. Send me your paint, parts or kit, and I'll unbox it, apply it and test it on a real build, on camera.</p>
+        <p class="mt-6 mx-auto max-w-xl text-lg text-fg/75">I'm taking on brand collaborations for 2027. Send me your paint, parts or kit, and I'll unbox it, apply it and test it on a real build, on camera.</p>
       </div>
       <div class="mt-14 md:mt-20"><ContactForm variant="partner" /></div>
-      <p class="mt-6 text-black/65">{p.replyPromise}</p>
+      <p class="mt-6 text-fg/70">{p.replyPromise}</p>
     </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 lg:py-28">
     <h2 class="t2">Ways to work together</h2>
     <dl class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {p.offers.map((o) => <div><dt class="text-xl font-medium">{o.title}</dt><dd class="mt-2 text-white/70">{o.text}</dd></div>)}
+      {p.offers.map((o) => <div><dt class="text-xl font-medium">{o.title}</dt><dd class="mt-2 text-fg/70">{o.text}</dd></div>)}
     </dl>
   </section>
 
@@ -45,7 +45,7 @@ const facts = [
     <section id="reels" class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28 scroll-mt-20">
       <h2 class="t2">What people watch</h2>
       <div class="mt-10 grid gap-x-4 gap-y-8 md:gap-8 grid-cols-2 lg:grid-cols-3">{reels.map((r, i) => <ReelCard {...r} rank={i + 1} />)}</div>
-      <p class="mt-8 text-sm text-white/60">Instagram views on {site.viewsChecked}. All filmed on my own builds. <a href="/media" class="underline underline-offset-4 hover:text-white">See more reels</a></p>
+      <p class="mt-8 text-sm text-fg/70">Instagram views on {site.viewsChecked}. All filmed on my own builds. <a href="/media" class="underline underline-offset-4 hover:text-fg">See more reels</a></p>
     </section>
   )}
 
@@ -53,9 +53,9 @@ const facts = [
     <h2 class="t2">Who you'll reach</h2>
     <div class="mt-10"><StatsBar variant="editorial" /></div>
     <ul class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-y-6">
-      {facts.map(([n, l]) => <li class="border-t border-white/20 pt-5 pr-4"><span class="text-2xl font-medium">{n}</span> <span class="block text-white/70">{l}</span></li>)}
+      {facts.map(([n, l]) => <li class="border-t border-fg/20 pt-5 pr-4"><span class="text-2xl font-medium">{n}</span> <span class="block text-fg/70">{l}</span></li>)}
     </ul>
-    <p class="mt-10 text-sm text-white/60">Source: {p.audience.source}.</p>
+    <p class="mt-10 text-sm text-fg/70">Source: {p.audience.source}.</p>
   </section>
 
   {packages.length > 0 && (
@@ -63,11 +63,11 @@ const facts = [
       <h2 class="t2">Packages</h2>
       <div class="mt-10 grid gap-10 md:grid-cols-3">
         {packages.map((k) => (
-          <article class="border-t border-white/30 pt-6">
+          <article class="border-t border-fg/30 pt-6">
             <h3 class="text-2xl">{k.name}</h3>
-            <p class="mt-2 text-white/70">{k.summary}</p>
+            <p class="mt-2 text-fg/70">{k.summary}</p>
             <p class="mt-5 text-xl font-medium">{k.from}</p>
-            <ul class="mt-4 grid gap-1.5 text-white/75">{k.includes.map((x) => <li>{x}</li>)}</ul>
+            <ul class="mt-4 grid gap-1.5 text-fg/75">{k.includes.map((x) => <li>{x}</li>)}</ul>
           </article>
         ))}
       </div>
@@ -76,7 +76,7 @@ const facts = [
   {testimonials.map((t) => (
     <figure class="mx-auto max-w-4xl px-5 md:px-10 py-16 text-center">
       <blockquote class="t2 font-medium">“{t.quote}”</blockquote>
-      <figcaption class="mt-5 text-white/60">{t.name}, {t.role}</figcaption>
+      <figcaption class="mt-5 text-fg/70">{t.name}, {t.role}</figcaption>
     </figure>
   ))}
 </Base>

@@ -2,66 +2,59 @@
 const links = [
   { href: '/projects', label: 'Builds' },
   { href: '/events', label: 'Events' },
-  { href: '/community', label: 'Community' },
-  { href: '/media', label: 'Media' },
   { href: '/journal', label: 'Journal' },
+  { href: '/media', label: 'Media' },
+  { href: '/community', label: 'Community' },
+  { href: '/about', label: 'About' },
+  { href: '/collaborations', label: 'Collaborations' },
   { href: '/contact', label: 'Contact' },
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
-// Pages with a full-screen hero: the header floats over it until you scroll.
+// Pages with a full-screen photo: a see-through dark bar. Everywhere else: white.
 const overlay = path === '/' || /^\/projects\/[^/]+$/.test(path);
 ---
 
-<header class:list={['sticky top-0 z-40 border-b transition-colors duration-300', overlay ? 'bg-transparent border-transparent' : 'bg-ink/85 backdrop-blur border-white/10']}
-        data-header={overlay ? 'overlay' : undefined}>
-  <div class="mx-auto max-w-7xl px-5 md:px-10 h-16 flex items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2 font-display font-black italic uppercase tracking-wide text-[15px] min-[360px]:text-lg md:text-xl leading-none whitespace-nowrap">
-      <span class="inline-block w-7 h-7 relative" aria-hidden="true">
+<header class:list={['sticky top-0 z-40', overlay ? 'on-dark bg-black/55 backdrop-blur-md' : 'bg-ground border-b border-line']}>
+  <div class="px-3 md:px-8 h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-4">
+    <details class="group" data-menu>
+      <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center gap-3 p-2.5 align-middle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path class="group-open:hidden" d="M1 8.5h22M1 15.5h22" />
+          <path class="hidden group-open:block" d="M4 4l16 16M20 4L4 20" />
+        </svg>
+      </summary>
+      <nav class="absolute left-0 top-full w-full sm:w-[25rem] h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#fff] text-[#121212] px-6 md:px-10 pt-6 pb-10 shadow-xl" aria-label="Main">
+        <ul>
+          {links.map((l) => (
+            <li><a href={l.href} class:list={['block py-3 font-display text-2xl hover:text-[#1f2fd0]', isActive(l.href) && 'text-[#1f2fd0]']}
+              aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+        <a href="/partner" class="btn mt-6 w-full bg-[#1f2fd0] text-[#fff]" data-track="partner_click">Partner with me</a>
+      </nav>
+    </details>
+
+    <a href="/" class="flex items-center gap-2 font-brand font-black italic uppercase tracking-wide text-[14px] min-[360px]:text-base md:text-xl leading-none whitespace-nowrap py-2">
+      <span class="inline-block w-6 h-6 md:w-7 md:h-7 relative" aria-hidden="true">
         <span class="absolute inset-y-0 left-0 w-2 bg-pink -skew-x-[20deg]"></span>
         <span class="absolute inset-y-0 left-2.5 w-2 bg-blue -skew-x-[20deg]"></span>
         <span class="absolute inset-y-0 left-5 w-1.5 bg-purple -skew-x-[20deg]"></span>
       </span>
-      <span>Team <span class="text-pink">Calvin</span> Racing</span>
+      <span>Team <span class="text-livery">Calvin</span> Racing</span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-5 text-[15px] font-medium" aria-label="Main">
-      {links.map((l) => (
-        <a href={l.href} class:list={['py-2 hover:text-pink transition-colors', isActive(l.href) ? 'text-pink' : 'text-white/80']}
-           aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
-      ))}
-      <a href="/partner" class="btn btn-ghost !py-2 !px-4 !text-[15px]" data-track="partner_click">Partner with me</a>
-    </nav>
-
-    <details class="lg:hidden relative group">
-      <summary class="list-none cursor-pointer p-2 -mr-2" aria-label="Menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" />
-          <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </summary>
-      <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-5 md:px-10 py-4 max-h-[calc(100dvh-4rem)] overflow-y-auto flex flex-col gap-1" aria-label="Mobile">
-        {links.map((l) => (
-          <a href={l.href} class:list={['py-3 border-b border-line/60', isActive(l.href) ? 'text-pink' : '']}>{l.label}</a>
-        ))}
-        <a href="/partner" class="btn btn-pink mt-4 justify-center" data-track="partner_click">Partner with me</a>
-      </nav>
-    </details>
+    <div class="flex justify-end gap-3">
+      <a href="/partner" class="btn btn-sm btn-main !hidden md:!inline-flex" data-track="partner_click">Partner</a>
+      <a href="/events" class="btn btn-sm btn-ghost !hidden lg:!inline-flex">Events</a>
+    </div>
   </div>
 </header>
 
 <script>
-  // Home page: header floats over the hero, then turns solid once you scroll.
-  const h = document.querySelector<HTMLElement>('[data-header="overlay"]');
-  if (h) {
-    const on = () => {
-      const solid = scrollY > 40;
-      h.classList.toggle('bg-ink/85', solid); h.classList.toggle('backdrop-blur', solid);
-      h.classList.toggle('border-white/10', solid); h.classList.toggle('bg-transparent', !solid);
-      h.classList.toggle('border-transparent', !solid);
-    };
-    addEventListener('scroll', on, { passive: true });
-    on();
-  }
+  // Close the menu with Escape, or by clicking anywhere else.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]')!;
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+  addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
 </script>

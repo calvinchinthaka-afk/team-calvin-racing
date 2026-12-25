@@ -8,20 +8,20 @@ const { title, url, cover, views, rank } = Astro.props;
 ---
 
 <figure>
-  <div class="relative aspect-[9/16] overflow-hidden bg-panel">
+  <div class="on-dark relative aspect-[9/16] overflow-hidden">
     <a href={url} target="_blank" rel="noopener" aria-label={`Watch on Instagram: ${title}${views ? `, ${views} views` : ''}`} class="group absolute inset-0 block">
       <Image src={cover} alt="" widths={[320, 480, 640]} sizes="(min-width: 1024px) 30vw, 50vw" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
       <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30"></span>
-      {rank && <span class="absolute left-3 top-3 md:left-4 md:top-4 font-display font-semibold text-xl md:text-2xl text-white">#{rank}</span>}
-      <span class="absolute right-3 top-3 md:right-4 md:top-4 grid place-items-center w-9 h-9 md:w-11 md:h-11 rounded-full bg-pink text-black" aria-hidden="true">
+      {rank && <span class="absolute left-3 top-3 md:left-4 md:top-4 font-display text-xl md:text-2xl text-fg">#{rank}</span>}
+      <span class="absolute right-3 top-3 md:right-4 md:top-4 grid place-items-center w-9 h-9 md:w-11 md:h-11 rounded-full bg-fg text-ground" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="w-5 h-5 ml-0.5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
       </span>
       {views && (
-        <span class="absolute left-3 bottom-3 md:left-5 md:bottom-5 font-display font-semibold text-4xl md:text-6xl leading-none text-white">
-          {views}<span class="block mt-1 text-[11px] font-semibold uppercase tracking-[.2em] text-white/80">views</span>
+        <span class="absolute left-3 bottom-3 md:left-5 md:bottom-5 font-display text-3xl md:text-5xl leading-none text-fg">
+          {views}<span class="block mt-1 text-sm text-fg/80">views</span>
         </span>
       )}
     </a>
   </div>
-  <figcaption class="mt-3 text-sm md:text-base text-white/80">{title}</figcaption>
+  <figcaption class="mt-3 text-sm md:text-base text-fg/80">{title}</figcaption>
 </figure>

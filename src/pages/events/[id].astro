@@ -28,7 +28,7 @@ const schema = {
   <PageHeader kicker={`${fmtDate(d.date)} · ${d.location}`} title={d.title} intro={d.summary}>
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="/events" class="btn btn-ghost">← All events</a>
-      {d.link && <a href={d.link} target="_blank" rel="noopener" class="btn btn-blue">Event info</a>}
+      {d.link && <a href={d.link} target="_blank" rel="noopener" class="btn btn-main">Event info</a>}
     </div>
   </PageHeader>
   <div class="mx-auto max-w-7xl px-5 md:px-10 pt-10">
@@ -36,7 +36,7 @@ const schema = {
     <div class="prose-tcr"><Content /></div>
     {d.gallery.length > 0 && (
       <section class="mt-10">
-        <h2 class="text-2xl uppercase mb-5">Gallery</h2>
+        <h2 class="text-2xl mb-5">Gallery</h2>
         <Gallery images={d.gallery} />
       </section>
     )}

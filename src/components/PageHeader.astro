@@ -3,9 +3,9 @@ interface Props { kicker?: string; title: string; intro?: string }
 const { kicker, title, intro } = Astro.props;
 ---
 
-<section class="mx-auto max-w-7xl px-5 md:px-10 pt-16 pb-8 md:pt-28 md:pb-12">
-  <h1 class="uppercase t1 max-w-5xl">{title}</h1>
-  {intro && <p class="mt-5 text-lg text-white/75 max-w-xl">{intro}</p>}
+<section class="mx-auto max-w-7xl px-5 md:px-10 pt-12 pb-8 md:pt-20 md:pb-12">
+  <h1 class="t1 max-w-5xl">{title}</h1>
+  {intro && <p class="mt-5 text-lg text-fg/75 max-w-xl">{intro}</p>}
   {kicker && <p class="mt-3 kicker">{kicker}</p>}
   <slot />
 </section>

@@ -12,7 +12,7 @@ const { items, empty } = Astro.props;
         <a href={data.url} target="_blank" rel="noopener sponsored" class="grid place-items-center w-full h-full">
           {data.logo
             ? <Image src={data.logo} alt={data.name} height={64} class="max-h-14 w-auto object-contain" />
-            : <span class="font-display font-bold uppercase text-center">{data.name}</span>}
+            : <span class="font-display font-medium text-center">{data.name}</span>}
         </a>
       </li>
     ))}

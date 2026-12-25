@@ -11,31 +11,31 @@ import { mode } from '../../lib/events-store';
 
   <div class="mx-auto max-w-3xl px-5 md:px-10 md:mx-[max(0px,calc((100vw-80rem)/2))]">
     {mode === 'off' ? (
-      <div class="border-t border-white/20 pt-8">
+      <div class="border-t border-fg/20 pt-8">
         <h2 class="t2">Send it to me on Instagram</h2>
-        <p class="mt-4 text-white/75 max-w-md">Online listing opens soon. Until then, message me the name, date and place, and I'll add it.</p>
+        <p class="mt-4 text-fg/75 max-w-md">Online listing opens soon. Until then, message me the name, date and place, and I'll add it.</p>
         <div class="mt-7"><PillLink href="https://ig.me/m/teamcalvinracing" label="Message @teamcalvinracing" /></div>
       </div>
     ) : (
       <div data-app>
-        {mode === 'practice' && <p class="border border-white/30 px-4 py-3 mb-10 text-sm text-white/75">Practice mode. Nothing you add here leaves this browser, and any email address will sign you in.</p>}
+        {mode === 'practice' && <p class="border border-fg/30 px-4 py-3 mb-10 text-sm text-fg/75">Practice mode. Nothing you add here leaves this browser, and any email address will sign you in.</p>}
         <p class="mb-6" role="alert" data-error hidden></p>
 
-        <form data-signin hidden class="border-t border-white/20 pt-8 grid gap-6 max-w-md">
+        <form data-signin hidden class="border-t border-fg/20 pt-8 grid gap-6 max-w-md">
           <h2 class="t2">Sign in</h2>
-          <p class="text-white/75">Enter your email and I'll send you a sign-in link. There's no password to remember.</p>
+          <p class="text-fg/75">Enter your email and I'll send you a sign-in link. There's no password to remember.</p>
           <label class="grid gap-1">Email<input class="line-field" type="email" name="email" required autocomplete="email" /></label>
-          <button class="btn btn-pink justify-self-start">Send my link</button>
-          <p class="text-sm text-white/60">Your email is only used to manage your events. See <a class="underline" href="/privacy">privacy</a>.</p>
+          <button class="btn btn-main justify-self-start">Send my link</button>
+          <p class="text-sm text-fg/70">Your email is only used to manage your events. See <a class="underline" href="/privacy">privacy</a>.</p>
         </form>
-        <div data-sent hidden class="border-t border-white/20 pt-8"><h2 class="t2">Check your email</h2><p class="mt-3 text-white/75">Open the link on this device to sign in.</p></div>
+        <div data-sent hidden class="border-t border-fg/20 pt-8"><h2 class="t2">Check your email</h2><p class="mt-3 text-fg/75">Open the link on this device to sign in.</p></div>
 
         <div data-dash hidden>
-          <div class="flex flex-wrap justify-between gap-4 border-t border-white/20 pt-5 text-white/70">
+          <div class="flex flex-wrap justify-between gap-4 border-t border-fg/20 pt-5 text-fg/70">
             <p class="break-all" data-who></p><button type="button" class="underline underline-offset-4" data-signout>Sign out</button>
           </div>
-          <section data-review hidden class="mt-14"><h2 class="t2">Waiting for your OK</h2><ul class="mt-5 border-t border-white/15" data-waiting></ul></section>
-          <section class="mt-14"><h2 class="t2">Your events</h2><ul class="mt-5 border-t border-white/15" data-mine></ul></section>
+          <section data-review hidden class="mt-14"><h2 class="t2">Waiting for your OK</h2><ul class="mt-5 border-t border-fg/15" data-waiting></ul></section>
+          <section class="mt-14"><h2 class="t2">Your events</h2><ul class="mt-5 border-t border-fg/15" data-mine></ul></section>
 
           <form data-event class="mt-16 grid gap-7">
             <h2 class="t2" data-form-title>Add an event</h2>
@@ -51,8 +51,8 @@ import { mode } from '../../lib/events-store';
             <label class="grid gap-1">Venue and postcode<input class="line-field" name="venue" required minlength="2" maxlength="120" /></label>
             <label class="grid gap-1">Website or social link (optional)<input class="line-field" type="url" name="link" maxlength="300" placeholder="https://" /></label>
             <label class="grid gap-2">What should people know?<textarea class="line-field min-h-32" name="summary" required minlength="10" maxlength="400"></textarea></label>
-            <label class="flex items-center gap-3"><input type="checkbox" name="free_entry" class="w-5 h-5 accent-white" checked /> Free to get in</label>
-            <div class="flex flex-wrap items-center gap-5"><button class="btn btn-pink" data-save>Send for checking</button><button type="button" class="underline underline-offset-4" data-cancel hidden>Cancel changes</button></div>
+            <label class="flex items-center gap-3"><input type="checkbox" name="free_entry" class="w-5 h-5 accent-fg" checked /> Free to get in</label>
+            <div class="flex flex-wrap items-center gap-5"><button class="btn btn-main" data-save>Send for checking</button><button type="button" class="underline underline-offset-4" data-cancel hidden>Cancel changes</button></div>
           </form>
           <p class="mt-5" role="status" data-done></p>
         </div>
@@ -86,11 +86,11 @@ import { mode } from '../../lib/events-store';
     const label = { pending: 'Being checked', approved: 'On the site', rejected: 'Not accepted' };
 
     const item = (l: Listing, buttons: HTMLElement[], full = false) => {
-      const li = el('li', 'border-b border-white/15 py-5 flex flex-wrap justify-between gap-x-8 gap-y-3');
+      const li = el('li', 'border-b border-fg/15 py-5 flex flex-wrap justify-between gap-x-8 gap-y-3');
       const t = el('div', 'min-w-0');
-      t.append(el('p', 'font-medium break-words', l.title), el('p', 'text-white/60', `${when(l)}, ${l.place}`));
-      if (full) t.append(el('p', 'mt-2 text-white/75 max-w-lg break-words', `${l.type}. ${l.venue}. ${l.summary}${l.link ? ' ' + l.link : ''}`));
-      else t.append(el('p', 'mt-1 text-sm text-white/75', label[l.status ?? 'pending']));
+      t.append(el('p', 'font-medium break-words', l.title), el('p', 'text-fg/70', `${when(l)}, ${l.place}`));
+      if (full) t.append(el('p', 'mt-2 text-fg/75 max-w-lg break-words', `${l.type}. ${l.venue}. ${l.summary}${l.link ? ' ' + l.link : ''}`));
+      else t.append(el('p', 'mt-1 text-sm text-fg/75', label[l.status ?? 'pending']));
       const b = el('div', 'flex gap-5'); b.append(...buttons); li.append(t, b); return li;
     };
     const towns = () => $('#towns').replaceChildren(...(places[f('region').value] ?? []).map((p) => { const o = document.createElement('option'); o.value = p; return o; }));
@@ -112,7 +112,7 @@ import { mode } from '../../lib/events-store';
       $('[data-mine]').replaceChildren(...(mine.length ? mine.map((l) => item(l, [
         button('Change', async () => edit(l)),
         button('Delete', async () => { if (confirm(`Delete "${l.title}"? This can't be undone.`)) { await store.remove(l.id); if (editing === l.id) reset(); await render(); } }),
-      ])) : [el('li', 'py-5 text-white/60', 'Nothing yet. Add your first event below.')]));
+      ])) : [el('li', 'py-5 text-fg/70', 'Nothing yet. Add your first event below.')]));
       const waiting = me.admin ? await store.waiting() : [];
       $('[data-review]').hidden = !waiting.length;
       $('[data-waiting]').replaceChildren(...waiting.map((l) => item(l, [

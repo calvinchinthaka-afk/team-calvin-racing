@@ -13,13 +13,13 @@ if (path !== '/policies') crumbs.push([title, path + '/']);
 
 <Base title={title} description={description} schema={crumbSchema(Astro.site, crumbs)}>
   <PageHeader title={heading} intro={intro}>
-    <p class="mt-4 text-sm text-white/60">Last updated <time datetime={updated.iso}>{updated.label}</time></p>
+    <p class="mt-4 text-sm text-fg/70">Last updated <time datetime={updated.iso}>{updated.label}</time></p>
   </PageHeader>
   <div class="mx-auto max-w-7xl px-5 md:px-10 grid gap-12 lg:grid-cols-[1fr_16rem]">
-    <div class="prose-tcr min-w-0 border-t border-white/20 pt-8 w-full"><slot /></div>
-    <nav aria-label="Policies" class="border-t border-white/20 pt-6 lg:pt-8">
+    <div class="prose-tcr min-w-0 border-t border-fg/20 pt-8 w-full"><slot /></div>
+    <nav aria-label="Policies" class="border-t border-fg/20 pt-6 lg:pt-8">
       <ul>
-        {policies.pages.map((p) => <li><a href={p.href} aria-current={p.href === path ? 'page' : undefined} class="block py-2.5 text-white/70 hover:text-white aria-[current]:text-white aria-[current]:font-medium">{p.label}</a></li>)}
+        {policies.pages.map((p) => <li><a href={p.href} aria-current={p.href === path ? 'page' : undefined} class="block py-2.5 text-fg/70 hover:text-fg aria-[current]:text-fg aria-[current]:font-medium">{p.label}</a></li>)}
       </ul>
     </nav>
   </div>

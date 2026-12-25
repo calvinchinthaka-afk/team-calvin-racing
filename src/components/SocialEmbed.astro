@@ -46,13 +46,13 @@ const profile = site.socials.find((s) => s.name.toLowerCase() === platform)?.url
       allow="encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   ) : (
     <a href={url ?? profile} target="_blank" rel="noopener"
-       class="absolute inset-0 grid place-items-center p-6 text-center bg-[radial-gradient(circle_at_30%_20%,#ff2d9533,transparent_60%),radial-gradient(circle_at_70%_80%,#1fa2ff33,transparent_60%)]">
+       class="absolute inset-0 grid place-items-center p-6 text-center">
       <span>
-        <span class="mx-auto mb-4 grid place-items-center w-14 h-14 rounded-full bg-pink text-black shadow-[0_0_30px_#ff2d95]">
+        <span class="mx-auto mb-4 grid place-items-center w-14 h-14 rounded-full bg-fg text-ground">
           <svg viewBox="0 0 24 24" class="w-6 h-6 ml-0.5" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
         </span>
-        <span class="block font-display font-bold uppercase">{title}</span>
-        {platform && <span class="block mt-1 text-xs text-muted uppercase tracking-widest">{platform}</span>}
+        <span class="block font-display font-medium">{title}</span>
+        {platform && <span class="block mt-1 text-xs text-muted">{platform}</span>}
       </span>
     </a>
   )}

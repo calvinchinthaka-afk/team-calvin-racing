@@ -25,7 +25,7 @@ const about = partner
     <label class="grid gap-1">Email<input class="line-field" type="email" name="email" required autocomplete="email" /></label>
   </div>
   <label class="grid gap-2">Message<textarea class="line-field min-h-40" name="message" required></textarea></label>
-  <button type="submit" class:list={['btn justify-self-start', partner ? 'bg-black text-white hover:bg-black/80' : 'btn-pink']}>{ready ? 'Send enquiry' : 'Copy and open Instagram'}</button>
+  <button type="submit" class="btn btn-main justify-self-start">{ready ? 'Send enquiry' : 'Copy and open Instagram'}</button>
   {!ready && <p class="text-sm opacity-70 -mt-4">This copies your message and opens my Instagram inbox. Paste it there and press send.</p>}
   <p role="status" aria-live="polite" data-form-status></p>
 </form>

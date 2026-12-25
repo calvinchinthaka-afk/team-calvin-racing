@@ -1,115 +1,159 @@
 ---
-// Home page: four calm screens, one idea each. Car, events, builds, Calvin.
+// Home page: full-screen builds, two photo panels, then events, journal and reels.
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PillLink from '../components/PillLink.astro';
-import { getProjects, statusLabel } from '../lib/content';
+import { getProjects, getTopReels, statusLabel, fmtDate } from '../lib/content';
+import { getJournal, clusters } from '../lib/journal';
 import { upcoming, when, type Listing } from '../lib/events-directory';
 import { approved } from '../lib/events-store';
 import official from '../data/listings.json';
 import hero from '../assets/images/hero-impreza.jpg';
 import heroMobile from '../assets/images/hero-impreza-mobile.jpg';
-import portrait from '../assets/images/about/studio.jpg';
+import studio from '../assets/images/about/studio.jpg';
 import meet from '../assets/images/events/midnight-run-1.jpg';
 import site from '../data/site.json';
 
 const projects = await getProjects();
 const events = upcoming([...(official as Listing[]), ...(await approved().catch(() => []))]).slice(0, 4);
+const posts = (await getJournal()).filter((p) => !p.data.draft && ![studio.src, meet.src].includes(p.data.cover.src)).slice(0, 5);
+const reels = await getTopReels(6);
 const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
 // Phones get a portrait crop of the car; desktops get the landscape one.
 const heroPhone = await Promise.all([540, 828, 1080].map((w) => getImage({ src: heroMobile, width: w, format: 'webp' })));
 const heroPhoneSrcset = heroPhone.map((i, k) => `${i.src} ${[540, 828, 1080][k]}w`).join(', ');
-// Short names for the build switcher tabs.
-const shortName = (t: string) => t.replace(/^\d{4}\s+/, '').replace('Subaru ', '');
-const h2 = 'uppercase t2';
+const panels = [
+  { href: '/community', src: studio, alt: 'The neon-lit Team Calvin Racing studio', title: 'More than cars', link: 'The community' },
+  { href: '/events', src: meet, alt: 'A black Impreza with gold wheels at the JDM Midnight Run', title: 'Find an event near you', link: 'Search by area' },
+];
+const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
 ---
 
 <Base>
-  <!-- 1 · The car -->
-  <section class="relative h-[100svh] min-h-[540px] overflow-hidden -mt-16 pt-16">
-    <picture>
-      <source media="(max-width: 767px)" srcset={heroPhoneSrcset} sizes="100vw" type="image/webp" />
-      <Image src={hero} alt="The blue and pink 2005 Subaru Impreza WRX in Calvin's GT300-inspired livery" widths={[640, 1024, 1600, 1920]}
-        sizes="100vw" loading="eager" decoding="sync" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
-    </picture>
-    {site.heroVideo && (
-      <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="none" poster={poster.src} data-hero-video aria-hidden="true">
-        <source src={site.heroVideo} type="video/mp4" />
-      </video>
-    )}
-    <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/50"></div>
-    <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-14 md:pb-20">
-      <h1 class="uppercase leading-[1.02] t1">
-        <span class="block">Built,</span>
-        <span class="block pl-[.9em]">not bought.</span>
-      </h1>
-      <div class="mt-7"><PillLink href="#builds" label="See the builds" /></div>
-    </div>
-  </section>
-
-  <!-- 2 · Events -->
-  <section class="mx-auto max-w-7xl px-5 md:px-10 py-14 md:py-20 lg:py-28 grid gap-10 md:gap-16 md:grid-cols-2 md:items-center">
-    <Image src={meet} alt="A black Impreza with gold wheels at the JDM Midnight Run" widths={[500, 800, 1100]} sizes="(min-width: 768px) 45vw, 100vw"
-      class="w-full aspect-[4/3] object-cover" />
-    <div>
-      <h2 class={h2}>Find an event near you</h2>
-      <ul class="mt-8 border-t border-white/15">
-        {events.map((e) => (
-          <li class="border-b border-white/15">
-            <a href={`/events?region=${encodeURIComponent(e.region)}`} class="group flex items-baseline justify-between gap-6 py-4">
-              <span><span class="font-medium group-hover:text-pink transition-colors">{e.title}</span><span class="block text-sm text-white/60">{e.place}</span></span>
-              <time class="shrink-0 text-sm text-white/60" datetime={e.starts}>{when(e)}</time>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div class="mt-8 flex flex-wrap gap-4"><PillLink href="/events" label="Search by area" /><PillLink href="/events/list-your-event" label="List yours free" /></div>
-    </div>
-  </section>
-
-  <!-- 3 · Builds: tabs over one full-width photo -->
-  <section id="builds" class="relative h-[100svh] min-h-[560px] overflow-hidden scroll-mt-16" data-builds>
+  <!-- 1. The builds, one full-screen photo each -->
+  <section id="builds" class="on-dark relative h-[100svh] min-h-[540px] overflow-hidden -mt-16 bg-black" data-slides aria-roledescription="carousel" aria-label="Builds">
     {projects.map((p, i) => (
-      <div class:list={['absolute inset-0 transition-opacity duration-700', i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none']}
-           data-build-panel={i} aria-hidden={i === 0 ? 'false' : 'true'} inert={i !== 0}>
-        <Image src={p.data.cover} alt={p.data.coverAlt} widths={[640, 1024, 1600, 1920]} sizes="100vw" class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70"></div>
-        <div class="relative h-full mx-auto max-w-7xl px-5 md:px-10 flex flex-col justify-end pb-14 md:pb-20">
-          <p class="text-sm text-white/75">{statusLabel[p.data.status]}</p>
-          <h2 class:list={[h2, 'mt-2']}>{p.data.title}</h2>
-          <div class="mt-7"><PillLink href={`/projects/${p.id}`} label="Discover the build" /></div>
+      <div class:list={['absolute inset-0 transition-opacity duration-700', i ? 'opacity-0' : 'opacity-100']} data-slide inert={i !== 0}
+           role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${projects.length}`}>
+        {i === 0 ? (
+          <>
+            <picture>
+              <source media="(max-width: 767px)" srcset={heroPhoneSrcset} sizes="100vw" type="image/webp" />
+              <Image src={hero} alt="The blue and pink 2005 Subaru Impreza WRX in Calvin's GT300-inspired livery" widths={[640, 1024, 1600, 1920]}
+                sizes="100vw" loading="eager" decoding="sync" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
+            </picture>
+            {site.heroVideo && (
+              <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="none" poster={poster.src} data-hero-video aria-hidden="true">
+                <source src={site.heroVideo} type="video/mp4" />
+              </video>
+            )}
+          </>
+        ) : (
+          <Image src={p.data.cover} alt={p.data.coverAlt} widths={[640, 1024, 1600]} sizes="100vw" class="absolute inset-0 w-full h-full object-cover" />
+        )}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 via-35% to-transparent to-65%"></div>
+        <div class:list={[wrap, 'relative h-full flex flex-col justify-end pb-20 md:pb-24']}>
+          <p class="md:text-lg">{i === 0 ? p.data.title : statusLabel[p.data.status]}</p>
+          {i === 0 ? <h1 class="mt-2 t1">Built, not bought</h1> : <h2 class="mt-2 t1">{p.data.title}</h2>}
+          <div class="mt-6 md:mt-8 flex flex-wrap gap-3">
+            <PillLink href={`/projects/${p.id}`} label="Explore" />
+            {i === 0 && <PillLink href="/projects" label="All builds" />}
+          </div>
         </div>
       </div>
     ))}
-    <div class="absolute top-0 inset-x-0 z-10">
-      <div class="mx-auto max-w-7xl px-5 md:px-10 pt-8">
-        <div class="flex justify-between md:justify-start md:gap-16 border-b border-white/25 text-sm md:text-base" role="tablist" aria-label="Builds">
-          {projects.map((p, i) => (
-            <button type="button" role="tab" data-build-tab={i} aria-selected={i === 0 ? 'true' : 'false'}
-              class="shrink-0 py-3 -mb-px border-b border-transparent text-white/60 hover:text-white aria-selected:text-white aria-selected:border-white transition-colors">
-              {shortName(p.data.title)}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div class="absolute inset-x-0 bottom-5 md:bottom-8 z-10 flex justify-center items-center gap-1 md:gap-3">
+      <button type="button" class="p-3" aria-label="Previous build" data-step="-1"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M34 7H1M7 1L1 7l6 6" /></svg></button>
+      {projects.map((p, i) => (
+        <button type="button" class="group py-4 px-1" aria-label={`Show ${p.data.title}`} aria-current={i ? 'false' : 'true'} data-go={i}>
+          <span class="block w-9 md:w-12 h-0.5 bg-white/40 group-aria-[current=true]:bg-white transition-colors"></span>
+        </button>
+      ))}
+      <button type="button" class="p-3" aria-label="Next build" data-step="1"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h33M27 1l6 6-6 6" /></svg></button>
     </div>
   </section>
 
-  <!-- 4 · Calvin, and the one invitation to brands -->
-  <section class="mx-auto max-w-7xl px-5 md:px-10 pt-14 md:pt-20 lg:pt-28 grid gap-10 md:gap-16 md:grid-cols-2 md:items-center">
-    <div class="order-2 md:order-1">
-      <h2 class={h2}>
-        <span class="block">Why I build</span>
-        <span class="block pl-[1em]">what I build</span>
-      </h2>
-      <p class="mt-7 max-w-md text-lg text-white/75">I build cars properly, nut and bolt, and use them to get young people into the motor trade and to talk openly about men's mental health.</p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <PillLink href="/community" label="The community" />
-        <PillLink href="/partner" label="Work with me in 2027" track="partner_click" />
+  <!-- 2. Two photo panels -->
+  <div class="grid md:grid-cols-2">
+    {panels.map((p) => (
+      <a href={p.href} class="on-dark group relative block h-[68svh] min-h-[400px] md:h-[88svh] max-h-[900px] overflow-hidden bg-black">
+        <Image src={p.src} alt={p.alt} widths={[540, 900, 1400]} sizes="(min-width: 768px) 50vw, 100vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
+        <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></span>
+        <span class="absolute inset-x-0 bottom-0 p-5 pb-9 md:p-10">
+          <h2 class="t2">{p.title}</h2>
+          <span class="mt-4 inline-block border-b border-white pb-1">{p.link}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <!-- 3. Next events -->
+  <section class:list={[wrap, 'pt-14 md:pt-24 grid gap-8 lg:gap-16 lg:grid-cols-[1fr_1.6fr]']}>
+    <div>
+      <h2 class="t2">Next events</h2>
+      <p class="mt-4 max-w-sm text-lg text-fg/75">Meets, shows and club days across the UK. Running one? List it for free.</p>
+      <div class="mt-7 flex flex-wrap gap-3"><PillLink href="/events" label="All events" /><PillLink href="/events/list-your-event" label="List yours free" /></div>
+    </div>
+    <ul class="border-t border-line">
+      {events.map((e) => (
+        <li class="border-b border-line">
+          <a href={`/events?region=${encodeURIComponent(e.region)}`} class="group flex items-baseline justify-between gap-6 py-5">
+            <span><span class="font-display text-xl md:text-2xl group-hover:text-accent transition-colors">{e.title}</span><span class="block mt-1 text-muted">{e.place}</span></span>
+            <time class="shrink-0 text-muted" datetime={e.starts}>{when(e)}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 4. Journal -->
+  <section class="pt-14 md:pt-24" aria-labelledby="journal-h">
+    <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4']}>
+      <h2 id="journal-h" class="t2">Journal</h2>
+      <PillLink href="/journal" label="Read all guides" />
+    </div>
+    <ul class="rail mt-7 md:mt-10" tabindex="0" aria-label="Latest guides, scroll sideways">
+      {posts.map((p) => (
+        <li class="w-[80vw] max-w-[34rem] md:w-[44vw]">
+          <a href={`/journal/${p.id}`} class="group block">
+            <span class="block overflow-hidden rounded-xs"><Image src={p.data.cover} alt={p.data.coverAlt} widths={[480, 800, 1100]} sizes="(min-width: 768px) 44vw, 80vw" class="w-full aspect-[5/4] object-cover transition-transform duration-1000 group-hover:scale-[1.03]" /></span>
+            <span class="block mt-4 text-accent">{clusters[p.data.cluster]}</span>
+            <h3 class="mt-1 text-2xl md:text-3xl">{p.data.title}</h3>
+            <span class="block mt-2 text-sm text-muted">{fmtDate(p.data.updated ?? p.data.date)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 5. Reels -->
+  <section class="mt-14 md:mt-24 py-14 md:py-20 bg-panel" aria-labelledby="reels-h">
+    <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4']}>
+      <h2 id="reels-h" class="t2">Workshop reels</h2>
+      <PillLink href="/media" label="See all reels" quiet />
+    </div>
+    <ul class="rail mt-7 md:mt-10" tabindex="0" aria-label="Most-watched reels, scroll sideways">
+      {reels.map((r) => (
+        <li class="w-[58vw] max-w-[18rem]">
+          <a href={r.url} target="_blank" rel="noopener" class="group block">
+            <span class="block overflow-hidden rounded-xs"><Image src={r.cover} alt="" widths={[320, 480, 640]} sizes="(min-width: 768px) 288px, 58vw" class="w-full aspect-[3/4] object-cover transition-transform duration-1000 group-hover:scale-[1.03]" /></span>
+            <span class="block mt-4 text-lg leading-snug">{r.title}</span>
+            <span class="block mt-1 text-sm text-muted">{r.views && `${r.views} views `}on Instagram</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 6. The invitation to brands -->
+  <section class="on-dark -mb-14 lg:-mb-24 bg-[#1f2fd0]">
+    <div class:list={[wrap, 'py-16 md:py-28 grid gap-8 md:grid-cols-2 md:items-end']}>
+      <h2 class="t1">Work with me in 2027</h2>
+      <div>
+        <p class="max-w-md text-lg">I build cars properly, nut and bolt, and use them to get young people into the motor trade and to talk openly about men's mental health.</p>
+        <div class="mt-7 flex flex-wrap gap-3"><PillLink href="/partner" label="Partner with me" track="partner_click" /><PillLink href="/mission" label="Our mission" /></div>
       </div>
     </div>
-    <Image src={portrait} alt="The neon-lit Team Calvin Racing studio" widths={[500, 800, 1100]} sizes="(min-width: 768px) 45vw, 100vw"
-      class="order-1 md:order-2 w-full aspect-[4/3] object-cover" />
   </section>
 </Base>
 
@@ -123,32 +167,22 @@ const h2 = 'uppercase t2';
     else { v.preload = 'auto'; v.load(); v.play().catch(() => {}); }
   }
 
-  // Build switcher tabs (arrow keys move between tabs).
-  const root = document.querySelector<HTMLElement>('[data-builds]');
-  if (root) {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-build-tab]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-build-panel]')];
-    const show = (i: number) => {
-      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
-      panels.forEach((p, j) => {
-        const on = i === j;
-        p.classList.toggle('opacity-100', on);
-        p.classList.toggle('opacity-0', !on);
-        p.classList.toggle('pointer-events-none', !on);
-        p.setAttribute('aria-hidden', String(!on));
-        p.inert = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(i));
-      t.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
-        const n = (i + d + tabs.length) % tabs.length;
-        tabs[n].focus();
-        show(n);
-      });
-    });
-    show(0);
-  }
+  // Build slides: arrows, bars or a swipe. They never move on their own.
+  const root = document.querySelector<HTMLElement>('[data-slides]')!;
+  const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+  const bars = [...root.querySelectorAll<HTMLElement>('[data-go]')];
+  let at = 0;
+  const show = (n: number) => {
+    at = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.inert = i !== at; s.classList.toggle('opacity-100', i === at); s.classList.toggle('opacity-0', i !== at); });
+    bars.forEach((b, i) => b.setAttribute('aria-current', String(i === at)));
+  };
+  bars.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  root.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.step))));
+  let x = 0, y = 0;
+  root.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 </script>

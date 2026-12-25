@@ -5,11 +5,11 @@ import SocialLinks from './SocialLinks.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-14 lg:mt-24 border-t border-line bg-panel/60">
+<footer class="mt-14 lg:mt-24 border-t border-line bg-ground">
   <div class="mx-auto max-w-7xl px-5 md:px-10 pt-10 md:pt-14 pb-8">
     <div class="flex flex-wrap items-start justify-between gap-x-12 gap-y-6">
       <div>
-        <p class="font-display font-black italic uppercase text-2xl">Team <span class="text-pink">Calvin</span> Racing</p>
+        <p class="font-brand font-black italic uppercase text-2xl">Team <span class="text-livery">Calvin</span> Racing</p>
         <p class="mt-3 text-muted text-sm max-w-xs">{site.tagline}</p>
       </div>
       <SocialLinks />
@@ -18,14 +18,14 @@ const year = new Date().getFullYear();
       {linkGroups.map((g) => (
         <nav aria-label={g.title}>
           <p class="font-medium">{g.title}</p>
-          <ul class="mt-2 text-sm">{g.links.map(([t, u]) => <li><a href={u} class="block py-2 text-white/70 hover:text-white">{t}</a></li>)}</ul>
+          <ul class="mt-2 text-sm">{g.links.map(([t, u]) => <li><a href={u} class="block py-2 text-fg/70 hover:text-fg">{t}</a></li>)}</ul>
         </nav>
       ))}
     </div>
     <div class="mt-8 border-t border-line pt-4 flex flex-wrap items-center gap-x-8 text-sm text-muted">
       <span class="py-2">© {year} {site.name}</span>
-      <a href="/site-map" class="py-2 hover:text-white">Site map</a>
-      <a href={site.bangAndFuel} class="py-2 hover:text-white" data-dest="bang_and_fuel" target="_blank" rel="noopener">Bang and Fuel</a>
+      <a href="/site-map" class="py-2 hover:text-fg">Site map</a>
+      <a href={site.bangAndFuel} class="py-2 hover:text-fg" data-dest="bang_and_fuel" target="_blank" rel="noopener">Bang and Fuel</a>
     </div>
   </div>
 </footer>
