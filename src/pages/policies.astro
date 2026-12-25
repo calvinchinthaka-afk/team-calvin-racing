@@ -1,49 +1,217 @@
 ---
 import Policy from '../layouts/Policy.astro';
+// [id, heading] in page order. The list at the top and the headings both come from here.
+const S = {
+  safety: 'Health and safety',
+  driving: 'Driving and road safety',
+  respect: 'Equality and respect',
+  safeguarding: 'Young people and safeguarding',
+  data: 'Data protection',
+  security: 'How I protect your files and data',
+  brands: 'Working with brands',
+  events: 'Event listings',
+  corrections: 'Articles and corrections',
+  images: 'Images and AI',
+  'how-i-use-ai': 'How I use AI in my own work',
+  environment: 'Environment',
+  accessibility: 'Accessibility',
+  'giving-back': 'Giving back',
+  'mental-health': 'Mental health',
+  'modern-slavery': 'Modern slavery statement',
+  'code-of-conduct': 'Supplier and crew code of conduct',
+  insurance: 'Insurance',
+  complaints: 'Complaints',
+  'anti-bribery': 'Anti-bribery and raising concerns',
+  'risk-assessments': 'Risk assessments',
+  questions: 'Questions',
+} as const;
+const ids = Object.keys(S);
+const n = (id: keyof typeof S) => `${ids.indexOf(id) + 1}. ${S[id]}`;
 ---
 
-<Policy path="/policies" title="Policies" description="How Team Calvin Racing works with brands, event organisers, young people and visitors, plus privacy, terms, accessibility, images and AI." intro="How I work with brands, organisers and the car community, in plain English.">
-  <p>Privacy, terms, accessibility, images and the environment each have their own page. Everything else is here.</p>
+<Policy path="/policies" title="Policies" description="How Team Calvin Racing works: health and safety, safeguarding, data, brand deals, events, environment, modern slavery, insurance, complaints and more." intro="How I work in the workshop, at shows and on shoots: safely, fairly and with respect for people and their data.">
+  <p>These policies apply to everyone I work with, including brands, event organisers, crew, suppliers, visitors and the car community. I'm Calvin, and I run Team Calvin Racing.</p>
 
-  <h2>Working with brands</h2>
+  <nav aria-labelledby="on-this-page" class="not-prose border-y border-line py-5 my-8">
+    <p id="on-this-page" class="font-medium">On this page</p>
+    <ol class="toc mt-2 sm:columns-2 gap-x-8">
+      {ids.map((id, i) => <li><a href={`#${id}`}><span>{i + 1}.</span> {S[id as keyof typeof S]}</a></li>)}
+    </ol>
+  </nav>
+
+  <h2 id="safety">{n('safety')}</h2>
+  <p>Working on cars can hurt you, so safety comes before a deadline or a good shot.</p>
+  <ul>
+    <li>A car is held on axle stands, never only on a jack, before anyone goes underneath.</li>
+    <li>Eye, ear, hand and breathing protection is used for grinding, welding and painting.</li>
+    <li>Fuel, paint and thinners are kept away from sparks and heat, with fresh air and a fire extinguisher close by.</li>
+    <li>At shows I follow the organiser's rules. When a car is on display, the engine is off unless the area is clear and the organiser agrees.</li>
+    <li>I won't ask anyone to do something unsafe for a photo or video, and I stop if things become unsafe.</li>
+    <li>Accidents and near misses are written down and shared with the organiser or brand involved.</li>
+  </ul>
+  <p>The guides on this site explain how I do things. They can't replace training, the workshop manual or the maker's instructions. If you aren't sure, use a professional.</p>
+
+  <h2 id="driving">{n('driving')}</h2>
+  <ul>
+    <li>I don't race, drift or show off on public roads, and I don't share content that encourages it.</li>
+    <li>Fast driving belongs on a track or closed course, with the organiser's permission and safety rules.</li>
+    <li>I don't film or use a phone by hand while driving. Cameras are fixed safely, or a passenger films.</li>
+    <li>A car on the road needs to be taxed, insured and legal to drive. Changes to a car are declared to the insurer.</li>
+    <li>I never drive after drinking alcohol or taking drugs, and I won't work with anyone who does.</li>
+  </ul>
+
+  <h2 id="respect">{n('respect')}</h2>
+  <p>Cars are for everyone. I treat people with respect whatever their age, disability, gender, gender identity, race, religion or belief, sex, sexual orientation, relationship, pregnancy or background.</p>
+  <ul>
+    <li>I don't accept harassment, bullying or discrimination in messages, in comments or at anything I run.</li>
+    <li>New people are welcome, whatever they drive and however much they know.</li>
+    <li>I choose people to work with fairly, and pay them on time and as agreed.</li>
+    <li>If something is wrong, tell me and I'll act on it.</li>
+  </ul>
+
+  <h2 id="safeguarding">{n('safeguarding')}</h2>
+  <p>I want young people to find a way into the motor trade, and to be safe doing it.</p>
+  <ul>
+    <li>If you're under 18, ask a parent, guardian or teacher to get in touch with you or for you.</li>
+    <li>Anyone under 18 at a shoot or in the workshop needs a parent, guardian or teacher with them the whole time.</li>
+    <li>Visits and talks are arranged through the school, college or a parent or guardian.</li>
+    <li>Nobody under 18 uses dangerous tools or goes under a car.</li>
+    <li>I get written permission from a parent or guardian before I post content that features a child.</li>
+    <li>If I'm worried about someone's safety, I tell the responsible adult or organisation, and the authorities when needed.</li>
+  </ul>
+  <p>If you're worried about a child, call the <a href="https://www.nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline/" target="_blank" rel="noopener">NSPCC</a> on 0808 800 5000. In an emergency call 999.</p>
+
+  <h2 id="data">{n('data')}</h2>
+  <ul>
+    <li>I handle personal data under UK GDPR and the Data Protection Act 2018.</li>
+    <li>I only collect what I need to answer you, list your event or work with you.</li>
+    <li>I don't sell your data.</li>
+    <li>You can ask what I hold about you, and have it corrected or deleted.</li>
+  </ul>
+  <p>The <a href="/privacy">privacy and cookies page</a> explains it all, and has a button to turn analytics off.</p>
+
+  <h2 id="security">{n('security')}</h2>
+  <p>Brands sometimes send me products, plans or footage before they're public. I look after them like this:</p>
+  <ul>
+    <li><strong>Accounts.</strong> Business accounts use a unique password and a second sign-in step. I don't share my logins.</li>
+    <li><strong>Devices.</strong> Software updates are installed automatically.</li>
+    <li><strong>Backups.</strong> Project files are backed up, so a broken drive doesn't mean lost work.</li>
+    <li><strong>Secrets stay secret.</strong> I can sign a confidentiality agreement and keep a launch private until the date you choose.</li>
+    <li><strong>If something goes wrong.</strong> I'll tell you promptly if your files or data could be affected.</li>
+  </ul>
+
+  <h2 id="brands">{n('brands')}</h2>
   <p>If a brand pays me, gives me products or lends me something for a post, I label that content clearly as an ad, gifted or in partnership. That follows the <a href="https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers/social-media-endorsements-being-transparent-with-your-followers" target="_blank" rel="noopener">government guidance for influencers</a>.</p>
   <ul>
     <li>A brand can check facts. It can't buy a good opinion.</li>
     <li>If a product doesn't work for me, I tell the brand and I don't pretend it did.</li>
     <li>What we've each agreed to is put in writing before work starts.</li>
+    <li>I don't promote anything unsafe or illegal to use on the road without saying so clearly.</li>
   </ul>
 
-  <h2>Articles and corrections</h2>
-  <p>Guides are written to help people, with links to official sources where the law or safety is involved. If something is wrong, <a href="/contact">tell me</a> and I'll check it and correct it. Paid content is never mixed in without a label.</p>
-
-  <h2>Event listings</h2>
+  <h2 id="events">{n('events')}</h2>
   <p>Listing an event is free. I check each one before it goes on the site, and I can say no or remove a listing. I don't list events that encourage street racing, dangerous driving or anything illegal.</p>
   <p>Organisers are responsible for their own event, including permission, safety and insurance. Always check the organiser's own website before you travel.</p>
 
-  <h2>Environment</h2>
-  <p>I try to repair before I replace, and to get rid of oil and paint safely. Read about <a href="/environmental-responsibility">environmental responsibility</a>.</p>
+  <h2 id="corrections">{n('corrections')}</h2>
+  <p>Guides are written to help people, with links to official sources where the law or safety is involved. If something is wrong, <a href="/contact">tell me</a> and I'll check it and correct it. Paid content is never mixed in without a label.</p>
 
-  <h2>Health and safety</h2>
-  <p>Working on cars can hurt you. The guides explain how I do things and point to official safety advice, but they can't replace training, the workshop manual or the maker's instructions. If you aren't sure, use a professional.</p>
-
-  <h2>Young people</h2>
-  <p>I want young people to find a way into the motor trade, and to be safe doing it.</p>
+  <h2 id="images">{n('images')}</h2>
   <ul>
-    <li>If you're under 18, ask a parent, guardian or teacher to get in touch with you or for you.</li>
-    <li>Visits and talks are arranged through the school, college or a parent or guardian.</li>
-    <li>I ask a parent or guardian before posting content that features a child.</li>
+    <li>Search engines and AI tools can read this site, quote it and link to it.</li>
+    <li>Please ask before you download, edit, print or reuse a photo or video.</li>
+    <li>Nobody may make fake images, video or audio of me or of people on this site.</li>
+    <li>If you or your car are in a photo and you'd like it taken down, tell me.</li>
   </ul>
-  <p>If you're worried about a child, call the <a href="https://www.nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline/" target="_blank" rel="noopener">NSPCC</a> on 0808 800 5000. In an emergency call 999.</p>
+  <p>Read the full <a href="/image-and-ai-policy">images and AI page</a>.</p>
 
-  <h2>Equality and respect</h2>
-  <p>Cars are for everyone. I don't accept abuse or discrimination because of age, disability, gender, race, religion, sexuality or background, in messages, in comments or at anything I run.</p>
+  <h2 id="how-i-use-ai">{n('how-i-use-ai')}</h2>
+  <p>AI is a tool for me. It never replaces the work on the car.</p>
+  <ul>
+    <li><strong>Where I use it.</strong> Writing, planning, checking and building this website, and trying out ideas such as logos and layouts.</li>
+    <li><strong>Where I don't.</strong> I don't use it to invent build work, results, reviews or events.</li>
+    <li><strong>If a picture is AI.</strong> When a post or project includes AI-made images of a car or a person, I say so.</li>
+    <li><strong>Your material.</strong> I don't put a brand's unreleased products, private files or personal data into outside AI tools without permission.</li>
+  </ul>
 
-  <h2>Mental health</h2>
+  <h2 id="environment">{n('environment')}</h2>
+  <p>Building cars isn't green, and I don't claim it is. I try to repair before I replace, get rid of oil and paint safely, and take my rubbish home from shows. Read about <a href="/environmental-responsibility">environmental responsibility</a>.</p>
+
+  <h2 id="accessibility">{n('accessibility')}</h2>
+  <p>I want everyone to be able to use this site. The <a href="/accessibility">accessibility page</a> says what works, what doesn't yet and how to ask for help. If I invite you to something in person, tell me what you need and I'll do my best to arrange it.</p>
+
+  <h2 id="giving-back">{n('giving-back')}</h2>
+  <p>Cars bring people together, and I'd like this project to be useful beyond the builds.</p>
+  <ul>
+    <li><strong>Skills.</strong> The guides are free, so people can learn before they spend.</li>
+    <li><strong>Young people.</strong> I want to help more of them see a career in the motor trade.</li>
+    <li><strong>Community.</strong> Event listings are free for organisers, big or small.</li>
+    <li><strong>Mental health.</strong> I want it to be easier for men to talk.</li>
+  </ul>
+  <p>Read more about <a href="/mission">the mission</a> and <a href="/community">the community</a>. If your organisation needs a social value answer for a project, <a href="/contact">ask me</a>.</p>
+
+  <h2 id="mental-health">{n('mental-health')}</h2>
   <p>I talk about men's mental health as a person, not a professional. If you're struggling, call Samaritans free on <a href="tel:116123">116 123</a>, day or night. In an emergency call 999.</p>
 
-  <h2>How I use AI</h2>
-  <p>AI tools help with writing, checking and building this website. The cars, the builds and the work on them are real. There's more on the <a href="/image-and-ai-policy">images and AI page</a>.</p>
+  <h2 id="modern-slavery">{n('modern-slavery')}</h2>
+  <p>The Modern Slavery Act 2015 doesn't require a business this small to publish a statement. I publish one because it matters.</p>
+  <ul>
+    <li>I don't accept slavery, forced labour, child labour or human trafficking in my work or in the work I'm part of.</li>
+    <li>Everyone I bring in works by choice, is paid fairly and on time, and is free to leave.</li>
+    <li>Parts, workwear and merchandise can come from long supply chains. I choose suppliers I can identify, and I ask questions when a price looks too low to be fair.</li>
+    <li>If a concern about a supplier isn't put right, I stop working with them.</li>
+  </ul>
+  <p>I'm responsible for this statement and I review it every year. To get help or report a worry, call the <a href="https://www.modernslaveryhelpline.org/" target="_blank" rel="noopener">Modern Slavery and Exploitation Helpline</a> on 08000 121 700.</p>
 
-  <h2>Complaints</h2>
-  <p>Tell me what happened through the <a href="/contact">contact page</a>. I'll read it, look into it and tell you what I'm going to do.</p>
+  <h2 id="code-of-conduct">{n('code-of-conduct')}</h2>
+  <p>Anyone I bring in, such as crew, photographers, garages, painters or suppliers, is expected to:</p>
+  <ul>
+    <li>treat everyone with respect</li>
+    <li>follow the safety, driving and safeguarding rules on this page</li>
+    <li>keep unreleased products, plans and images private</li>
+    <li>ask me and the brand before posting anything from a shoot or build</li>
+    <li>be honest about the parts they use and the work they've done</li>
+    <li>pay their own team fairly, and use no forced or child labour</li>
+    <li>get rid of oil, paint and other waste legally</li>
+  </ul>
+  <p>If someone doesn't meet these standards, I stop working with them.</p>
+
+  <h2 id="insurance">{n('insurance')}</h2>
+  <p>Before a paid job, show or shoot, we agree in writing what insurance is needed and who provides it. That includes cover for the cars, the public, the venue and any products on loan. If you need to see a certificate, <a href="/contact">ask before you book</a>.</p>
+
+  <h2 id="complaints">{n('complaints')}</h2>
+  <p>If you're unhappy with something, please tell me first so I can put it right.</p>
+  <ol>
+    <li>Use the <a href="/contact">contact page</a>, start your message with "Complaint", and tell me what happened and what you'd like me to do.</li>
+    <li>I'll reply within two working days to say I have it.</li>
+    <li>I'll give you a full answer within 14 days, or tell you why I need longer.</li>
+  </ol>
+  <p>If it's about personal data and you're still not happy, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
+
+  <h2 id="anti-bribery">{n('anti-bribery')}</h2>
+  <p>I don't offer, ask for or accept bribes, secret payments or favours in return for work, a good review or an event listing. I expect the same from everyone I work with. Products from brands are labelled, as set out under <a href="#brands">working with brands</a>.</p>
+  <p>If you see something unsafe, dishonest or illegal, <a href="/contact">tell me in confidence</a>. I'll look into it, and nobody will be treated unfairly for speaking up.</p>
+
+  <h2 id="risk-assessments">{n('risk-assessments')}</h2>
+  <p>Before a paid shoot, a display or a workshop visit, I write a risk assessment and share it with the brand, venue or organiser if they need it. It covers:</p>
+  <ul>
+    <li><strong>The place.</strong> Access, fire exits, first aid and site rules.</li>
+    <li><strong>The cars.</strong> Moving them, lifting them, hot parts, fuel, batteries and keeping people clear.</li>
+    <li><strong>Tools and power.</strong> Cables, lights, air lines, sparks and trip hazards.</li>
+    <li><strong>The people.</strong> Working hours, breaks, protective kit and under-18s.</li>
+    <li><strong>Outdoors.</strong> Weather, traffic, crowds and any permission needed.</li>
+  </ul>
+  <p>On the day I explain the main risks to everyone. If something becomes unsafe, we stop until it's fixed.</p>
+
+  <h2 id="questions">{n('questions')}</h2>
+  <p>If you need a copy of these policies for a supplier form, or want to ask how I work, use the <a href="/contact">contact page</a>. See also the <a href="/terms">terms of use</a> and <a href="/partner">how to partner with me</a>.</p>
 </Policy>
+
+<style>
+  h2 { scroll-margin-top: 6rem; }
+  .toc { list-style: none; padding: 0; margin-bottom: 0; }
+  .toc li { break-inside: avoid; margin: 0; padding: 0; }
+  .toc li::before { content: none; }
+  .toc a { display: flex; gap: .6rem; padding: .55rem 0; }
+  .toc span { min-width: 1.6rem; }
+</style>
