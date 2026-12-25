@@ -4,6 +4,6 @@ type: reel
 platform: instagram
 url: https://www.instagram.com/reel/Df21SyAodWj/
 date: 2026-11-17
-views: "73k"
-featured: true
+views: "2.3k"
+featured: false
 ---

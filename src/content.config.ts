@@ -63,7 +63,7 @@ const events = defineCollection({
 
 const media = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/media' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     type: z.enum(['journalism', 'podcast', 'reel', 'press']),
     date: z.coerce.date(),
@@ -72,6 +72,7 @@ const media = defineCollection({
     // For reels: which platform the url is on, so the right embed is used.
     platform: z.enum(['instagram', 'youtube', 'tiktok', 'facebook']).optional(),
     featured: z.boolean().default(false),
+    cover: image().optional(), // portrait still from the reel; shows it as a card linking to Instagram
     views: z.string().optional(), // e.g. "154k" — shown on the Partner page
   }),
 });

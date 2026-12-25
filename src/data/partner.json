@@ -71,20 +71,28 @@
   },
   "offers": [
     {
-      "title": "Build features",
-      "text": "Your parts or products fitted to a real build and documented step by step — on the build page, in the build log and across socials."
+      "title": "Brand activation",
+      "text": "Your brand on the car and on the stand, with me there to talk about it, at UK shows and events."
     },
     {
-      "title": "Reels",
-      "text": "Dedicated or integrated reels across Instagram, Facebook, YouTube and TikTok, shot in the neon studio."
+      "title": "Social videos",
+      "text": "Reels made for your product, filmed in the workshop and the neon studio, for Instagram and TikTok."
     },
     {
-      "title": "Show presence",
-      "text": "Your brand on the car and on the stand at 10–20 shows a year across London and the UK."
+      "title": "Unboxing",
+      "text": "First look on camera: what's in the box, what it's for and where it's going on the car."
+    },
+    {
+      "title": "Application",
+      "text": "Your product used properly, step by step, so people can see how to do it themselves."
     },
     {
       "title": "Product testing",
-      "text": "Honest, hands-on testing — paints, rust treatments, detailing, tools — on real restoration work."
+      "text": "Paint, tools, car-care and workshop equipment, tested on real restoration work with an honest verdict."
+    },
+    {
+      "title": "Build features",
+      "text": "Your parts fitted to one of my cars and credited on the build page, in the build log and on socials."
     }
   ],
   "packages": {
@@ -130,7 +138,7 @@
       {
         "brand": "Bang Customs × ProXL",
         "what": "PlastiGrip adhesion promoter shown in use on plastic parts — collab reel",
-        "metric": "11.3k",
+        "metric": "10.1k",
         "metricLabel": "views",
         "url": "https://www.instagram.com/reel/Df_7-BgObFr/"
       },

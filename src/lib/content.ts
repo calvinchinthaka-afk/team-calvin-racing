@@ -27,4 +27,17 @@ export const splitTitle = (t: string): [string, string] => {
   return [w.slice(0, k).join(' '), w.slice(k).join(' ')];
 };
 
-export const statusLabel = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming next year' } as const;
+export const statusLabel = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming in 2027' } as const;
+
+/** "154k" -> 154000, so reels can be ranked by real views. */
+export const viewsNum = (v = '') => {
+  const m = v.replace(/,/g, '').match(/([\d.]+)\s*([km])?/i);
+  return m ? parseFloat(m[1]) * (m[2] ? (m[2].toLowerCase() === 'k' ? 1e3 : 1e6) : 1) : 0;
+};
+
+/** Reels with a cover image, most-viewed first. */
+export const getTopReels = async (limit = 9) =>
+  (await getMedia())
+    .flatMap(({ data: d }) => (d.type === 'reel' && d.url && d.cover ? [{ title: d.title, url: d.url, cover: d.cover, views: d.views }] : []))
+    .sort((a, b) => viewsNum(b.views) - viewsNum(a.views))
+    .slice(0, limit);

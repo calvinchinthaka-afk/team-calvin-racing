@@ -4,6 +4,7 @@ type: reel
 platform: instagram
 url: https://www.instagram.com/reel/DfiFxyMoDd4/
 date: 2026-11-09
-views: "94.3k"
+views: "98.6k"
+cover: ../../assets/images/reels/show-engine-bay.jpg
 featured: true
 ---

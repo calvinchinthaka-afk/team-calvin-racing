@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SocialEmbed from '../components/SocialEmbed.astro';
-import { getMedia, fmtDate } from '../lib/content';
+import ReelCard from '../components/ReelCard.astro';
+import site from '../data/site.json';
+import { getMedia, getTopReels, fmtDate } from '../lib/content';
 
 const all = await getMedia();
-const reels = all.filter((m) => m.data.type === 'reel');
+const top = await getTopReels(9);
+const more = all.filter((m) => m.data.type === 'reel' && !m.data.cover);
 const lists = [
   { type: 'journalism', title: 'Journalism', empty: 'Articles coming soon.' },
   { type: 'podcast', title: 'Podcast appearances', empty: 'Episodes coming soon.' },
@@ -14,12 +17,20 @@ const lists = [
 ---
 
 <Base title="Media" description="Calvin's motoring journalism, podcast appearances, best reels and press coverage.">
-  <PageHeader kicker="Media" title="Journalism, podcasts & reels" intro="Motoring writing, podcast chats and the best of 100+ reels across Instagram, Facebook and YouTube." />
+  <PageHeader kicker="Media" title="Journalism, podcasts & reels" intro="Motoring writing, podcast chats and my most-watched reels, filmed on my own builds." />
 
   <section class="mx-auto max-w-6xl px-4 pt-12">
-    <h2 class="text-2xl md:text-3xl italic uppercase">Best reels</h2>
+    <h2 class="text-2xl md:text-3xl italic uppercase">Most-watched reels</h2>
+    <div class="mt-6 grid gap-x-4 gap-y-8 md:gap-6 grid-cols-2 lg:grid-cols-3">
+      {top.map((r, i) => <ReelCard {...r} rank={i + 1} />)}
+    </div>
+    <p class="mt-6 text-xs text-muted">Instagram views on {site.viewsChecked}. Tap a reel to watch it on Instagram.</p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-14">
+    <h2 class="text-2xl md:text-3xl italic uppercase">More reels</h2>
     <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {reels.map((r) => <SocialEmbed url={r.data.url} platform={r.data.platform} title={r.data.title} />)}
+      {more.map((r) => <SocialEmbed url={r.data.url} platform={r.data.platform} title={r.data.title} />)}
     </div>
   </section>
 

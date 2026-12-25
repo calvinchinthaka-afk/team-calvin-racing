@@ -5,7 +5,8 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StatsBar from '../components/StatsBar.astro';
 import SocialEmbed from '../components/SocialEmbed.astro';
-import { getProjects, getMedia } from '../lib/content';
+import ReelCard from '../components/ReelCard.astro';
+import { getProjects, getTopReels } from '../lib/content';
 import { getLatestInstagramReels } from '../lib/instagram';
 import hero from '../assets/images/hero-impreza.jpg';
 import heroMobile from '../assets/images/hero-impreza-mobile.jpg';
@@ -14,22 +15,21 @@ import site from '../data/site.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = await getProjects();
-const reels =
-  (await getLatestInstagramReels(3)) ??
-  (await getMedia()).filter((m) => m.data.type === 'reel').sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 3).map((m) => ({ ...m.data }));
+const latest = await getLatestInstagramReels(3); // only when INSTAGRAM_TOKEN is set
+const top = await getTopReels(3);
 const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
 // Phones get a portrait crop of the car; desktops get the landscape one.
 const heroPhone = await Promise.all([540, 828, 1080].map((w) => getImage({ src: heroMobile, width: w, format: 'webp' })));
 const heroPhoneSrcset = heroPhone.map((i, k) => `${i.src} ${[540, 828, 1080][k]}w`).join(', ');
-const status = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming next year' };
+const status = { 'in-progress': 'Build in progress', complete: 'Complete', 'coming-soon': 'Coming in 2027' };
 
 // Short, punchy names for the build switcher tabs.
 const shortName = (t: string) => t.replace(/^\d{4}\s+/, '').replace('Subaru ', '');
 const offers = [
-  ['Build features', 'Your parts fitted and documented on a real build.'],
-  ['Reels', 'Dedicated and integrated content across every platform.'],
-  ['Show presence', 'On the car and the stand at 10–20 UK shows a year.'],
-  ['Product testing', 'Honest, hands-on testing on real restoration work.'],
+  ['Brand activation', 'Your brand on the car and the stand at UK shows and events.'],
+  ['Social videos', 'Unboxings, how-tos and build reels made for your product.'],
+  ['Product testing', 'Paint, tools and car-care put to work on real restorations.'],
+  ['Build features', 'Your parts fitted and documented on one of my cars.'],
 ];
 ---
 
@@ -167,11 +167,11 @@ const offers = [
   <!-- 06 · Latest reels -->
   <section class="mx-auto max-w-7xl px-5 md:px-10 pb-12">
     <div class="flex items-end justify-between gap-4 border-t border-white/20 pt-8">
-      <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-white/60">Latest reels</p>
+      <p class="text-[11px] font-display font-semibold uppercase tracking-[.3em] text-white/60">{latest ? 'Latest reels' : 'Most-watched reels'}</p>
       <a href="/media" class="text-xs font-display font-semibold uppercase tracking-widest text-white/70 hover:text-pink">All media →</a>
     </div>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {reels.map((r) => <SocialEmbed url={r.url} platform={r.platform} title={r.title} />)}
+      {latest ? latest.map((r) => <SocialEmbed url={r.url} platform={r.platform} title={r.title} />) : top.map((r, i) => <ReelCard {...r} rank={i + 1} />)}
     </div>
   </section>
 </Base>

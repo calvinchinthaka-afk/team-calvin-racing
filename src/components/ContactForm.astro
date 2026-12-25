@@ -3,10 +3,21 @@
 import site from '../data/site.json';
 interface Props { variant?: 'general' | 'partner' }
 const { variant = 'general' } = Astro.props;
+// Until a real Formspree address is set, a form would only ever fail, so show Instagram instead.
+const ready = !site.formEndpoint.includes('YOUR_FORM_ID');
 const subject = variant === 'partner' ? 'New partnership enquiry — Team Calvin Racing' : 'New message — Team Calvin Racing';
 ---
 
-<form action={site.formEndpoint} method="POST" class="grid gap-4" data-contact-form data-variant={variant}>
+{!ready && (
+  <div class="grid gap-5 justify-items-start">
+    <h3 class="uppercase text-2xl md:text-3xl">Message me on Instagram</h3>
+    <p class="text-white/75 max-w-md">{variant === 'partner'
+      ? "Tell me your brand, the product and what you'd like to make. That's enough to get started."
+      : 'It goes straight to me, and it is the quickest way to get a reply.'}</p>
+    <a href="https://ig.me/m/teamcalvinracing" target="_blank" rel="noopener" class="btn btn-pink">Message @teamcalvinracing</a>
+  </div>
+)}
+{ready && <form action={site.formEndpoint} method="POST" class="grid gap-4" data-contact-form data-variant={variant}>
   <input type="hidden" name="_subject" value={subject} />
   <!-- Honeypot: bots fill this in, humans never see it -->
   <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
@@ -31,10 +42,12 @@ const subject = variant === 'partner' ? 'New partnership enquiry — Team Calvin
       <label class="grid gap-1.5 text-sm">
         <span class="font-display uppercase tracking-wider">Interested in</span>
         <select class="field" name="interest">
-          <option>Build feature</option>
-          <option>Sponsored reels</option>
-          <option>Show presence</option>
+          <option>Brand activation</option>
+          <option>Social videos</option>
+          <option>Unboxing</option>
+          <option>Application</option>
           <option>Product testing</option>
+          <option>Build feature</option>
           <option>Something else</option>
         </select>
       </label>
@@ -62,7 +75,7 @@ const subject = variant === 'partner' ? 'New partnership enquiry — Team Calvin
 
   <button type="submit" class="btn btn-pink justify-self-start">Send message</button>
   <p class="text-sm" role="status" aria-live="polite" data-form-status></p>
-</form>
+</form>}
 
 <script>
   // /contact?topic=schools preselects the young people / schools option

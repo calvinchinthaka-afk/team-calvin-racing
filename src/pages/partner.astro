@@ -7,22 +7,21 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StatsBar from '../components/StatsBar.astro';
 import ContactForm from '../components/ContactForm.astro';
-import SocialEmbed from '../components/SocialEmbed.astro';
+import ReelCard from '../components/ReelCard.astro';
 import PillLink from '../components/PillLink.astro';
-import { getMedia } from '../lib/content';
+import { getProjects, getTopReels, statusLabel } from '../lib/content';
 import portrait from '../assets/images/about/studio.jpg';
 import site from '../data/site.json';
 import p from '../data/partner.json';
 
 const sponsors = (await getCollection('sponsors')).filter((s) => s.data.kind === 'sponsor');
-// "154k" -> 154000, so the best reels sort by real views.
-const viewsNum = (v = '') => { const m = v.replace(/,/g, '').match(/([\d.]+)\s*([km])?/i); return m ? parseFloat(m[1]) * (m[2] ? (m[2].toLowerCase() === 'k' ? 1e3 : 1e6) : 1) : 0; };
-const bestReels = (await getMedia())
-  .filter((m) => m.data.type === 'reel' && m.data.views)
-  .sort((a, b) => viewsNum(b.data.views) - viewsNum(a.data.views))
-  .slice(0, 3);
+const bestReels = await getTopReels(6);
+const cars = await getProjects();
+// Example packages, case studies and quotes stay in partner.json but never show to brands.
+const packages = p.packages.example ? [] : p.packages.items;
+const caseStudies = p.caseStudies.items.filter((c) => !('example' in c && c.example));
+const testimonials = p.testimonials.example ? [] : p.testimonials.items;
 const label = 'text-[11px] font-display font-semibold uppercase tracking-[.3em]';
-const Example = 'inline-block ml-3 align-middle text-[10px] font-display font-bold uppercase tracking-widest px-2 py-0.5 border border-current rounded-full';
 const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
 ---
 
@@ -30,16 +29,16 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
   <!-- 01 · Opening -->
   <section class="mx-auto max-w-7xl px-5 md:px-10 pt-20 md:pt-32 pb-16 md:pb-24">
     <div class="grid gap-8 md:grid-cols-[180px_1fr]">
-      <p class:list={[label, 'text-white/60 md:pt-4']}>For brands</p>
+      <p class:list={[label, 'text-white/60 md:pt-4']}>Brand collaborations 2027</p>
       <div>
         <h1 class="uppercase leading-[.88] text-[clamp(3rem,9vw,8rem)]">
           <span class="block">Your brand,</span>
           <span class="block pl-[1em] text-pink glow-pink">on the build.</span>
         </h1>
-        <p class="mt-8 max-w-xl text-lg text-white/75">Real builds, nut and bolt. A real UK car audience that trusts what I use — because they watch me use it.</p>
+        <p class="mt-8 max-w-xl text-lg text-white/75">I'm taking on brand collaborations for 2027. Send me your paint, parts or kit and I'll unbox it, apply it and test it on a real build, on camera.</p>
         <div class="mt-9 flex flex-wrap gap-4">
           <PillLink href="#enquire" label="Start a conversation" tone="pink" track="partner_cta" />
-          <PillLink href="/media-kit.pdf" label="Media kit (PDF)" track="media_kit_download" />
+          <PillLink href="#reels" label="Watch the reels" />
         </div>
       </div>
     </div>
@@ -54,7 +53,7 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
 
   <!-- 03 · Best reels -->
   {bestReels.length > 0 && (
-    <section class="border-t border-white/15">
+    <section id="reels" class="border-t border-white/15 scroll-mt-16">
       <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-28">
         <div class="grid gap-8 md:grid-cols-[180px_1fr]">
           <p class:list={[label, 'text-white/60 md:pt-4']}>Proof</p>
@@ -62,17 +61,12 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
             <span class="block">Content people</span><span class="block pl-[1.2em] text-blue glow-blue">actually watch.</span>
           </h2>
         </div>
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {bestReels.map((r) => (
-            <figure>
-              <SocialEmbed url={r.data.url} platform={r.data.platform} title={r.data.title} />
-              <figcaption class="mt-4 flex items-baseline justify-between gap-4 border-t border-white/20 pt-3">
-                <span class="text-sm text-white/75">{r.data.title}</span>
-                <span class="shrink-0 font-display font-black text-2xl">{r.data.views} <span class="text-xs font-semibold text-white/50 uppercase tracking-widest">views</span></span>
-              </figcaption>
-            </figure>
+        <div class="mt-12 grid gap-x-4 gap-y-8 md:gap-8 grid-cols-2 lg:grid-cols-3">
+          {bestReels.map((r, i) => (
+            <ReelCard {...r} rank={i + 1} />
           ))}
         </div>
+        <p class="mt-8 text-xs text-white/60">Instagram views on {site.viewsChecked}. All filmed on my own builds. <a href="/media" class="underline underline-offset-4 hover:text-white">See more reels</a></p>
       </div>
     </section>
   )}
@@ -135,7 +129,7 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
     <div class="grid gap-8 md:grid-cols-[180px_1fr]">
       <p class:list={[label, 'text-white/60 md:pt-4']}>What you get</p>
       <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
-        <span class="block">Four ways</span><span class="block pl-[1.2em] text-pink glow-pink">to work together.</span>
+        <span class="block">Six ways</span><span class="block pl-[1.2em] text-pink glow-pink">to work together.</span>
       </h2>
     </div>
     <ol class="mt-14 md:ml-[180px] border-t border-white/20">
@@ -149,17 +143,41 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
     </ol>
   </section>
 
+  <!-- 05b · The cars -->
+  <section class="border-t border-white/15">
+    <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-28">
+      <div class="grid gap-8 md:grid-cols-[180px_1fr]">
+        <p class:list={[label, 'text-white/60 md:pt-4']}>The cars</p>
+        <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
+          <span class="block">Three builds</span><span class="block pl-[1.2em] text-blue glow-blue">to put it on.</span>
+        </h2>
+      </div>
+      <div class="mt-14 grid gap-10 md:gap-6 md:grid-cols-3">
+        {cars.map((c) => (
+          <a href={`/projects/${c.id}`} class="group block">
+            <div class="overflow-hidden aspect-[4/3] bg-panel">
+              <Image src={c.data.cover} alt={c.data.coverAlt} widths={[400, 640, 900]} sizes="(min-width: 768px) 32vw, 100vw" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+            </div>
+            <p class="mt-5 text-sm text-white/60">{statusLabel[c.data.status]}</p>
+            <h3 class="mt-1 uppercase text-2xl md:text-3xl group-hover:text-pink transition-colors">{c.data.title}</h3>
+            <p class="mt-3 text-white/70">{c.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- 06 · Packages -->
-  {p.packages.items.length > 0 && (
+  {packages.length > 0 && (
     <section class="mx-auto max-w-7xl px-5 md:px-10 pb-20 md:pb-32">
       <div class="grid gap-8 md:grid-cols-[180px_1fr]">
-        <p class:list={[label, 'text-white/60 md:pt-4']}>Packages {p.packages.example && <span class={Example}>Example prices</span>}</p>
+        <p class:list={[label, 'text-white/60 md:pt-4']}>Packages</p>
         <h2 class="uppercase leading-[.9] text-[clamp(2.4rem,6vw,5.5rem)]">
           <span class="block">Start small.</span><span class="block pl-[1.2em]">Go all season.</span>
         </h2>
       </div>
       <div class="mt-14 grid gap-px bg-white/15 border border-white/15 md:grid-cols-3">
-        {p.packages.items.map((k) => (
+        {packages.map((k) => (
           <article class:list={['bg-ink p-8 md:p-10 flex flex-col', k.featured && 'bg-panel']}>
             <p class:list={[label, k.featured ? 'text-pink' : 'text-white/50']}>{k.featured ? 'Most popular' : ' '}</p>
             <h3 class="mt-4 uppercase text-3xl md:text-4xl">{k.name}</h3>
@@ -176,7 +194,7 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
   )}
 
   <!-- 07 · Case studies + testimonials -->
-  {p.caseStudies.items.length > 0 && (
+  {caseStudies.length > 0 && (
     <section class="border-t border-white/15">
       <div class="mx-auto max-w-7xl px-5 md:px-10 py-20 md:py-32">
         <div class="grid gap-8 md:grid-cols-[180px_1fr]">
@@ -186,21 +204,21 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
           </h2>
         </div>
         <ol class="mt-14 md:ml-[180px] border-t border-white/20">
-          {p.caseStudies.items.map((c) => (
-            <li class:list={['grid gap-x-6 gap-y-2 py-8 border-b border-white/20 md:grid-cols-[1fr_1.4fr_auto] md:items-center', c.example && 'opacity-50']}>
-              <span class="font-display font-black uppercase text-xl md:text-2xl">{c.brand}{c.example && <span class={Example}>Example</span>}</span>
+          {caseStudies.map((c) => (
+            <li class:list={['grid gap-x-6 gap-y-2 py-8 border-b border-white/20 md:grid-cols-[1fr_1.4fr_auto] md:items-center']}>
+              <span class="font-display font-black uppercase text-xl md:text-2xl">{c.brand}</span>
               <span class="text-white/70">{c.url ? <a href={c.url} target="_blank" rel="noopener" class="hover:text-white underline decoration-white/30 underline-offset-4">{c.what}</a> : c.what}</span>
               <span class="md:text-right"><span class="font-display font-black text-4xl md:text-5xl">{c.metric}</span> <span class="text-xs uppercase tracking-widest text-white/50">{c.metricLabel}</span></span>
             </li>
           ))}
         </ol>
 
-        {p.testimonials.items.length > 0 && (
+        {testimonials.length > 0 && (
           <div class="mt-20 md:ml-[180px] grid gap-14">
-            {p.testimonials.items.map((t) => (
-              <figure class:list={[p.testimonials.example && 'opacity-50']}>
+            {testimonials.map((t) => (
+              <figure>
                 <blockquote class="font-display font-semibold text-3xl md:text-5xl leading-[1.1] max-w-4xl">“{t.quote}”</blockquote>
-                <figcaption class="mt-5 text-sm text-white/60">— {t.name}, {t.role}{p.testimonials.example && <span class={Example}>Example</span>}</figcaption>
+                <figcaption class="mt-5 text-sm text-white/60">— {t.name}, {t.role}</figcaption>
               </figure>
             ))}
           </div>
@@ -242,7 +260,6 @@ const maxAge = Math.max(...p.audience.age.map((a) => a.pct));
       </h2>
       <p class="mt-8 text-lg text-white/75 max-w-md">Tell me about your brand and what you have in mind. I'll come back with ideas and rates.</p>
       <p class="mt-6 inline-flex items-center gap-3 text-sm font-display font-semibold uppercase tracking-widest"><span class="w-2 h-2 rounded-full bg-pink shadow-[0_0_10px_#ff2d95]"></span>{p.replyPromise}</p>
-      <div class="mt-10"><PillLink href="/media-kit.pdf" label="Download the media kit" track="media_kit_download" /></div>
     </div>
     <div class="border border-white/15 p-6 md:p-10"><ContactForm variant="partner" /></div>
   </section>
