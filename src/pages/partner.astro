@@ -1,5 +1,5 @@
 ---
-// Partner page. The enquiry comes first; the proof sits underneath.
+// Partner page. Three key numbers, then the enquiry, then the detail.
 // Content that changes lives in src/data/partner.json.
 import Base from '../layouts/Base.astro';
 import StatsBar from '../components/StatsBar.astro';
@@ -9,9 +9,9 @@ import { getTopReels } from '../lib/content';
 import site from '../data/site.json';
 import p from '../data/partner.json';
 
-const reels = await getTopReels(3);
+const reels = await getTopReels(4);
 // Example packages and quotes stay in partner.json but never show to brands.
-const packages = p.packages.example ? [] : p.packages.items;
+const packages = p.packages.items;
 const testimonials = p.testimonials.example ? [] : p.testimonials.items;
 const pct = (label: string, list: { label: string; pct: number }[]) => list.find((x) => x.label === label)?.pct ?? 0;
 const facts = [
@@ -20,17 +20,30 @@ const facts = [
   [`${pct('Men', p.audience.gender)}%`, 'men'],
   [`${p.audience.english}%`, 'English-speaking'],
 ];
+// The three numbers a brand asks for first
+const proof = [[site.stats[1].value, 'views in 30 days'], [facts[0][0], facts[0][1]], [facts[1][0], facts[1][1]]];
+const cases = p.caseStudies.items.filter((c) => !c.example);
 ---
 
-<Base title="Partnership enquiries" description={`Partner with Team Calvin Racing in 2027. Build features, reels, show days and product testing, with ${site.stats[1].value} Instagram views in 30 days.`}>
-  <section id="enquire" class="bg-panel">
-    <div class="mx-auto max-w-4xl px-5 md:px-10 py-14 md:py-20 lg:py-28">
-      <div class="text-center">
-        <h1 class="t1">Partnership enquiries</h1>
-        <p class="mt-6 mx-auto max-w-xl text-lg text-fg/75">I'm taking on brand collaborations for 2027. Send me your paint, parts or kit, and I'll unbox it, apply it and test it on a real build, on camera.</p>
-      </div>
-      <div class="mt-14 md:mt-20"><ContactForm variant="partner" /></div>
-      <p class="mt-6 text-fg/70">{p.replyPromise}</p>
+<Base title="Brand partnerships with a UK car builder" description={`Partner with Team Calvin Racing in 2027. Build features, reels, show days and product testing, with ${site.stats[1].value} Instagram views in 30 days.`}>
+  <section class="mx-auto max-w-4xl px-5 md:px-10 py-14 md:py-20 text-center">
+    <h1 class="t1">Partner with Team Calvin Racing</h1>
+    <p class="mt-6 mx-auto max-w-xl text-lg text-fg/75">I'm taking on brand collaborations for 2027. Send me your paint, parts or kit, and I'll unbox it, apply it and test it on a real build, on camera.</p>
+    <dl class="mt-10 grid grid-cols-3 gap-3 md:gap-8">
+      {proof.map(([n, l]) => <div class="flex flex-col-reverse justify-end"><dt class="mt-1 text-sm md:text-base text-fg/70">{l}</dt><dd class="t2">{n}</dd></div>)}
+    </dl>
+    <p class="mt-6 text-sm text-fg/70">Source: {p.audience.source}.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#enquire" class="btn btn-main">Send an enquiry</a>
+      <a href="/media-kit.pdf" class="btn btn-ghost" target="_blank" rel="noopener" data-track="media_kit_download">Media kit (PDF)</a>
+    </div>
+  </section>
+
+  <section id="enquire" class="bg-panel scroll-mt-16">
+    <div class="mx-auto max-w-4xl px-5 md:px-10 py-14 md:py-20">
+      <h2 class="t2">Send an enquiry</h2>
+      <p class="mt-3 text-fg/75">{p.replyPromise}</p>
+      <div class="mt-10"><ContactForm variant="partner" /></div>
     </div>
   </section>
 
@@ -41,10 +54,42 @@ const facts = [
     </dl>
   </section>
 
+  {packages.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
+      <h2 class="t2">Packages</h2>
+      <p class="mt-4 max-w-xl text-lg text-fg/75">{p.packages.note}</p>
+      <div class="mt-10 grid gap-10 md:grid-cols-3">
+        {packages.map((k) => (
+          <article class="border-t border-fg/30 pt-6">
+            <h3 class="text-2xl">{k.name}</h3>
+            <p class="mt-2 text-fg/70">{k.summary}</p>
+            {k.from && <p class="mt-5 text-xl font-medium">{k.from}</p>}
+            <ul class="mt-4 grid gap-1.5 text-fg/75">{k.includes.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <a href="#enquire" class="btn btn-main mt-10">Ask for a price</a>
+    </section>
+  )}
+
+  {cases.length > 0 && (
+    <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
+      <h2 class="t2">Recent brand work</h2>
+      <ul class="mt-10 grid gap-10">
+        {cases.map((c) => (
+          <li class="border-t border-fg/30 pt-6 grid gap-4 md:grid-cols-[1fr_auto] md:gap-12">
+            <div><h3 class="text-2xl">{c.brand}</h3><p class="mt-2 max-w-xl text-fg/70">{c.what}</p>{c.url && <a href={c.url} target="_blank" rel="noopener" class="mt-3 inline-block underline underline-offset-4">Watch the reel<span class="sr-only"> on Instagram</span></a>}</div>
+            <p><span class="t2 font-display">{c.metric}</span> <span class="text-fg/70">{c.metricLabel}</span></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {reels.length > 0 && (
     <section id="reels" class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28 scroll-mt-20">
       <h2 class="t2">What people watch</h2>
-      <div class="mt-10 grid gap-x-4 gap-y-8 md:gap-8 grid-cols-2 lg:grid-cols-3">{reels.map((r, i) => <ReelCard {...r} rank={i + 1} />)}</div>
+      <div class="mt-10 grid gap-x-4 gap-y-8 md:gap-8 grid-cols-2 lg:grid-cols-4">{reels.map((r, i) => <ReelCard {...r} rank={i + 1} />)}</div>
       <p class="mt-8 text-sm text-fg/70">Instagram views on {site.viewsChecked}. All filmed on my own builds. <a href="/media" class="underline underline-offset-4 hover:text-fg">See more reels</a></p>
     </section>
   )}
@@ -58,21 +103,6 @@ const facts = [
     <p class="mt-10 text-sm text-fg/70">Source: {p.audience.source}.</p>
   </section>
 
-  {packages.length > 0 && (
-    <section class="mx-auto max-w-7xl px-5 md:px-10 py-20">
-      <h2 class="t2">Packages</h2>
-      <div class="mt-10 grid gap-10 md:grid-cols-3">
-        {packages.map((k) => (
-          <article class="border-t border-fg/30 pt-6">
-            <h3 class="text-2xl">{k.name}</h3>
-            <p class="mt-2 text-fg/70">{k.summary}</p>
-            <p class="mt-5 text-xl font-medium">{k.from}</p>
-            <ul class="mt-4 grid gap-1.5 text-fg/75">{k.includes.map((x) => <li>{x}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
   {testimonials.map((t) => (
     <figure class="mx-auto max-w-4xl px-5 md:px-10 py-16 text-center">
       <blockquote class="t2 font-medium">“{t.quote}”</blockquote>

@@ -96,21 +96,21 @@
     }
   ],
   "packages": {
-    "example": true,
+    "note": "Three starting points. Tell me what you have in mind and I'll send you a price.",
     "items": [
       {
         "name": "Spotlight",
-        "from": "From £XXX",
+        "from": "",
         "summary": "One product, one moment.",
         "includes": [
           "1 dedicated reel",
-          "Instagram stories",
+          "Instagram Stories",
           "Credit on the build page"
         ]
       },
       {
         "name": "Build partner",
-        "from": "From £XXX",
+        "from": "",
         "summary": "Your product becomes part of the build.",
         "includes": [
           "Product fitted to a build",
@@ -122,7 +122,7 @@
       },
       {
         "name": "Season",
-        "from": "From £X,XXX",
+        "from": "",
         "summary": "A year on the car and at the shows.",
         "includes": [
           "Logo on the car",
@@ -137,7 +137,7 @@
     "items": [
       {
         "brand": "Bang Customs × ProXL",
-        "what": "PlastiGrip adhesion promoter shown in use on plastic parts — collab reel",
+        "what": "PlastiGrip adhesion promoter, shown in use on plastic parts in a collaboration reel.",
         "metric": "10.1k",
         "metricLabel": "views",
         "url": "https://www.instagram.com/reel/Df_7-BgObFr/"

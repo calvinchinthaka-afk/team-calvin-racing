@@ -17,10 +17,11 @@ export async function GET({ site: root }: APIContext) {
 
 ## Key pages
 
+- [Full text](${url('/llms-full.txt')}): the builds, guides, events and partnership details in one file
 - [Builds](${url('/projects/')}): the cars, with specs and dated build logs
 - [UK car events](${url('/events/')}): shows, meets and club events by region and town
 - [List your event](${url('/events/list-your-event/')}): free listings for car clubs and organisers
-- [Partnership enquiries](${url('/partner/')}): how brands can work with Calvin, with audience figures
+- [Partnership enquiries](${url('/partner/')}): how brands can work with Calvin, with packages and audience figures. [Media kit](${url('/media-kit.pdf')})
 - [Journal](${url('/journal/')}): guides and opinions
 - [Community](${url('/community/')}): young people, the motor trade and men's mental health
 - [About](${url('/about/')}): who Calvin is and what Team Calvin Racing does

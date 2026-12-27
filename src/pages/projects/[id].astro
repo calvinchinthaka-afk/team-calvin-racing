@@ -58,7 +58,7 @@ const schemas = [schema, crumbSchema(Astro.site, [['Home', '/'], ['Builds', '/pr
 const label = 'text-sm';
 ---
 
-<Base title={d.title} description={d.summary} image={og.src} type="article" schema={schemas} pageEvent={{ name: 'build_view', project: project.id }}>
+<Base title={d.seoTitle ?? d.title} description={d.summary} image={og.src} type="article" schema={schemas} pageEvent={{ name: 'build_view', project: project.id }}>
   <!-- Hero -->
   <section class="on-dark relative h-[100svh] min-h-[560px] overflow-hidden -mt-16 pt-16">
     <Cover project={project} eager />

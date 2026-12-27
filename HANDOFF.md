@@ -1,7 +1,7 @@
 # Team Calvin Racing website: handoff
 
-**As of:** 26 December 2026
-**Status:** Live at https://teamracing.uk. Everything built so far is published (latest site commit `fa31222`). The logo is the one open design decision.
+**As of:** 27 December 2026
+**Status:** Live at https://teamracing.uk. Everything built so far is published. The logo is the one open design decision.
 
 This file is in a **public** repository. Keep private details (email addresses, insurance, prices not yet announced) out of it.
 
@@ -56,6 +56,7 @@ The browser test scripts and logo generators were in a temporary folder (`/priva
 
 | Commit | What changed |
 | --- | --- |
+| 27 December 2026 | Partnership page with key numbers, packages and media kit, home page numbers, clearer Google titles, `llms-full.txt` |
 | `fa31222` | Policies page rewritten with 22 sections and an "On this page" list |
 | `f3ad914` | Taller Mini photo on phones |
 | `9a11f9e` | Showroom look: white pages, full-screen build slides, centred logo, new menu |
@@ -87,14 +88,15 @@ The local branches `brand-collabs-2027`, `guides`, `calmer-home` and `showroom-r
 | `/about`, `/mission`, `/community`, `/media` | About Calvin, the mission, community, reels |
 | `/policies` | All 22 policies |
 | `/privacy`, `/terms`, `/accessibility`, `/environmental-responsibility`, `/image-and-ai-policy` | Separate policy pages |
-| `/site-map`, `/llms.txt`, `/rss.xml`, 404 | Supporting pages |
+| `/site-map`, `/llms.txt`, `/llms-full.txt`, `/rss.xml`, 404 | Supporting pages |
 
 ## Key files
 
 | File | Purpose |
 | --- | --- |
 | `src/data/site.json` | Headline, follower stats, social links, form address |
-| `src/data/partner.json` | Audience, offers, packages, case studies, testimonials. Entries marked `"example": true` are placeholders and don't appear on the live page |
+| `src/data/partner.json` | Audience, offers, packages, case studies, testimonials. Packages show without a price until `from` is filled in. Entries marked `"example": true` don't appear on the live page |
+| `scripts/make-media-kit.mjs` | Makes `public/media-kit.pdf` from the site's own numbers. Run it after changing `site.json`, `partner.json` or reel views |
 | `src/data/links.ts` | Footer and site map links |
 | `src/data/listings.json` | Confirmed shows in the events directory |
 | `src/pages/policies.astro` | Policies. The `S` map sets the order and numbering |
@@ -145,9 +147,8 @@ The live logo hasn't changed. All ideas are in `logo-ideas/`, which is on this c
 
 **For brand work**
 - [ ] Form address from Formspree, for `formEndpoint` in `site.json`
-- [ ] Package prices
+- [ ] Package prices (the page says to ask for one)
 - [ ] Two more case studies and a real testimonial
-- [ ] A real media kit. `public/media-kit.pdf` is a placeholder: no page links to it, but its address does open
 
 **For policies**
 - [ ] Whether the ICO registration covers Team Calvin Racing
@@ -164,9 +165,11 @@ The live logo hasn't changed. All ideas are in `logo-ideas/`, which is on this c
 
 **Regular jobs**
 - [ ] Check Search Console has read `https://teamracing.uk/sitemap-index.xml`
-- [ ] Refresh the follower numbers in `site.json` and `partner.json` (last updated 27 November 2026)
+- [ ] Refresh the follower numbers in `site.json` and `partner.json` (last updated 27 November 2026), then run `node scripts/make-media-kit.mjs`
 
 ## Checks
+
+**27 December 2026, before publishing:** all 38 pages checked from 320 to 1440 wide with no layout faults or broken internal links.
 
 **26 December 2026:** the policies page loads, the sitemap lists 37 pages, the latest daily deploy succeeded, and no placeholder text was found on the partner, community, media, contact, collaborations, about, Impreza or Mini pages.
 

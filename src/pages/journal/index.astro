@@ -9,7 +9,7 @@ const posts = await getJournal();
 const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
 ---
 
-<Base title="Journal" description="Buying guides, restoration how-tos, engine bay builds, UK car shows and honest talk from Team Calvin Racing.">
+<Base title="Car modification and restoration guides" description="Buying guides, restoration how-tos, engine bay builds, UK car shows and honest talk from Team Calvin Racing.">
   <PageHeader title="From the garage" intro="Buying guides, restoration how-tos and honest opinions, written from real builds." />
 
   {used.length > 1 && (

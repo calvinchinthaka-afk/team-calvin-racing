@@ -1,5 +1,6 @@
 ---
 title: Classic Mini
+seoTitle: "Classic Mini nut-and-bolt restoration"
 status: in-progress
 order: 2
 summary: Nut-and-bolt restoration. Fully paint stripped, panels being welded, engine rebuild underway.

@@ -1,5 +1,6 @@
 ---
 title: 2005 Subaru Impreza WRX
+seoTitle: "Subaru Impreza WRX custom build, UK"
 year: 2005
 status: in-progress
 order: 1

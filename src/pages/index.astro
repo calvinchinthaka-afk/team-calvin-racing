@@ -14,6 +14,7 @@ import heroMobile from '../assets/images/hero-impreza-mobile.jpg';
 import studio from '../assets/images/about/studio.jpg';
 import meet from '../assets/images/events/midnight-run-1.jpg';
 import site from '../data/site.json';
+import partner from '../data/partner.json';
 
 const projects = await getProjects();
 const events = upcoming([...(official as Listing[]), ...(await approved().catch(() => []))]).slice(0, 4);
@@ -27,6 +28,9 @@ const panels = [
   { href: '/community', src: studio, alt: 'The neon-lit Team Calvin Racing studio', title: 'More than cars', link: 'The community' },
   { href: '/events', src: meet, alt: 'A black Impreza with gold wheels at the JDM Midnight Run', title: 'Find an event near you', link: 'Search by area' },
 ];
+const share = (l: string, list: { label: string; pct: number }[]) => list.find((x) => x.label === l)?.pct ?? 0;
+const reach = `${(share('25–34', partner.audience.age) + share('35–44', partner.audience.age)).toFixed(1)}%`;
+const uk = share('United Kingdom', partner.audience.countries);
 const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
 ---
 
@@ -88,7 +92,19 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     ))}
   </div>
 
-  <!-- 3. Next events -->
+  <!-- 3. For brands: the headline number -->
+  <section class={wrap}>
+    <div class="py-14 md:py-24 grid gap-6 md:gap-16 md:grid-cols-2 md:items-end border-b border-line">
+      <h2 class="t1">{site.stats[1].value} views in 30 days</h2>
+      <div>
+        <p class="max-w-md text-lg text-fg/75">That's across my Instagram, where the builds live. {reach} of my audience are aged 25 to 44, and {uk}% are in the UK.</p>
+        <div class="mt-7 flex flex-wrap gap-3"><PillLink href="/partner" label="Put your brand on a build" track="partner_click" /></div>
+        <p class="mt-5 text-sm text-muted">Source: {partner.audience.source}.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Next events -->
   <section class:list={[wrap, 'pt-14 md:pt-24 grid gap-8 lg:gap-16 lg:grid-cols-[1fr_1.6fr]']}>
     <div>
       <h2 class="t2">Next events</h2>
@@ -107,7 +123,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </ul>
   </section>
 
-  <!-- 4. Journal -->
+  <!-- 5. Journal -->
   <section class="pt-14 md:pt-24" aria-labelledby="journal-h">
     <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4']}>
       <h2 id="journal-h" class="t2">Journal</h2>
@@ -127,7 +143,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </ul>
   </section>
 
-  <!-- 5. Reels -->
+  <!-- 6. Reels -->
   <section class="mt-14 md:mt-24 py-14 md:py-20 bg-panel" aria-labelledby="reels-h">
     <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4']}>
       <h2 id="reels-h" class="t2">Workshop reels</h2>
@@ -146,7 +162,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </ul>
   </section>
 
-  <!-- 6. The invitation to brands -->
+  <!-- 7. The invitation to brands -->
   <section class="on-dark -mb-14 lg:-mb-24 bg-[#1f2fd0]">
     <div class:list={[wrap, 'py-16 md:py-28 grid gap-8 md:grid-cols-2 md:items-end']}>
       <h2 class="t1">Work with me in 2027</h2>

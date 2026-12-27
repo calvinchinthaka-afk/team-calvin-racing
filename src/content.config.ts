@@ -17,6 +17,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Clearer title for Google and the browser tab (optional) */
+      seoTitle: z.string().optional(),
       year: z.number().optional(),
       status: z.enum(['in-progress', 'complete', 'coming-soon']),
       summary: z.string(),
