@@ -4,7 +4,7 @@ export const eventTypes = ['Car meet', 'Coffee and cars', 'Modified and JDM', 'C
 /** Region -> the places people look for. Keep the region names in step with supabase/events.sql. */
 export const places: Record<string, string[]> = {
   London: ['Central London', 'North London', 'East London', 'South London', 'West London', 'Barnet', 'Bromley', 'Croydon', 'Ealing', 'Enfield', 'Greenwich', 'Harrow', 'Hounslow', 'Kingston upon Thames', 'Richmond', 'Romford', 'Uxbridge', 'Wembley'],
-  'South East': ['Ascot', 'Basingstoke', 'Brighton', 'Canterbury', 'Chichester', 'Crawley', 'Goodwood', 'Guildford', 'Maidstone', 'Milton Keynes', 'Oxford', 'Portsmouth', 'Reading', 'Southampton', 'Tunbridge Wells', 'Weybridge'],
+  'South East': ['Ascot', 'Basingstoke', 'Brands Hatch', 'Brighton', 'Canterbury', 'Chichester', 'Crawley', 'Goodwood', 'Guildford', 'Maidstone', 'Milton Keynes', 'Oxford', 'Portsmouth', 'Reading', 'Southampton', 'Tunbridge Wells', 'Weybridge'],
   'East of England': ['Basildon', 'Battlesbridge', 'Bedford', 'Cambridge', 'Chelmsford', 'Colchester', 'Ipswich', 'Luton', 'Norwich', 'Peterborough', 'Southend-on-Sea', 'Stevenage', 'Watford'],
   'South West': ['Bath', 'Bournemouth', 'Bristol', 'Cheltenham', 'Exeter', 'Gloucester', 'Plymouth', 'Swindon', 'Taunton', 'Truro'],
   'East Midlands': ['Derby', 'Leicester', 'Lincoln', 'Loughborough', 'Mansfield', 'Northampton', 'Nottingham', 'Silverstone'],

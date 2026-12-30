@@ -5,11 +5,15 @@ import Base from '../layouts/Base.astro';
 import StatsBar from '../components/StatsBar.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ReelCard from '../components/ReelCard.astro';
-import { getTopReels } from '../lib/content';
+import Faqs from '../components/Faqs.astro';
+import { Image } from 'astro:assets';
+import { faqSchema } from '../lib/faq';
+import { getTopReels, getProjects, statusLabel } from '../lib/content';
 import site from '../data/site.json';
 import p from '../data/partner.json';
 
 const reels = await getTopReels(4);
+const cars = await getProjects();
 // Example packages and quotes stay in partner.json but never show to brands.
 const packages = p.packages.items;
 const testimonials = p.testimonials.example ? [] : p.testimonials.items;
@@ -25,7 +29,7 @@ const proof = [[site.stats[1].value, 'views in 30 days'], [facts[0][0], facts[0]
 const cases = p.caseStudies.items.filter((c) => !c.example);
 ---
 
-<Base title="Brand partnerships with a UK car builder" description={`Partner with Team Calvin Racing in 2027. Build features, reels, show days and product testing, with ${site.stats[1].value} Instagram views in 30 days.`}>
+<Base title="Brand partnerships with a UK car builder" description={`Partner with Team Calvin Racing in 2027. Build features, reels, show days and product testing, with ${site.stats[1].value} Instagram views in 30 days.`} schema={faqSchema(p.faqs)}>
   <section class="mx-auto max-w-4xl px-5 md:px-10 py-14 md:py-20 text-center">
     <h1 class="t1">Partner with Team Calvin Racing</h1>
     <p class="mt-6 mx-auto max-w-xl text-lg text-fg/75">I'm taking on brand collaborations for 2027. Send me your paint, parts or kit, and I'll unbox it, apply it and test it on a real build, on camera.</p>
@@ -54,6 +58,20 @@ const cases = p.caseStudies.items.filter((c) => !c.example);
     </dl>
   </section>
 
+  <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
+    <h2 class="t2">The cars for 2027</h2>
+    <p class="mt-4 max-w-xl text-lg text-fg/75">Three builds your product could go on.</p>
+    <ul class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
+      {cars.map((c) => (
+        <li><a href={`/projects/${c.id}`} class="group block">
+          <span class="block overflow-hidden rounded-xs"><Image src={c.data.cover} alt={c.data.coverAlt ?? ''} widths={[400, 700, 1000]} sizes="(min-width: 768px) 32vw, 100vw" class="w-full aspect-[3/2] object-cover transition-transform duration-1000 group-hover:scale-[1.03]" /></span>
+          <h3 class="mt-4 text-2xl group-hover:text-accent transition-colors">{c.data.title}</h3>
+          <p class="mt-1 text-fg/70">{statusLabel[c.data.status]}</p>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
   {packages.length > 0 && (
     <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
       <h2 class="t2">Packages</h2>
@@ -71,6 +89,13 @@ const cases = p.caseStudies.items.filter((c) => !c.example);
       <a href="#enquire" class="btn btn-main mt-10">Ask for a price</a>
     </section>
   )}
+
+  <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
+    <h2 class="t2">How it works</h2>
+    <ol class="mt-10 grid gap-10 md:grid-cols-3">
+      {p.steps.map((s, i) => <li class="border-t border-fg/30 pt-6"><h3 class="text-xl font-medium">{i + 1}. {s.title}</h3><p class="mt-2 text-fg/70">{s.text}</p></li>)}
+    </ol>
+  </section>
 
   {cases.length > 0 && (
     <section class="mx-auto max-w-7xl px-5 md:px-10 pb-14 md:pb-20 lg:pb-28">
@@ -109,4 +134,9 @@ const cases = p.caseStudies.items.filter((c) => !c.example);
       <figcaption class="mt-5 text-fg/70">{t.name}, {t.role}</figcaption>
     </figure>
   ))}
+
+  <div class="mx-auto max-w-7xl px-5 md:px-10 pt-14 md:pt-20">
+    <Faqs items={p.faqs} title="Questions from brands" />
+    <a href="#enquire" class="btn btn-main mt-10">Send an enquiry</a>
+  </div>
 </Base>

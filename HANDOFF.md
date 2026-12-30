@@ -1,6 +1,6 @@
 # Team Calvin Racing website: handoff
 
-**As of:** 27 December 2026
+**As of:** 30 December 2026
 **Status:** Live at https://teamracing.uk. Everything built so far is published. The logo is the one open design decision.
 
 This file is in a **public** repository. Keep private details (email addresses, insurance, prices not yet announced) out of it.
@@ -56,6 +56,7 @@ The browser test scripts and logo generators were in a temporary folder (`/priva
 
 | Commit | What changed |
 | --- | --- |
+| 30 December 2026 | 2027 upgrades: 10 more shows, "UK car shows 2027" guide, cars, steps and FAQs on the partnership page, workshop news on the home page, phone icons, software updates |
 | 27 December 2026 | Partnership page with key numbers, packages and media kit, home page numbers, clearer Google titles, `llms-full.txt` |
 | `fa31222` | Policies page rewritten with 22 sections and an "On this page" list |
 | `f3ad914` | Taller Mini photo on phones |
@@ -83,7 +84,7 @@ The local branches `brand-collabs-2027`, `guides`, `calmer-home` and `showroom-r
 | `/projects`, `/projects/[id]` | Impreza WRX, Classic Mini, Mazda 323 GTX (coming 2027) |
 | `/events`, `/events/[id]` | UK events directory with filters, plus shows attended |
 | `/events/list-your-event` | Free event listing. Shows an Instagram link until Supabase is set up |
-| `/journal`, `/journal/[id]` | 10 published guides, 5 drafts |
+| `/journal`, `/journal/[id]` | 11 published guides, 4 drafts |
 | `/partner`, `/collaborations`, `/contact` | Partnership enquiries and contact |
 | `/about`, `/mission`, `/community`, `/media` | About Calvin, the mission, community, reels |
 | `/policies` | All 22 policies |
@@ -123,6 +124,17 @@ The live logo hasn't changed. All ideas are in `logo-ideas/`, which is on this c
 - **Next:** when Calvin names a number or style, develop it and show it on the site, a T-shirt, a sticker and the car.
 - **Before using one:** no trade mark checks have been done on any of them.
 
+## Early 2027 launch plan
+
+The site is already live, so this is about promoting it.
+
+| When | What |
+| --- | --- |
+| By 15 January | Form link, package prices, fresh audience numbers, real Mazda and Mini photos |
+| 18 to 31 January | Test enquiries on a real iPhone and iPad, choose the logo, send the media kit to a first list of brands |
+| February | Launch post and links in the Instagram and TikTok bios, before Race Retro (19 to 21 February) and Car Culture UK (27 to 28 February) |
+| March | Mazda reveal if the car is ready, results from the first month, Tunerfest South (29 March) |
+
 ## Accounts and services
 
 | Service | State |
@@ -161,13 +173,17 @@ The live logo hasn't changed. All ideas are in `logo-ideas/`, which is on this c
 - [ ] The shows Calvin will attend in 2027
 - [ ] Impreza power figure and parts list, and build dates for the Impreza and Mini
 - [ ] Mini and Impreza stories, and Calvin's own words on mental health
-- [ ] Missing details in the 5 draft guides, marked `[CALVIN: …]`: buying an Impreza, starting a Mini restoration, removing rust, powder coating vs painting, UK car shows calendar
+- [ ] Missing details in the 4 draft guides, marked `[CALVIN: …]`: buying an Impreza, starting a Mini restoration, removing rust, powder coating vs painting
 
 **Regular jobs**
+- [ ] Add the Japfest and TRAX 2027 dates when they're announced, to `listings.json` and the show guide
+- [ ] Check the 2027 show dates again each month. The guide's table is typed in by hand, so change it when `listings.json` changes
 - [ ] Check Search Console has read `https://teamracing.uk/sitemap-index.xml`
 - [ ] Refresh the follower numbers in `site.json` and `partner.json` (last updated 27 November 2026), then run `node scripts/make-media-kit.mjs`
 
 ## Checks
+
+**30 December 2026:** all 39 pages checked from 320 to 1440 wide, with accessibility checks at 390 and 820. No layout faults or broken internal links. `npm audit` still reports issues inside the SVG tool Astro uses while building. It only handles this site's own files and isn't sent to visitors, so wait for Astro's own fix and don't run `npm audit fix --force`, which would install an older Astro.
 
 **27 December 2026, before publishing:** all 38 pages checked from 320 to 1440 wide with no layout faults or broken internal links.
 

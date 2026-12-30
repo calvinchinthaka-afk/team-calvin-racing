@@ -1,6 +1,7 @@
 ---
 // Home page: full-screen builds, two photo panels, then events, journal and reels.
 import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import PillLink from '../components/PillLink.astro';
@@ -20,6 +21,8 @@ const projects = await getProjects();
 const events = upcoming([...(official as Listing[]), ...(await approved().catch(() => []))]).slice(0, 4);
 const posts = (await getJournal()).filter((p) => !p.data.draft && ![studio.src, meet.src].includes(p.data.cover.src)).slice(0, 5);
 const reels = await getTopReels(6);
+const log = (await getCollection('buildlog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 4);
+const buildName = (id: string) => projects.find((p) => p.id === id)?.data.title;
 const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
 // Phones get a portrait crop of the car; desktops get the landscape one.
 const heroPhone = await Promise.all([540, 828, 1080].map((w) => getImage({ src: heroMobile, width: w, format: 'webp' })));
@@ -34,7 +37,7 @@ const uk = share('United Kingdom', partner.audience.countries);
 const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
 ---
 
-<Base>
+<Base schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: 'teamcalvinracing', url: Astro.site?.toString(), inLanguage: 'en-GB' }}>
   <!-- 1. The builds, one full-screen photo each -->
   <section id="builds" class="on-dark relative h-[100svh] min-h-[540px] overflow-hidden -mt-16 bg-black" data-slides aria-roledescription="carousel" aria-label="Builds">
     {projects.map((p, i) => (
@@ -104,7 +107,26 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </div>
   </section>
 
-  <!-- 4. Next events -->
+  <!-- 4. Latest from the build logs -->
+  <section class:list={[wrap, 'pt-14 md:pt-24 grid gap-8 lg:gap-16 lg:grid-cols-[1fr_1.6fr]']}>
+    <div>
+      <h2 class="t2">Latest from the workshop</h2>
+      <p class="mt-4 max-w-sm text-lg text-fg/75">What's been done to the cars, with a date on every job.</p>
+      <div class="mt-7 flex flex-wrap gap-3"><PillLink href="/projects" label="See the builds" /></div>
+    </div>
+    <ul class="border-t border-line">
+      {log.map((l) => (
+        <li class="border-b border-line">
+          <a href={`/projects/${l.data.project.id}#${l.id}`} class="group flex items-baseline justify-between gap-6 py-5">
+            <span><span class="font-display text-xl md:text-2xl group-hover:text-accent transition-colors">{l.data.title}</span><span class="block mt-1 text-muted">{buildName(l.data.project.id)}</span></span>
+            <time class="shrink-0 text-muted" datetime={l.data.date.toISOString()}>{l.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 5. Next events -->
   <section class:list={[wrap, 'pt-14 md:pt-24 grid gap-8 lg:gap-16 lg:grid-cols-[1fr_1.6fr]']}>
     <div>
       <h2 class="t2">Next events</h2>
@@ -123,7 +145,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </ul>
   </section>
 
-  <!-- 5. Journal -->
+  <!-- 6. Journal -->
   <section class="pt-14 md:pt-24" aria-labelledby="journal-h">
     <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4']}>
       <h2 id="journal-h" class="t2">Journal</h2>
@@ -143,7 +165,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </ul>
   </section>
 
-  <!-- 6. Reels -->
+  <!-- 7. Reels -->
   <section class="mt-14 md:mt-24 py-14 md:py-20 bg-panel" aria-labelledby="reels-h">
     <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4']}>
       <h2 id="reels-h" class="t2">Workshop reels</h2>
@@ -162,7 +184,7 @@ const wrap = 'mx-auto max-w-7xl px-5 md:px-10';
     </ul>
   </section>
 
-  <!-- 7. The invitation to brands -->
+  <!-- 8. The invitation to brands -->
   <section class="on-dark -mb-14 lg:-mb-24 bg-[#1f2fd0]">
     <div class:list={[wrap, 'py-16 md:py-28 grid gap-8 md:grid-cols-2 md:items-end']}>
       <h2 class="t1">Work with me in 2027</h2>

@@ -167,5 +167,45 @@
         "role": "Role, Company"
       }
     ]
-  }
+  },
+  "steps": [
+    {
+      "title": "Send an enquiry",
+      "text": "Tell me about the product, the date you have in mind and your budget if you have one."
+    },
+    {
+      "title": "Agree it in writing",
+      "text": "We settle the content, price, dates and who can use the footage before any work starts."
+    },
+    {
+      "title": "See it on the build",
+      "text": "I use the product on a real car, on camera, and post it to my audience with a clear ad or gifted label."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does it cost?",
+      "a": "It depends on what you need. Send an enquiry with your idea and I'll come back with a price."
+    },
+    {
+      "q": "Will you give an honest opinion?",
+      "a": "Yes. You can check the facts, but you can't buy a good review. If a product doesn't work for me, I'll tell you and I won't pretend it did. It's all in my [policy on working with brands](/policies#brands)."
+    },
+    {
+      "q": "Is the content labelled as an ad?",
+      "a": "Yes. Paid, gifted and loaned products are always labelled clearly, in line with UK government guidance for influencers."
+    },
+    {
+      "q": "Can you keep a launch secret?",
+      "a": "Yes. I can sign a confidentiality agreement and hold everything back until the date you choose."
+    },
+    {
+      "q": "Where will the content go?",
+      "a": "On Instagram and TikTok. Products fitted to a car can also be credited on its build page here."
+    },
+    {
+      "q": "Can you bring a car to our stand or event?",
+      "a": "Ask me. I go to 10 to 20 car shows a year in London and across the UK. Send the date and place with your enquiry."
+    }
+  ]
 }
