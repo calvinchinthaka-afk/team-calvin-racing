@@ -1,5 +1,5 @@
 export const policies = {
-  updated: { iso: '2026-12-25', label: '25 December 2026' }, // change this when a policy changes
+  updated: { iso: '2026-12-31', label: '31 December 2026' }, // change this when a policy changes
   pages: [
     { href: '/policies', label: 'All policies' },
     { href: '/environmental-responsibility', label: 'Environmental responsibility' },
